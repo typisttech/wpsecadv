@@ -16309,6 +16309,7 @@ func plugins() []string {
 		"wpupper-share-buttons",
 		"wpview",
 		"wpvivid-backup-mainwp",
+		"wpvivid-backup-pro",
 		"wpvivid-backuprestore",
 		"wpvn-username-changer",
 		"wpvr",
