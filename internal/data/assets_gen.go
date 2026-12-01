@@ -2108,6 +2108,8 @@ var (
 	theme_6b616666656e811c9dc5 []byte
 	//go:embed assets/theme_6b6168756e61811c9dc5_gen.json
 	theme_6b6168756e61811c9dc5 []byte
+	//go:embed assets/theme_6b616c65811c9dc5_gen.json
+	theme_6b616c65811c9dc5 []byte
 	//go:embed assets/theme_6b616c69756d811c9dc5_gen.json
 	theme_6b616c69756d811c9dc5 []byte
 	//go:embed assets/theme_6b616c6c6573811c9dc5_gen.json
@@ -3882,6 +3884,8 @@ var (
 	theme_7468656d65626f78811c9dc5 []byte
 	//go:embed assets/theme_7468656d69612d6c697465811c9dc5_gen.json
 	theme_7468656d69612d6c697465811c9dc5 []byte
+	//go:embed assets/theme_7468656d6966792d62617365811c9dc5_gen.json
+	theme_7468656d6966792d62617365811c9dc5 []byte
 	//go:embed assets/theme_7468656d6966792d756c747261811c9dc5_gen.json
 	theme_7468656d6966792d756c747261811c9dc5 []byte
 	//go:embed assets/theme_7468656e61811c9dc5_gen.json
@@ -6568,6 +6572,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_6b616666656e811c9dc5, nil
 	case "kahuna":
 		return theme_6b6168756e61811c9dc5, nil
+	case "kale":
+		return theme_6b616c65811c9dc5, nil
 	case "kalium":
 		return theme_6b616c69756d811c9dc5, nil
 	case "kalles":
@@ -8342,6 +8348,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_7468656d65626f78811c9dc5, nil
 	case "themia-lite":
 		return theme_7468656d69612d6c697465811c9dc5, nil
+	case "themify-base":
+		return theme_7468656d6966792d62617365811c9dc5, nil
 	case "themify-ultra":
 		return theme_7468656d6966792d756c747261811c9dc5, nil
 	case "thena":
