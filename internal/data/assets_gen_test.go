@@ -8624,7 +8624,6 @@ func plugins() []string {
 		"nexter-extension",
 		"nextgen-cooliris-gallery",
 		"nextgen-cu3er-gallery",
-		"nextgen-download-gallery",
 		"nextgen-gallery",
 		"nextgen-gallery-pro",
 		"nextgen-gallery-search-galleries",
