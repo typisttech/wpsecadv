@@ -1,6 +1,9 @@
 [env]
 DOCKER = "docker"
 
+[tools]
+golangci-lint = { version = "2.15", lazy = true }
+
 [tasks.upgrade]
 run = [
   'mise upgrade --bump --local',
