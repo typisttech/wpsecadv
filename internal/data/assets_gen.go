@@ -2914,6 +2914,8 @@ var (
 	theme_6f7a65756d811c9dc5 []byte
 	//go:embed assets/theme_6f7a69737469811c9dc5_gen.json
 	theme_6f7a69737469811c9dc5 []byte
+	//go:embed assets/theme_706167652d6275696c6465722d6672616d65776f726b811c9dc5_gen.json
+	theme_706167652d6275696c6465722d6672616d65776f726b811c9dc5 []byte
 	//go:embed assets/theme_706167656c696e6573811c9dc5_gen.json
 	theme_706167656c696e6573811c9dc5 []byte
 	//go:embed assets/theme_70616c6174696f811c9dc5_gen.json
@@ -7378,6 +7380,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_6f7a65756d811c9dc5, nil
 	case "ozisti":
 		return theme_6f7a69737469811c9dc5, nil
+	case "page-builder-framework":
+		return theme_706167652d6275696c6465722d6672616d65776f726b811c9dc5, nil
 	case "pagelines":
 		return theme_706167656c696e6573811c9dc5, nil
 	case "palatio":

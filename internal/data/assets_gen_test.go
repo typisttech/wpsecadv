@@ -18154,6 +18154,7 @@ func themes() []string {
 		"oyster",
 		"ozeum",
 		"ozisti",
+		"page-builder-framework",
 		"pagelines",
 		"palatio",
 		"palladio",
