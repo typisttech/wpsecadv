@@ -596,6 +596,8 @@ var (
 	theme_6275646479617070811c9dc5 []byte
 	//go:embed assets/theme_6275646479626f73732d7468656d65811c9dc5_gen.json
 	theme_6275646479626f73732d7468656d65811c9dc5 []byte
+	//go:embed assets/theme_627564647978811c9dc5_gen.json
+	theme_627564647978811c9dc5 []byte
 	//go:embed assets/theme_62756773706174726f6c811c9dc5_gen.json
 	theme_62756773706174726f6c811c9dc5 []byte
 	//go:embed assets/theme_6275696c64811c9dc5_gen.json
@@ -5062,6 +5064,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_6275646479617070811c9dc5, nil
 	case "buddyboss-theme":
 		return theme_6275646479626f73732d7468656d65811c9dc5, nil
+	case "buddyx":
+		return theme_627564647978811c9dc5, nil
 	case "bugspatrol":
 		return theme_62756773706174726f6c811c9dc5, nil
 	case "build":
