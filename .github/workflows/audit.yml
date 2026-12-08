@@ -23,6 +23,6 @@ jobs:
       security-events: write
       contents: read
       actions: read
-    uses: typisttech/.github/.github/workflows/audit-go.yml@b68fc1eb6e2c112dea64e79f8405532ec8eeba7b # v10.0.0
+    uses: typisttech/.github/.github/workflows/audit-go.yml@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
     with:
       tags: e2econtainer,e2escripts
