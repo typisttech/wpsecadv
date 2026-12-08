@@ -556,6 +556,8 @@ var (
 	theme_626f7264656175782d7468656d65811c9dc5 []byte
 	//go:embed assets/theme_626f7267686f6c6d2d6d61726b6574696e672d6167656e63792d7468656d65811c9dc5_gen.json
 	theme_626f7267686f6c6d2d6d61726b6574696e672d6167656e63792d7468656d65811c9dc5 []byte
+	//go:embed assets/theme_626f7361811c9dc5_gen.json
+	theme_626f7361811c9dc5 []byte
 	//go:embed assets/theme_627261696e2d706f776572811c9dc5_gen.json
 	theme_627261696e2d706f776572811c9dc5 []byte
 	//go:embed assets/theme_6272616e64811c9dc5_gen.json
@@ -1504,6 +1506,8 @@ var (
 	theme_666c657572811c9dc5 []byte
 	//go:embed assets/theme_666c65782d6d6167811c9dc5_gen.json
 	theme_666c65782d6d6167811c9dc5 []byte
+	//go:embed assets/theme_666c6578696679811c9dc5_gen.json
+	theme_666c6578696679811c9dc5 []byte
 	//go:embed assets/theme_666c69706d617274811c9dc5_gen.json
 	theme_666c69706d617274811c9dc5 []byte
 	//go:embed assets/theme_666c6978697461811c9dc5_gen.json
@@ -2852,6 +2856,8 @@ var (
 	theme_6f6e61697232811c9dc5 []byte
 	//go:embed assets/theme_6f6e652d706167652d636f6e666572656e6365811c9dc5_gen.json
 	theme_6f6e652d706167652d636f6e666572656e6365811c9dc5 []byte
+	//go:embed assets/theme_6f6e652d706167652d65787072657373811c9dc5_gen.json
+	theme_6f6e652d706167652d65787072657373811c9dc5 []byte
 	//go:embed assets/theme_6f6e652d70617a65811c9dc5_gen.json
 	theme_6f6e652d70617a65811c9dc5 []byte
 	//go:embed assets/theme_6f6e656c696665811c9dc5_gen.json
@@ -3378,6 +3384,8 @@ var (
 	theme_726f7a79811c9dc5 []byte
 	//go:embed assets/theme_72745f72656672616374696f6e5f7770811c9dc5_gen.json
 	theme_72745f72656672616374696f6e5f7770811c9dc5 []byte
+	//go:embed assets/theme_7275666f7573811c9dc5_gen.json
+	theme_7275666f7573811c9dc5 []byte
 	//go:embed assets/theme_7275697a61726368811c9dc5_gen.json
 	theme_7275697a61726368811c9dc5 []byte
 	//go:embed assets/theme_72756e2d6772616e811c9dc5_gen.json
@@ -3524,6 +3532,8 @@ var (
 	theme_73696c65736961811c9dc5 []byte
 	//go:embed assets/theme_73696c7665726f7263686964811c9dc5_gen.json
 	theme_73696c7665726f7263686964811c9dc5 []byte
+	//go:embed assets/theme_73696c76657273746f726d811c9dc5_gen.json
+	theme_73696c76657273746f726d811c9dc5 []byte
 	//go:embed assets/theme_73696d706c6562616c616e6365811c9dc5_gen.json
 	theme_73696d706c6562616c616e6365811c9dc5 []byte
 	//go:embed assets/theme_73696d706c65636861726d811c9dc5_gen.json
@@ -5024,6 +5034,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_626f7264656175782d7468656d65811c9dc5, nil
 	case "borgholm-marketing-agency-theme":
 		return theme_626f7267686f6c6d2d6d61726b6574696e672d6167656e63792d7468656d65811c9dc5, nil
+	case "bosa":
+		return theme_626f7361811c9dc5, nil
 	case "brain-power":
 		return theme_627261696e2d706f776572811c9dc5, nil
 	case "brand":
@@ -5972,6 +5984,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_666c657572811c9dc5, nil
 	case "flex-mag":
 		return theme_666c65782d6d6167811c9dc5, nil
+	case "flexify":
+		return theme_666c6578696679811c9dc5, nil
 	case "flipmart":
 		return theme_666c69706d617274811c9dc5, nil
 	case "flixita":
@@ -7320,6 +7334,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_6f6e61697232811c9dc5, nil
 	case "one-page-conference":
 		return theme_6f6e652d706167652d636f6e666572656e6365811c9dc5, nil
+	case "one-page-express":
+		return theme_6f6e652d706167652d65787072657373811c9dc5, nil
 	case "one-paze":
 		return theme_6f6e652d70617a65811c9dc5, nil
 	case "onelife":
@@ -7846,6 +7862,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_726f7a79811c9dc5, nil
 	case "rt_refraction_wp":
 		return theme_72745f72656672616374696f6e5f7770811c9dc5, nil
+	case "rufous":
+		return theme_7275666f7573811c9dc5, nil
 	case "ruizarch":
 		return theme_7275697a61726368811c9dc5, nil
 	case "run-gran":
@@ -7992,6 +8010,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_73696c65736961811c9dc5, nil
 	case "silverorchid":
 		return theme_73696c7665726f7263686964811c9dc5, nil
+	case "silverstorm":
+		return theme_73696c76657273746f726d811c9dc5, nil
 	case "simplebalance":
 		return theme_73696d706c6562616c616e6365811c9dc5, nil
 	case "simplecharm":
