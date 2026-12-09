@@ -2546,6 +2546,8 @@ var (
 	theme_6d69726163756c6f7573811c9dc5 []byte
 	//go:embed assets/theme_6d697373696f6e811c9dc5_gen.json
 	theme_6d697373696f6e811c9dc5 []byte
+	//go:embed assets/theme_6d697374696679811c9dc5_gen.json
+	theme_6d697374696679811c9dc5 []byte
 	//go:embed assets/theme_6d6974656368811c9dc5_gen.json
 	theme_6d6974656368811c9dc5 []byte
 	//go:embed assets/theme_6d697469811c9dc5_gen.json
@@ -7024,6 +7026,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_6d69726163756c6f7573811c9dc5, nil
 	case "mission":
 		return theme_6d697373696f6e811c9dc5, nil
+	case "mistify":
+		return theme_6d697374696679811c9dc5, nil
 	case "mitech":
 		return theme_6d6974656368811c9dc5, nil
 	case "miti":
