@@ -3847,6 +3847,7 @@ func plugins() []string {
 		"dori-chatbot",
 		"dorzki-notifications-to-slack",
 		"dot-htmlphpxml-etc-pages",
+		"double-opt-in",
 		"double-opt-in-for-download",
 		"double-the-donation",
 		"doubledome-resource-link-library",
