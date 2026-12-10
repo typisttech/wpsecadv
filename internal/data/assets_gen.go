@@ -2776,6 +2776,8 @@ var (
 	theme_6e696b61811c9dc5 []byte
 	//go:embed assets/theme_6e696f6c616e64811c9dc5_gen.json
 	theme_6e696f6c616e64811c9dc5 []byte
+	//go:embed assets/theme_6e69722d76616e61811c9dc5_gen.json
+	theme_6e69722d76616e61811c9dc5 []byte
 	//go:embed assets/theme_6e697276616e61811c9dc5_gen.json
 	theme_6e697276616e61811c9dc5 []byte
 	//go:embed assets/theme_6e6976656175811c9dc5_gen.json
@@ -7256,6 +7258,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_6e696b61811c9dc5, nil
 	case "nioland":
 		return theme_6e696f6c616e64811c9dc5, nil
+	case "nir-vana":
+		return theme_6e69722d76616e61811c9dc5, nil
 	case "nirvana":
 		return theme_6e697276616e61811c9dc5, nil
 	case "niveau":
