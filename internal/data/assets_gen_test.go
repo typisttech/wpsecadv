@@ -204,6 +204,7 @@ func plugins() []string {
 		"acf-link-picker-field",
 		"acf-on-the-go",
 		"acf-onyx-poll",
+		"acf-openstreetmap-field",
 		"acf-options-importexport",
 		"acf-quickedit-fields",
 		"acf-recent-posts-widget",
