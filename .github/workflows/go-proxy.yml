@@ -15,4 +15,4 @@ cache-mode: none
 jobs:
   go:
     cache-mode: none
-    uses: typisttech/.github/.github/workflows/go-proxy.yml@3fdcb684b263810423de4e0bb73b27bd1dab32d2 # v10.0.1
+    uses: typisttech/.github/.github/workflows/go-proxy.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
