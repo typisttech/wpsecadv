@@ -898,6 +898,8 @@ var (
 	theme_636f6e737472756374696f6e2d6c69676874811c9dc5 []byte
 	//go:embed assets/theme_636f6e737472756374696f6e2d6c697465811c9dc5_gen.json
 	theme_636f6e737472756374696f6e2d6c697465811c9dc5 []byte
+	//go:embed assets/theme_636f6e737472756374696f6e2d73657276696365732d636f6d70616e79811c9dc5_gen.json
+	theme_636f6e737472756374696f6e2d73657276696365732d636f6d70616e79811c9dc5 []byte
 	//go:embed assets/theme_636f6e7374727563746f811c9dc5_gen.json
 	theme_636f6e7374727563746f811c9dc5 []byte
 	//go:embed assets/theme_636f6e7374727563746f72811c9dc5_gen.json
@@ -2554,6 +2556,8 @@ var (
 	theme_6d697469811c9dc5 []byte
 	//go:embed assets/theme_6d697874617065811c9dc5_gen.json
 	theme_6d697874617065811c9dc5 []byte
+	//go:embed assets/theme_6d6f62696c652d7265706169722d7a6f6e65811c9dc5_gen.json
+	theme_6d6f62696c652d7265706169722d7a6f6e65811c9dc5 []byte
 	//go:embed assets/theme_6d6f63686f2d626c6f67811c9dc5_gen.json
 	theme_6d6f63686f2d626c6f67811c9dc5 []byte
 	//go:embed assets/theme_6d6f6465726e811c9dc5_gen.json
@@ -3140,6 +3144,8 @@ var (
 	theme_7072696e7479811c9dc5 []byte
 	//go:embed assets/theme_707269736d61811c9dc5_gen.json
 	theme_707269736d61811c9dc5 []byte
+	//go:embed assets/theme_70726f811c9dc5_gen.json
+	theme_70726f811c9dc5 []byte
 	//go:embed assets/theme_70726f64656e74811c9dc5_gen.json
 	theme_70726f64656e74811c9dc5 []byte
 	//go:embed assets/theme_70726f6772657373811c9dc5_gen.json
@@ -3970,6 +3976,8 @@ var (
 	theme_746f776e687562811c9dc5 []byte
 	//go:embed assets/theme_746f776e79811c9dc5_gen.json
 	theme_746f776e79811c9dc5 []byte
+	//go:embed assets/theme_747261636b73811c9dc5_gen.json
+	theme_747261636b73811c9dc5 []byte
 	//go:embed assets/theme_7472616e7363656e64811c9dc5_gen.json
 	theme_7472616e7363656e64811c9dc5 []byte
 	//go:embed assets/theme_7472616e736c616e67811c9dc5_gen.json
@@ -4390,6 +4398,8 @@ var (
 	theme_77722d6e6974726f811c9dc5 []byte
 	//go:embed assets/theme_77797a692d627573696e6573732d66696e646572811c9dc5_gen.json
 	theme_77797a692d627573696e6573732d66696e646572811c9dc5 []byte
+	//go:embed assets/theme_78811c9dc5_gen.json
+	theme_78811c9dc5 []byte
 	//go:embed assets/theme_782d7439811c9dc5_gen.json
 	theme_782d7439811c9dc5 []byte
 	//go:embed assets/theme_7863617265811c9dc5_gen.json
@@ -5380,6 +5390,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_636f6e737472756374696f6e2d6c69676874811c9dc5, nil
 	case "construction-lite":
 		return theme_636f6e737472756374696f6e2d6c697465811c9dc5, nil
+	case "construction-services-company":
+		return theme_636f6e737472756374696f6e2d73657276696365732d636f6d70616e79811c9dc5, nil
 	case "constructo":
 		return theme_636f6e7374727563746f811c9dc5, nil
 	case "constructor":
@@ -7036,6 +7048,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_6d697469811c9dc5, nil
 	case "mixtape":
 		return theme_6d697874617065811c9dc5, nil
+	case "mobile-repair-zone":
+		return theme_6d6f62696c652d7265706169722d7a6f6e65811c9dc5, nil
 	case "mocho-blog":
 		return theme_6d6f63686f2d626c6f67811c9dc5, nil
 	case "modern":
@@ -7622,6 +7636,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_7072696e7479811c9dc5, nil
 	case "prisma":
 		return theme_707269736d61811c9dc5, nil
+	case "pro":
+		return theme_70726f811c9dc5, nil
 	case "prodent":
 		return theme_70726f64656e74811c9dc5, nil
 	case "progress":
@@ -8452,6 +8468,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_746f776e687562811c9dc5, nil
 	case "towny":
 		return theme_746f776e79811c9dc5, nil
+	case "tracks":
+		return theme_747261636b73811c9dc5, nil
 	case "transcend":
 		return theme_7472616e7363656e64811c9dc5, nil
 	case "translang":
@@ -8872,6 +8890,8 @@ func themeAdvisories(slug string) ([]byte, error) {
 		return theme_77722d6e6974726f811c9dc5, nil
 	case "wyzi-business-finder":
 		return theme_77797a692d627573696e6573732d66696e646572811c9dc5, nil
+	case "x":
+		return theme_78811c9dc5, nil
 	case "x-t9":
 		return theme_782d7439811c9dc5, nil
 	case "xcare":
