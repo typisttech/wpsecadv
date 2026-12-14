@@ -6,7 +6,6 @@ import (
 	"bytes"
 	"context"
 	"io"
-	"net"
 	"os"
 	"path/filepath"
 	"strings"
@@ -15,6 +14,7 @@ import (
 
 	"github.com/testcontainers/testcontainers-go"
 	tcexec "github.com/testcontainers/testcontainers-go/exec"
+	tcnetwork "github.com/testcontainers/testcontainers-go/network"
 	"github.com/testcontainers/testcontainers-go/wait"
 )
 
@@ -26,13 +26,22 @@ func TestE2E(t *testing.T) {
 		out = t.Output()
 	}
 
-	var opts []testcontainers.ContainerCustomizer
+	nw, err := tcnetwork.New(ctx)
+	if err != nil {
+		t.Fatalf("failed to create e2e network: %v", err)
+	}
+	t.Cleanup(func() {
+		cleanupCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+
+		if err := nw.Remove(cleanupCtx); err != nil {
+			t.Errorf("failed to remove e2e network: %v", err)
+		}
+	})
 
 	srvURL := os.Getenv("WPSECADV_SERVER_URL")
 	if srvURL == "" {
-		u, port := bootServer(t, ctx, out)
-		srvURL = u
-		opts = append(opts, testcontainers.WithHostPortAccess(port))
+		srvURL = bootServer(t, ctx, out, nw)
 	}
 	t.Logf("server URL: %s", srvURL)
 
@@ -61,12 +70,12 @@ func TestE2E(t *testing.T) {
 					},
 					KeepImage: true,
 				}),
-				testcontainers.WithEntrypoint("sh", "-c", "echo ready && sleep infinity"),
+				testcontainers.WithEntrypoint("sh", "-c", "echo e2eScriptsReady && sleep infinity"),
+				tcnetwork.WithNetwork(nil, nw),
 				testcontainers.WithWaitStrategy(
-					wait.ForLog("ready"),
+					wait.ForLog("e2eScriptsReady"),
 				),
 			}
-			customizers = append(customizers, opts...)
 
 			scripts, err := testcontainers.Run(ctx, "", customizers...)
 			t.Cleanup(func() {
@@ -88,13 +97,15 @@ func TestE2E(t *testing.T) {
 	}
 }
 
-func bootServer(t *testing.T, ctx context.Context, out io.Writer) (string, int) {
+func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontainers.DockerNetwork) string {
 	t.Helper()
 
 	t.Log("starting server via testcontainers")
 
+	const name = "wpsecadv-e2e-server"
+
 	srvCustomizers := []testcontainers.ContainerCustomizer{
-		testcontainers.WithName("wpsecadv-e2e-server"),
+		testcontainers.WithName(name),
 		testcontainers.WithDockerfile(testcontainers.FromDockerfile{
 			Context:        filepath.Join("..", ".."),
 			Repo:           "localhost/wpsecadv-e2e-server",
@@ -102,9 +113,9 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer) (string, int) 
 			BuildLogWriter: out,
 			KeepImage:      true,
 		}),
-		testcontainers.WithExposedPorts("8080/tcp"),
+		tcnetwork.WithNetwork([]string{name}, nw),
 		testcontainers.WithWaitStrategy(
-			wait.ForHTTP("/up").WithPort("8080/tcp"),
+			wait.ForLog("Listening on http://127.0.0.1:8080"),
 		),
 	}
 
@@ -119,14 +130,7 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer) (string, int) 
 		t.Fatalf("failed to start server container: %v", err)
 	}
 
-	outerPort, err := srv.MappedPort(ctx, "8080/tcp")
-	if err != nil {
-		t.Fatalf("failed to get server container port: %v", err)
-	}
-	// TODO: The containers are in the same network.
-	// There should be a way for them to connect without hopping to the host.
-	// Maybe using compose? Maybe using custom networks? Maybe using the container name as the hostname?
-	return "http://" + net.JoinHostPort(testcontainers.HostInternal, outerPort.Port()), int(outerPort.Num())
+	return "http://" + name + ":8080"
 }
 
 func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []string, opts ...tcexec.ProcessOption) {
