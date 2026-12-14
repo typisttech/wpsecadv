@@ -17,7 +17,7 @@ func TestUpRoute(t *testing.T) {
 		time.Sleep(time.Until(dst))
 
 		srv, _ := newTestServer()
-		req := httptest.NewRequest(http.MethodGet, "/up", http.NoBody)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/up", http.NoBody)
 		rec := httptest.NewRecorder()
 
 		srv.ServeHTTP(rec, req)

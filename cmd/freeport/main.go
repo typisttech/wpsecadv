@@ -20,7 +20,7 @@ func main() {
 // mise tasks that need a free port, replacing a shell-specific probe so they
 // behave the same under bash and zsh on macOS and Ubuntu.
 func freePort() (int, error) {
-	l, err := net.Listen("tcp", "127.0.0.1:0")
+	l, err := net.Listen("tcp", "127.0.0.1:0") //nolint:noctx
 	if err != nil {
 		return 0, fmt.Errorf("reserving a free port: %w", err)
 	}
