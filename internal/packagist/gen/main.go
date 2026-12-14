@@ -2,6 +2,7 @@ package main
 
 import (
 	"cmp"
+	"context"
 	_ "embed"
 	"encoding/json/v2"
 	"fmt"
@@ -32,7 +33,12 @@ func main() {
 
 	log.Printf("Fetching providers URL: %s", providersURL)
 	client := &http.Client{Timeout: 30 * time.Second}
-	resp, err := client.Get(providersURL)
+	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, providersURL, http.NoBody)
+	if err != nil {
+		log.Fatalf("Failed to fetch packagist providers: %v", err)
+	}
+
+	resp, err := client.Do(req)
 	if err != nil {
 		log.Fatalf("Failed to fetch packagist providers: %v", err)
 	}

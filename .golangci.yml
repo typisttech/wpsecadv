@@ -20,7 +20,7 @@ linters:
     - asciicheck
     - bidichk
     - bodyclose
-    # - canonicalheader # Wait for https://github.com/golangci/golangci-lint/issues/6829
+    - canonicalheader
     - containedctx
     - contextcheck
     - copyloopvar
@@ -67,11 +67,12 @@ linters:
     - misspell
     - modernize
     - musttag
+    - nakedret
     - nestif
     - nilerr
     - nilnesserr
     - nilnil
-    # - noctx # TODO!
+    - noctx
     - nolintlint
     - nonamedreturns
     - nosprintfhostport
@@ -171,6 +172,9 @@ linters:
         - unused
         - opaque
         - unusedmethod
+
+    nakedret:
+      max-func-lines: 0
 
     nolintlint:
       require-specific: true

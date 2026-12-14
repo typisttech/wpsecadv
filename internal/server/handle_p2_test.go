@@ -64,7 +64,7 @@ func TestP2(t *testing.T) {
 			t.Parallel()
 
 			srv, modTime := newTestServerWithData(tt.data)
-			req := httptest.NewRequest(http.MethodGet, tt.path, http.NoBody)
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, tt.path, http.NoBody)
 			rec := httptest.NewRecorder()
 
 			srv.ServeHTTP(rec, req)
