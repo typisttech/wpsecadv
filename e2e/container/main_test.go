@@ -45,6 +45,8 @@ func TestE2E(t *testing.T) {
 	}
 	t.Logf("server URL: %s", srvURL)
 
+	scriptsEnvs, proxyOpts := scriptsNetworkConfig(srvURL)
+
 	tests := []struct {
 		name            string
 		composerVersion string
@@ -76,8 +78,7 @@ func TestE2E(t *testing.T) {
 					wait.ForLog("e2eScriptsReady"),
 				),
 			}
-
-			scripts, err := testcontainers.Run(ctx, "", customizers...)
+			scripts, err := testcontainers.Run(ctx, "", append(customizers, proxyOpts...)...)
 			t.Cleanup(func() {
 				err = testcontainers.TerminateContainer(scripts, testcontainers.StopTimeout(10*time.Second))
 				if err != nil {
@@ -92,9 +93,31 @@ func TestE2E(t *testing.T) {
 			if testing.Verbose() {
 				cmd = append(cmd, "-test.v")
 			}
-			exec(t, ctx, scripts, cmd, tcexec.WithEnv([]string{"WPSECADV_SERVER_URL=" + srvURL}))
+			exec(t, ctx, scripts, cmd, tcexec.WithEnv(scriptsEnvs))
 		})
 	}
+}
+
+func scriptsNetworkConfig(srvURL string) ([]string, []testcontainers.ContainerCustomizer) {
+	envs := []string{"WPSECADV_SERVER_URL=" + srvURL}
+	for _, name := range []string{"HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY"} {
+		if value := os.Getenv(name); value != "" {
+			envs = append(envs, name+"="+value)
+		}
+	}
+
+	var opts []testcontainers.ContainerCustomizer
+	if caFile := os.Getenv("SSL_CERT_FILE"); caFile != "" {
+		const containerCAFile = "/tmp/wpsecadv-ca-certificates.crt"
+		envs = append(envs, "SSL_CERT_FILE="+containerCAFile)
+		opts = append(opts, testcontainers.WithFiles(testcontainers.ContainerFile{
+			HostFilePath:      caFile,
+			ContainerFilePath: containerCAFile,
+			FileMode:          0o644,
+		}))
+	}
+
+	return envs, opts
 }
 
 func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontainers.DockerNetwork) string {
