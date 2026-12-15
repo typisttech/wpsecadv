@@ -44,6 +44,12 @@ func TestScripts(t *testing.T) {
 				e.Vars = append(e.Vars, "COMPOSER_CACHE_DIR="+dir)
 			}
 
+			for _, name := range []string{"HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "SSL_CERT_FILE"} {
+				if value := os.Getenv(name); value != "" {
+					e.Vars = append(e.Vars, name+"="+value)
+				}
+			}
+
 			return nil
 		},
 		Condition: func(cond string) (bool, error) {
