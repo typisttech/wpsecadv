@@ -13,10 +13,11 @@ import (
 	"time"
 
 	"github.com/testcontainers/testcontainers-go"
-	tcexec "github.com/testcontainers/testcontainers-go/exec"
 	tcnetwork "github.com/testcontainers/testcontainers-go/network"
 	"github.com/testcontainers/testcontainers-go/wait"
 )
+
+const e2eServerName = "wpsecadv-e2e-server"
 
 func TestE2E(t *testing.T) {
 	ctx := t.Context()
@@ -39,13 +40,20 @@ func TestE2E(t *testing.T) {
 		}
 	})
 
+	scriptsEnvs, proxyOpts := scriptsNetworkConfig()
+
 	srvURL := os.Getenv("WPSECADV_SERVER_URL")
 	if srvURL == "" {
 		srvURL = bootServer(t, ctx, out, nw)
-	}
-	t.Logf("server URL: %s", srvURL)
 
-	scriptsEnvs, proxyOpts := scriptsNetworkConfig(srvURL)
+		if scriptsEnvs["NO_PROXY"] != "" {
+			scriptsEnvs["NO_PROXY"] += ","
+		}
+		scriptsEnvs["NO_PROXY"] += e2eServerName
+	}
+
+	scriptsEnvs["WPSECADV_SERVER_URL"] = srvURL
+	t.Logf("server URL: %s", srvURL)
 
 	tests := []struct {
 		name            string
@@ -72,6 +80,7 @@ func TestE2E(t *testing.T) {
 					},
 					KeepImage: true,
 				}),
+				testcontainers.WithEnv(scriptsEnvs),
 				testcontainers.WithEntrypoint("sh", "-c", "echo e2eScriptsReady && sleep infinity"),
 				tcnetwork.WithNetwork(nil, nw),
 				testcontainers.WithWaitStrategy(
@@ -93,26 +102,27 @@ func TestE2E(t *testing.T) {
 			if testing.Verbose() {
 				cmd = append(cmd, "-test.v")
 			}
-			exec(t, ctx, scripts, cmd, tcexec.WithEnv(scriptsEnvs))
+			exec(t, ctx, scripts, cmd)
 		})
 	}
 }
 
-func scriptsNetworkConfig(srvURL string) ([]string, []testcontainers.ContainerCustomizer) {
-	envs := []string{"WPSECADV_SERVER_URL=" + srvURL}
-	for _, name := range []string{"HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY"} {
-		if value := os.Getenv(name); value != "" {
-			envs = append(envs, name+"="+value)
+func scriptsNetworkConfig() (map[string]string, []testcontainers.ContainerCustomizer) {
+	envs := make(map[string]string, 4) // Extra one for WPSECADV_SERVER_URL.
+	for _, k := range []string{"HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY"} {
+		if v := os.Getenv(k); v != "" {
+			envs[k] = v
 		}
 	}
 
 	var opts []testcontainers.ContainerCustomizer
-	if caFile := os.Getenv("SSL_CERT_FILE"); caFile != "" {
-		const containerCAFile = "/tmp/wpsecadv-ca-certificates.crt"
-		envs = append(envs, "SSL_CERT_FILE="+containerCAFile)
+	if src := os.Getenv("SSL_CERT_FILE"); src != "" {
+		const dest = "/tmp/wpsecadv-ca-certificates.crt"
+
+		envs["SSL_CERT_FILE"] = dest
 		opts = append(opts, testcontainers.WithFiles(testcontainers.ContainerFile{
-			HostFilePath:      caFile,
-			ContainerFilePath: containerCAFile,
+			HostFilePath:      src,
+			ContainerFilePath: dest,
 			FileMode:          0o644,
 		}))
 	}
@@ -125,10 +135,8 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontai
 
 	t.Log("starting server via testcontainers")
 
-	const name = "wpsecadv-e2e-server"
-
 	srvCustomizers := []testcontainers.ContainerCustomizer{
-		testcontainers.WithName(name),
+		testcontainers.WithName(e2eServerName),
 		testcontainers.WithDockerfile(testcontainers.FromDockerfile{
 			Context:        filepath.Join("..", ".."),
 			Repo:           "localhost/wpsecadv-e2e-server",
@@ -136,7 +144,7 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontai
 			BuildLogWriter: out,
 			KeepImage:      true,
 		}),
-		tcnetwork.WithNetwork([]string{name}, nw),
+		tcnetwork.WithNetwork([]string{e2eServerName}, nw),
 		testcontainers.WithWaitStrategy(
 			wait.ForLog("Listening on http://127.0.0.1:8080"),
 		),
@@ -153,17 +161,17 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontai
 		t.Fatalf("failed to start server container: %v", err)
 	}
 
-	return "http://" + name + ":8080"
+	return "http://" + e2eServerName + ":8080"
 }
 
-func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []string, opts ...tcexec.ProcessOption) {
+func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []string) {
 	t.Helper()
 
 	var buf bytes.Buffer
 	buf.WriteString("### EXEC ")
 	buf.WriteString(strings.Join(cmd, " "))
 
-	code, out, err := c.Exec(ctx, cmd, opts...)
+	code, out, err := c.Exec(ctx, cmd)
 	if err != nil {
 		t.Fatalf("%s\nfailed to exec command: %v", buf.String(), err)
 	}
