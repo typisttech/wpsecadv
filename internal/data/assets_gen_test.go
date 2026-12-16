@@ -5688,6 +5688,7 @@ func plugins() []string {
 		"gfirem-action-after",
 		"gfirem-advance-search",
 		"gfirem-fields",
+		"gforms-addon-for-country-and-state-selection",
 		"gg-bought-together",
 		"gg-woo-feed",
 		"ghactivity",
