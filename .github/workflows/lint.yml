@@ -21,14 +21,14 @@ jobs:
       security-events: write
       contents: read
       actions: read
-    uses: typisttech/.github/.github/workflows/lint-actions.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
+    uses: typisttech/.github/.github/workflows/lint-actions.yml@ab2e5ca199acb825cb8ad593575c0ba938846e04 # v10.1.0
 
   go:
     permissions:
       security-events: write
       contents: read
       actions: read
-    uses: typisttech/.github/.github/workflows/lint-go.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
+    uses: typisttech/.github/.github/workflows/lint-go.yml@ab2e5ca199acb825cb8ad593575c0ba938846e04 # v10.1.0
     with:
       tags: e2econtainer,e2escripts
       golangci-lint: true
