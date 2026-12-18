@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/cb102a58-2fc0-4441-8f51-a6109e323878/wp-photo-album-plus",
+  "title": "WP Photo Album Plus <= 1.1 - SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2008-02-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "cb102a58-2fc0-4441-8f51-a6109e323878"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/cb102a58-2fc0-4441-8f51-a6109e323878?source=api-prod",
+  "cve": "CVE-2008-0939",
+  "affectedVersions": "<=1.0",
+  "severity": "critical"
+}

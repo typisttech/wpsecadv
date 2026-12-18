@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/79bb311d-d10d-4e4e-b690-84c0051b9911/restrict-content",
+  "title": "Restrict Content <= 3.2.2 - Missing Authorization to Notice Dismissal\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-06-23 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "79bb311d-d10d-4e4e-b690-84c0051b9911"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/79bb311d-d10d-4e4e-b690-84c0051b9911?source=api-prod",
+  "affectedVersions": "<3.2.3",
+  "severity": "medium"
+}

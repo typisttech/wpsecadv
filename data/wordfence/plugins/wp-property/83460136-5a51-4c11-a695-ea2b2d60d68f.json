@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/83460136-5a51-4c11-a695-ea2b2d60d68f/wp-property",
+  "title": "WP-Property – WordPress Powered Real Estate and Property Management < 1.38.4 - Information Disclosure\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2014-05-07 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "83460136-5a51-4c11-a695-ea2b2d60d68f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/83460136-5a51-4c11-a695-ea2b2d60d68f?source=api-prod",
+  "affectedVersions": "<1.38.4",
+  "severity": "high"
+}

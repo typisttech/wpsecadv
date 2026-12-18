@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/da848ced-acc4-48bc-8fbe-e90cdd53b3e8/user-submitted-posts",
+  "title": "User Submitted Posts < 20160215 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-02-10 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "da848ced-acc4-48bc-8fbe-e90cdd53b3e8"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/da848ced-acc4-48bc-8fbe-e90cdd53b3e8?source=api-prod",
+  "cve": "CVE-2016-11001",
+  "affectedVersions": "<20160215",
+  "severity": "high"
+}

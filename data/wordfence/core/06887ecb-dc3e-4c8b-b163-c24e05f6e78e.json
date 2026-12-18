@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/06887ecb-dc3e-4c8b-b163-c24e05f6e78e/wordpress",
+  "title": "WordPress Core 6.4.0 - 7.1.3 - Authenticated (Author+) Stored Cross-Site Scripting via Interactivity Router Uploaded Text Files\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-29 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "06887ecb-dc3e-4c8b-b163-c24e05f6e78e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/06887ecb-dc3e-4c8b-b163-c24e05f6e78e?source=api-prod",
+  "affectedVersions": ">=6.4.0,<=6.4.14|>=6.5.0,<=6.5.14|>=6.6.0,<=6.6.10|>=6.7.0,<=6.7.10|>=6.8.0,<=6.8.11|>=6.9.0,<=6.9.10|>=7.0.0,<=7.0.7|>=7.1.0,<=7.1.3",
+  "severity": "medium"
+}

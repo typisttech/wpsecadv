@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/ed40b874-68e2-49f3-95b0-653600394e78/download-manager",
+  "title": "WordPress Download Manager < 3.1.19 - Arbitrary File Upload\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-04-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ed40b874-68e2-49f3-95b0-653600394e78"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ed40b874-68e2-49f3-95b0-653600394e78?source=api-prod",
+  "affectedVersions": "<3.1.19",
+  "severity": "high"
+}

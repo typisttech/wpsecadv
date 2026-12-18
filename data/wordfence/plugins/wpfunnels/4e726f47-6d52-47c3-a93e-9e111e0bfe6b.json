@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/4e726f47-6d52-47c3-a93e-9e111e0bfe6b/wpfunnels",
+  "title": "WPFunnels – Funnel Builder for WooCommerce with Checkout & One Click Upsell < 3.13.10 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-03 11:36:40",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4e726f47-6d52-47c3-a93e-9e111e0bfe6b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4e726f47-6d52-47c3-a93e-9e111e0bfe6b?source=api-prod",
+  "cve": "CVE-2026-141062",
+  "affectedVersions": "<3.13.10",
+  "severity": "medium"
+}

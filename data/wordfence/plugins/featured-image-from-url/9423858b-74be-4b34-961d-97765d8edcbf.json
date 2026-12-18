@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/9423858b-74be-4b34-961d-97765d8edcbf/featured-image-from-url",
+  "title": "Featured Image from URL (FIFU) <= 5.2.7 - Missing Authorization to Password Protected Post Disclosure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-09-25 16:00:23",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "9423858b-74be-4b34-961d-97765d8edcbf"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9423858b-74be-4b34-961d-97765d8edcbf?source=api-prod",
+  "cve": "CVE-2025-9984",
+  "affectedVersions": "<=5.2.7",
+  "severity": "medium"
+}

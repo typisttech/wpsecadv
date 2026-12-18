@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/eedada2a-5543-46b1-a3d2-5e5b86a05ff9/careerfy",
+  "title": "Careerfy - Job Board WordPress Theme <= 3.9.0 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-07-01 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "eedada2a-5543-46b1-a3d2-5e5b86a05ff9"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/eedada2a-5543-46b1-a3d2-5e5b86a05ff9?source=api-prod",
+  "affectedVersions": "<=3.9.0",
+  "severity": "medium"
+}

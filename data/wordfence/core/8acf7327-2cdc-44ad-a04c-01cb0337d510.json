@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/8acf7327-2cdc-44ad-a04c-01cb0337d510/wordpress",
+  "title": "WordPress Core < 4.4.1 - Cross-Site Scripting via Theme Names\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-01-16 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "8acf7327-2cdc-44ad-a04c-01cb0337d510"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/8acf7327-2cdc-44ad-a04c-01cb0337d510?source=api-prod",
+  "cve": "CVE-2016-1564",
+  "affectedVersions": "<3.7|=4.4|>=3.7,<=3.7.11|>=3.8,<=3.8.11|>=3.9,<=3.9.9|>=4.0,<=4.0.8|>=4.1,<=4.1.8|>=4.2,<=4.2.5|>=4.3,<=4.3.1",
+  "severity": "medium"
+}

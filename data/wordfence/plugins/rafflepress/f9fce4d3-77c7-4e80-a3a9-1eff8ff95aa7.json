@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/f9fce4d3-77c7-4e80-a3a9-1eff8ff95aa7/rafflepress",
+  "title": "Giveaways and Contests by RafflePress <= 1.12.26 - Unauthenticated Open Redirect\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-09-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f9fce4d3-77c7-4e80-a3a9-1eff8ff95aa7"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f9fce4d3-77c7-4e80-a3a9-1eff8ff95aa7?source=api-prod",
+  "cve": "CVE-2026-97318",
+  "affectedVersions": "<=1.12.26",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/6b8ba516-54f8-4422-846a-106b9e8bca8d/sms-alert",
+  "title": "SMS Alert – SMS & OTP for WooCommerce, Order Notifications & Abandoned Cart Recovery < 3.9.8 - Authentication Bypass via Account Takeover\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-24 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6b8ba516-54f8-4422-846a-106b9e8bca8d"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6b8ba516-54f8-4422-846a-106b9e8bca8d?source=api-prod",
+  "cve": "CVE-2026-15206",
+  "affectedVersions": "<3.9.8",
+  "severity": "critical"
+}

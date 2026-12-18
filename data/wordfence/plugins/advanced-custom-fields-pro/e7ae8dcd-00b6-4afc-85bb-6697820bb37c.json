@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/e7ae8dcd-00b6-4afc-85bb-6697820bb37c/advanced-custom-fields-pro",
+  "title": "Advanced Custom Fields (Free and Pro) 5.8.10 to 5.12.5  & 6.0.0 to 6.1.5 - Reflected Cross-Site Scripting via 'post_status'\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-05-04 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e7ae8dcd-00b6-4afc-85bb-6697820bb37c"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e7ae8dcd-00b6-4afc-85bb-6697820bb37c?source=api-prod",
+  "cve": "CVE-2023-30777",
+  "affectedVersions": ">=5.8.10,<=5.12.5|>=6.0.0,<=6.1.5",
+  "severity": "medium"
+}

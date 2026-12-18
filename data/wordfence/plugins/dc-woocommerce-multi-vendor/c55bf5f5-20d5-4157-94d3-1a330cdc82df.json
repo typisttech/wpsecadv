@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/c55bf5f5-20d5-4157-94d3-1a330cdc82df/dc-woocommerce-multi-vendor",
+  "title": "MultiVendorX <= 5.0.9 - Authenticated (Store Owner+) SQL Injection via 'order_by' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-07-15 13:53:12",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c55bf5f5-20d5-4157-94d3-1a330cdc82df"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c55bf5f5-20d5-4157-94d3-1a330cdc82df?source=api-prod",
+  "cve": "CVE-2026-12941",
+  "affectedVersions": "<=5.0.9",
+  "severity": "medium"
+}

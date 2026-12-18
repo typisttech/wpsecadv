@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/b3896064-b301-4c97-af03-8ef472fa47ed/wordpress",
+  "title": "WordPress Core 6.5.0 - 7.1.4 - Unauthenticated Cross-Site Scripting via Interactivity API Store Namespace\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-18 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b3896064-b301-4c97-af03-8ef472fa47ed"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b3896064-b301-4c97-af03-8ef472fa47ed?source=api-prod",
+  "affectedVersions": ">=6.5.0,<=6.5.14|>=6.6.0,<=6.6.11|>=6.7.0,<=6.7.11|>=6.8.0,<=6.8.12|>=6.9.0,<=6.9.11|>=7.0.0,<=7.0.8|>=7.1.0,<=7.1.4",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/d6fd7200-c8cf-4655-8746-751a98617f27/drag-and-drop-multiple-file-upload-contact-form-7",
+  "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.4.1 - Unauthenticated Stored Cross-Site Scripting via File Upload with <title>-Prefixed HTML Payload\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-25 23:37:32",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d6fd7200-c8cf-4655-8746-751a98617f27"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d6fd7200-c8cf-4655-8746-751a98617f27?source=api-prod",
+  "cve": "CVE-2026-128111",
+  "affectedVersions": "<=1.4.1",
+  "severity": "high"
+}

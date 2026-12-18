@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ffb8a285-43c6-4956-ad37-484269463b2d/awesome-support",
+  "title": "Awesome Support  <= 6.1.6 - Insufficient Authorization via wpas_can_delete_attachments()\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-03-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ffb8a285-43c6-4956-ad37-484269463b2d"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ffb8a285-43c6-4956-ad37-484269463b2d?source=api-prod",
+  "cve": "CVE-2024-24716",
+  "affectedVersions": "<=6.1.6",
+  "severity": "medium"
+}

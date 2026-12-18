@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/a0998721-7b5e-4657-894c-52dfadde5d4a/hydra-booking",
+  "title": "Hydra Booking <= 1.1.32 - Unauthenticated Privilege Escalation\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-01-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a0998721-7b5e-4657-894c-52dfadde5d4a"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a0998721-7b5e-4657-894c-52dfadde5d4a?source=api-prod",
+  "cve": "CVE-2025-68027",
+  "affectedVersions": "<=1.1.32",
+  "severity": "critical"
+}

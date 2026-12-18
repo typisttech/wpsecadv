@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/6ab26526-9fbb-4c2e-be41-73450225b834/woocommerce",
+  "title": "WooCommerce <= 3.4.4 - Authenticated PHP Object Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2018-08-29 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6ab26526-9fbb-4c2e-be41-73450225b834"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6ab26526-9fbb-4c2e-be41-73450225b834?source=api-prod",
+  "affectedVersions": "<3.4.5",
+  "severity": "medium"
+}

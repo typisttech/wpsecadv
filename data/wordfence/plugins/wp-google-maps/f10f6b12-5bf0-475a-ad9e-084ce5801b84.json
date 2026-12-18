@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/f10f6b12-5bf0-475a-ad9e-084ce5801b84/wp-google-maps",
+  "title": "WP Google Maps <= 7.11.27 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2019-06-03 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f10f6b12-5bf0-475a-ad9e-084ce5801b84"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f10f6b12-5bf0-475a-ad9e-084ce5801b84?source=api-prod",
+  "affectedVersions": "<7.11.28",
+  "severity": "medium"
+}

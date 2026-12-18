@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/55bb3620-c182-46c4-bc22-8526cf410cdb/kb-support",
+  "title": "KB Support <= 1.5.88 - Missing Authorization to Authenticated (Subscriber+) User Data Retrieval\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-07-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "55bb3620-c182-46c4-bc22-8526cf410cdb"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/55bb3620-c182-46c4-bc22-8526cf410cdb?source=api-prod",
+  "affectedVersions": "<1.5.89",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/003694f8-23be-4c94-899d-76b9b8488202/kk-star-ratings",
+  "title": "kk Star Ratings <= 5.4.5 - Race Condition to Multiple User Voting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-11-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "003694f8-23be-4c94-899d-76b9b8488202"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/003694f8-23be-4c94-899d-76b9b8488202?source=api-prod",
+  "cve": "CVE-2023-4642",
+  "affectedVersions": "<=5.4.5",
+  "severity": "medium"
+}

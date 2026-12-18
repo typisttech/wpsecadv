@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/497760a8-7d4a-45a0-91e4-a8ee27bcdb02/wedevs-project-manager",
+  "title": "WP Project Manager <= 2.6.14 - Missing Authorization to Project Milestone and Task Creation/Deletion\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-11-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "497760a8-7d4a-45a0-91e4-a8ee27bcdb02"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/497760a8-7d4a-45a0-91e4-a8ee27bcdb02?source=api-prod",
+  "cve": "CVE-2024-10520",
+  "affectedVersions": "<=2.6.14",
+  "severity": "medium"
+}

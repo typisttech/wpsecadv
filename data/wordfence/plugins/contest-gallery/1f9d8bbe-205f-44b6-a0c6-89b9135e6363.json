@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/1f9d8bbe-205f-44b6-a0c6-89b9135e6363/contest-gallery",
+  "title": "Contest Gallery – Files Upload and Contest Plugin for WordPress <= 17.0.4 - Admin+ SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-06-01 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "1f9d8bbe-205f-44b6-a0c6-89b9135e6363"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/1f9d8bbe-205f-44b6-a0c6-89b9135e6363?source=api-prod",
+  "affectedVersions": "<=17.0.4",
+  "severity": "high"
+}

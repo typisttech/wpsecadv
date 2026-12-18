@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/0aad7f55-d1f0-45f9-ba8b-74170c32374f/eventprime-event-calendar-management",
+  "title": "EventPrime <= 3.0.5 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-05-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "0aad7f55-d1f0-45f9-ba8b-74170c32374f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/0aad7f55-d1f0-45f9-ba8b-74170c32374f?source=api-prod",
+  "cve": "CVE-2023-35884",
+  "affectedVersions": "<=3.0.5",
+  "severity": "medium"
+}

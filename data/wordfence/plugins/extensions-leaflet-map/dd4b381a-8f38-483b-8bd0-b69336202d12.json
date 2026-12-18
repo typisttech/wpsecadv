@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/dd4b381a-8f38-483b-8bd0-b69336202d12/extensions-leaflet-map",
+  "title": "Extensions for Leaflet Map <= 6.1.1 - Authenticated (Contributor+) Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-13 14:45:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "dd4b381a-8f38-483b-8bd0-b69336202d12"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/dd4b381a-8f38-483b-8bd0-b69336202d12?source=api-prod",
+  "cve": "CVE-2026-125794",
+  "affectedVersions": "<=6.1.1",
+  "severity": "medium"
+}

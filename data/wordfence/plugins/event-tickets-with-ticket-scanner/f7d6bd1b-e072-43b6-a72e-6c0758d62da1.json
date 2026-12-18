@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/f7d6bd1b-e072-43b6-a72e-6c0758d62da1/event-tickets-with-ticket-scanner",
+  "title": "Event Tickets with Ticket Scanner <= 3.3.1 - Unauthenticated Stored Cross-Site Scripting via 'code' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-17 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f7d6bd1b-e072-43b6-a72e-6c0758d62da1"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f7d6bd1b-e072-43b6-a72e-6c0758d62da1?source=api-prod",
+  "cve": "CVE-2026-111825",
+  "affectedVersions": "<=3.3.1",
+  "severity": "high"
+}

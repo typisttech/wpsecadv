@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/2016224c-a9f9-4161-885f-310830f48038/wp-timed-popup",
+  "title": "WP Timed Popout <= 1.3 - Cross-Site Request Forgery to Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2014-12-14 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2016224c-a9f9-4161-885f-310830f48038"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2016224c-a9f9-4161-885f-310830f48038?source=api-prod",
+  "affectedVersions": "<=1.3",
+  "severity": "medium"
+}

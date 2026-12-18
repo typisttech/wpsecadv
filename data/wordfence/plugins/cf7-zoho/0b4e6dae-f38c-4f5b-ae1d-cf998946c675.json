@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/0b4e6dae-f38c-4f5b-ae1d-cf998946c675/cf7-zoho",
+  "title": "Integration for Contact Form 7 and Zoho CRM, Bigin <= 1.2.3 - Authenticated (Admin+) SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-05-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "0b4e6dae-f38c-4f5b-ae1d-cf998946c675"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/0b4e6dae-f38c-4f5b-ae1d-cf998946c675?source=api-prod",
+  "cve": "CVE-2023-2527",
+  "affectedVersions": "<=1.2.3",
+  "severity": "high"
+}

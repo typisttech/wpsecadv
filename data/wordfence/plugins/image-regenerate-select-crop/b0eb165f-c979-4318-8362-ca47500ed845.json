@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/b0eb165f-c979-4318-8362-ca47500ed845/image-regenerate-select-crop",
+  "title": "Image Regenerate & Select Crop <= 7.1.0 - Missing Authorization on multiple AJAX actions\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-07-01 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b0eb165f-c979-4318-8362-ca47500ed845"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b0eb165f-c979-4318-8362-ca47500ed845?source=api-prod",
+  "affectedVersions": "<7.2.0",
+  "severity": "medium"
+}

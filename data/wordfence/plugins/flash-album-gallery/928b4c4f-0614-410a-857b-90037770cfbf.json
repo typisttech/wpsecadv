@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/928b4c4f-0614-410a-857b-90037770cfbf/flash-album-gallery",
+  "title": "Album and Image Gallery with Lightbox – Flagallery Photo Portfolio <= 2.55 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2013-03-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "928b4c4f-0614-410a-857b-90037770cfbf"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/928b4c4f-0614-410a-857b-90037770cfbf?source=api-prod",
+  "affectedVersions": "<=2.55",
+  "severity": "high"
+}

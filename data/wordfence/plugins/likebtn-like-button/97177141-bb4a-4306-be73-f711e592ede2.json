@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/97177141-bb4a-4306-be73-f711e592ede2/likebtn-like-button",
+  "title": "Like Button Rating ♥ LikeBtn <= 2.6.66 - Unauthenticated Stored Cross-Site Scripting via 'item' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-04 21:28:33",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "97177141-bb4a-4306-be73-f711e592ede2"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/97177141-bb4a-4306-be73-f711e592ede2?source=api-prod",
+  "cve": "CVE-2026-141423",
+  "affectedVersions": "<=2.6.66",
+  "severity": "medium"
+}

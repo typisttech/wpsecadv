@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ae5a3f77-dd89-411a-ae9c-ed25352db9bc/the-events-calendar",
+  "title": "The Events Calendar 6.15.0 - 6.17.4.1 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-09-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ae5a3f77-dd89-411a-ae9c-ed25352db9bc"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ae5a3f77-dd89-411a-ae9c-ed25352db9bc?source=api-prod",
+  "cve": "CVE-2026-84742",
+  "affectedVersions": ">=6.15.0,<=6.17.4.1",
+  "severity": "medium"
+}

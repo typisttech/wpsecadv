@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/6300c8c2-f539-46b2-9ee0-80bebbe4cad3/wordpress",
+  "title": "WordPress Core < 6.2.1 - Shortcode Execution in User Generated Content\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-05-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6300c8c2-f539-46b2-9ee0-80bebbe4cad3"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6300c8c2-f539-46b2-9ee0-80bebbe4cad3?source=api-prod",
+  "affectedVersions": ">=5.9,<5.9.6|>=6.0,<6.0.4|>=6.1,<6.1.2|>=6.2,<6.2.1",
+  "severity": "medium"
+}

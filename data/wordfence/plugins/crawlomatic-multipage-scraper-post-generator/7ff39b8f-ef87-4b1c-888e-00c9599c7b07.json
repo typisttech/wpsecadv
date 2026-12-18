@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/7ff39b8f-ef87-4b1c-888e-00c9599c7b07/crawlomatic-multipage-scraper-post-generator",
+  "title": "Crawlomatic Multipage Scraper Post Generator <= 2.7.2 - Authenticated (Author+) Remote Code Execution via 'callback_raw' Shortcode Attribute\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-05-27 17:20:12",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "7ff39b8f-ef87-4b1c-888e-00c9599c7b07"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/7ff39b8f-ef87-4b1c-888e-00c9599c7b07?source=api-prod",
+  "cve": "CVE-2026-9009",
+  "affectedVersions": "<=2.7.2",
+  "severity": "high"
+}

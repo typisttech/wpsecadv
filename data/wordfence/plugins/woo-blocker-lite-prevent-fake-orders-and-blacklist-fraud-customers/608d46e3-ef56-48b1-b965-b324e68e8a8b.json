@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/608d46e3-ef56-48b1-b965-b324e68e8a8b/woo-blocker-lite-prevent-fake-orders-and-blacklist-fraud-customers",
+  "title": "Fraud Prevention For WooCommerce and EDD <= 2.3.3 - Missing Authorization to Unauthenticated Arbitrary Content Deletion\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-03-18 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "608d46e3-ef56-48b1-b965-b324e68e8a8b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/608d46e3-ef56-48b1-b965-b324e68e8a8b?source=api-prod",
+  "cve": "CVE-2026-25443",
+  "affectedVersions": "<=2.3.3",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/7772c78e-3134-4855-ac4e-3520c584c2e7/simple-membership",
+  "title": "Simple Membership <= 4.2.1 - Authenticated (Contributor+) Cross Site Scripting via shortcode\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-12-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "7772c78e-3134-4855-ac4e-3520c584c2e7"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/7772c78e-3134-4855-ac4e-3520c584c2e7?source=api-prod",
+  "cve": "CVE-2022-4469",
+  "affectedVersions": "<=4.2.1",
+  "severity": "medium"
+}

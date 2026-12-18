@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/bc1600b9-b590-47ca-b2d9-d521381da541/content-egg",
+  "title": "Content Egg <= 11.3.0 - Authenticated (Author+) Arbitrary File Deletion\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-04 16:45:36",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "bc1600b9-b590-47ca-b2d9-d521381da541"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/bc1600b9-b590-47ca-b2d9-d521381da541?source=api-prod",
+  "cve": "CVE-2026-15979",
+  "affectedVersions": "<=11.3.0",
+  "severity": "high"
+}

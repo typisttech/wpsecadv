@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/5618db77-fe74-4982-92b3-cec554640bde/hide-my-wp",
+  "title": "Hide My WP Ghost <= 5.0.25 - CAPTCHA Bypass in brute_math_authenticate\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-08-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "5618db77-fe74-4982-92b3-cec554640bde"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5618db77-fe74-4982-92b3-cec554640bde?source=api-prod",
+  "cve": "CVE-2023-34001",
+  "affectedVersions": "<=5.0.25",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/dd1248b2-21ae-449e-acf8-3e5d6353f593/photo-gallery",
+  "title": "Photo Gallery by 10Web <= 1.2.5 - Unrestricted File Upload\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-02-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "dd1248b2-21ae-449e-acf8-3e5d6353f593"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/dd1248b2-21ae-449e-acf8-3e5d6353f593?source=api-prod",
+  "cve": "CVE-2014-9312",
+  "affectedVersions": "<1.2.6",
+  "severity": "high"
+}

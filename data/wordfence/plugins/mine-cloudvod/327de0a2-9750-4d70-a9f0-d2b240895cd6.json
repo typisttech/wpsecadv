@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/327de0a2-9750-4d70-a9f0-d2b240895cd6/mine-cloudvod",
+  "title": "Mine CloudVod <= 2.6.5 - Unauthenticated Authentication Bypass via 'phone' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-09 16:46:32",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "327de0a2-9750-4d70-a9f0-d2b240895cd6"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/327de0a2-9750-4d70-a9f0-d2b240895cd6?source=api-prod",
+  "cve": "CVE-2026-105000",
+  "affectedVersions": "<=2.6.5",
+  "severity": "high"
+}

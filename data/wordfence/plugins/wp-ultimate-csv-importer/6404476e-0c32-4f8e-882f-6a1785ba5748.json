@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/6404476e-0c32-4f8e-882f-6a1785ba5748/wp-ultimate-csv-importer",
+  "title": "WP Ultimate CSV Importer <= 7.9.8 - Sensitive Information Exposure via Directory Listing\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-08-03 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6404476e-0c32-4f8e-882f-6a1785ba5748"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6404476e-0c32-4f8e-882f-6a1785ba5748?source=api-prod",
+  "cve": "CVE-2023-4139",
+  "affectedVersions": "<=7.9.8",
+  "severity": "high"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/e9f0689d-aa35-4dfb-b264-5d7378ab1a54/better-wp-security",
+  "title": "iThemes Security < 5.3.5 - Authenticated Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-04-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e9f0689d-aa35-4dfb-b264-5d7378ab1a54"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e9f0689d-aa35-4dfb-b264-5d7378ab1a54?source=api-prod",
+  "affectedVersions": "<5.3.5",
+  "severity": "low"
+}

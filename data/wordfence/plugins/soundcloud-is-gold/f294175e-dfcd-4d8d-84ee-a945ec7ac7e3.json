@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/f294175e-dfcd-4d8d-84ee-a945ec7ac7e3/soundcloud-is-gold",
+  "title": "SoundCloud Is Gold <= 2.3.1 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-08-26 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f294175e-dfcd-4d8d-84ee-a945ec7ac7e3"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f294175e-dfcd-4d8d-84ee-a945ec7ac7e3?source=api-prod",
+  "cve": "CVE-2015-9420",
+  "affectedVersions": "<2.3.2",
+  "severity": "medium"
+}

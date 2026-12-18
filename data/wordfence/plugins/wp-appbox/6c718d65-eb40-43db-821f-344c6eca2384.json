@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/6c718d65-eb40-43db-821f-344c6eca2384/wp-appbox",
+  "title": "WP-Appbox <= 4.3.17 - Local File Inclusion\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-01-17 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6c718d65-eb40-43db-821f-344c6eca2384"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6c718d65-eb40-43db-821f-344c6eca2384?source=api-prod",
+  "affectedVersions": "<=4.3.17",
+  "severity": "high"
+}

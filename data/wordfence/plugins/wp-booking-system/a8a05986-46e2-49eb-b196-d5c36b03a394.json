@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/a8a05986-46e2-49eb-b196-d5c36b03a394/wp-booking-system",
+  "title": "WP Booking System <= 2.0.19.10 - Missing Authorization via wpbs_refresh_calendar_editor\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-10-24 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a8a05986-46e2-49eb-b196-d5c36b03a394"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a8a05986-46e2-49eb-b196-d5c36b03a394?source=api-prod",
+  "cve": "CVE-2024-50425",
+  "affectedVersions": "<=2.0.19.10",
+  "severity": "medium"
+}

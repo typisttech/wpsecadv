@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/8cec5695-1fe5-4349-b78d-2e4f7d3b9908/litespeed-cache",
+  "title": "LiteSpeed Cache <= 3.6 - Authenticated Stored Cross-Site Scripting via IP setting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-12-26 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "8cec5695-1fe5-4349-b78d-2e4f7d3b9908"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/8cec5695-1fe5-4349-b78d-2e4f7d3b9908?source=api-prod",
+  "cve": "CVE-2020-29172",
+  "affectedVersions": "<=3.6",
+  "severity": "medium"
+}

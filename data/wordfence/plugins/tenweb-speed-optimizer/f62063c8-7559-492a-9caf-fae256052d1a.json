@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/f62063c8-7559-492a-9caf-fae256052d1a/tenweb-speed-optimizer",
+  "title": "10Web Booster – Website speed optimization, Cache & Page Speed optimizer <= 2.8.34 - Missing Authorization to Plugin Deactivation\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-11-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f62063c8-7559-492a-9caf-fae256052d1a"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f62063c8-7559-492a-9caf-fae256052d1a?source=api-prod",
+  "affectedVersions": "<=2.8.34",
+  "severity": "medium"
+}

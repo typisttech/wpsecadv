@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/31f24e61-4bb1-4159-bfd0-8598fc082801/tourfic",
+  "title": "Tourfic – AI Powered Travel Booking, Hotel Booking & Car Rental WordPress Plugin <= 2.23.1 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-11 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "31f24e61-4bb1-4159-bfd0-8598fc082801"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/31f24e61-4bb1-4159-bfd0-8598fc082801?source=api-prod",
+  "cve": "CVE-2026-27999",
+  "affectedVersions": "<=2.23.1",
+  "severity": "medium"
+}

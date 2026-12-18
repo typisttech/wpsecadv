@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/03ddef11-04cb-4639-afb0-f123b339b9ae/all-in-one-seo-pack",
+  "title": "All in One SEO <= 2.2.6.1 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-04-20 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "03ddef11-04cb-4639-afb0-f123b339b9ae"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/03ddef11-04cb-4639-afb0-f123b339b9ae?source=api-prod",
+  "affectedVersions": "<2.2.6.2",
+  "severity": "medium"
+}

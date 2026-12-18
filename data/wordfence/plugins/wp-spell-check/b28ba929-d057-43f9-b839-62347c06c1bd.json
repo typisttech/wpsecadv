@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/b28ba929-d057-43f9-b839-62347c06c1bd/wp-spell-check",
+  "title": "WP Spell Check <= 9.2 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-10-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b28ba929-d057-43f9-b839-62347c06c1bd"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b28ba929-d057-43f9-b839-62347c06c1bd?source=api-prod",
+  "affectedVersions": "<9.3",
+  "severity": "medium"
+}

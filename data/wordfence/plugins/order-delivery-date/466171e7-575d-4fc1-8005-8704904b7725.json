@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/466171e7-575d-4fc1-8005-8704904b7725/order-delivery-date",
+  "title": "Order Delivery Date for WP e-Commerce Pro <= 12.4.0 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-04-29 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "466171e7-575d-4fc1-8005-8704904b7725"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/466171e7-575d-4fc1-8005-8704904b7725?source=api-prod",
+  "cve": "CVE-2025-2929",
+  "affectedVersions": "<12.4.0",
+  "severity": "medium"
+}

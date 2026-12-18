@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/307bfd18-840a-4cb4-86e6-33dc28e5514e/image-regenerate-select-crop",
+  "title": "Image Regenerate & Select Crop <= 7.3.0 - Sensitive Information Exposure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-10-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "307bfd18-840a-4cb4-86e6-33dc28e5514e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/307bfd18-840a-4cb4-86e6-33dc28e5514e?source=api-prod",
+  "cve": "CVE-2023-46820",
+  "affectedVersions": "<=7.3.0",
+  "severity": "medium"
+}

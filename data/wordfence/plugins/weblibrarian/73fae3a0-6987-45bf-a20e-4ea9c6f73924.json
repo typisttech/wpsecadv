@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/73fae3a0-6987-45bf-a20e-4ea9c6f73924/weblibrarian",
+  "title": "WebLibrarian < 3.4.8.5 - Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2017-07-20 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "73fae3a0-6987-45bf-a20e-4ea9c6f73924"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/73fae3a0-6987-45bf-a20e-4ea9c6f73924?source=api-prod",
+  "cve": "CVE-2017-18538",
+  "affectedVersions": "<3.4.8.5",
+  "severity": "medium"
+}

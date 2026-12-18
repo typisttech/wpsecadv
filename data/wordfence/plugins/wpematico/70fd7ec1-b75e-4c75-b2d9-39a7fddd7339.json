@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/70fd7ec1-b75e-4c75-b2d9-39a7fddd7339/wpematico",
+  "title": "WPeMatico RSS Feed Fetcher <= 2.8.3 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-05-29 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "70fd7ec1-b75e-4c75-b2d9-39a7fddd7339"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/70fd7ec1-b75e-4c75-b2d9-39a7fddd7339?source=api-prod",
+  "cve": "CVE-2025-49922",
+  "affectedVersions": "<=2.8.3",
+  "severity": "medium"
+}

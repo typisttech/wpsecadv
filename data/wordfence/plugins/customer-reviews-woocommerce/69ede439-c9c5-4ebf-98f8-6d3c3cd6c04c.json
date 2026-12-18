@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/69ede439-c9c5-4ebf-98f8-6d3c3cd6c04c/customer-reviews-woocommerce",
+  "title": "Customer Reviews for WooCommerce <= 5.129.0 - Unauthenticated Stored Cross-Site Scripting via 'display_name' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-01 21:20:05",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "69ede439-c9c5-4ebf-98f8-6d3c3cd6c04c"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/69ede439-c9c5-4ebf-98f8-6d3c3cd6c04c?source=api-prod",
+  "cve": "CVE-2026-137140",
+  "affectedVersions": "<=5.129.0",
+  "severity": "medium"
+}

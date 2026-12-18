@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/07a58033-5c2d-4550-99ba-57037327a661/foogallery",
+  "title": "FooGallery <= 3.1.11 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-02-15 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "07a58033-5c2d-4550-99ba-57037327a661"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/07a58033-5c2d-4550-99ba-57037327a661?source=api-prod",
+  "cve": "CVE-2026-25363",
+  "affectedVersions": "<=3.1.11",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/49cac6e5-c224-49f3-9f3d-07b07fc5e4cc/profile-builder",
+  "title": "User Profile Builder <= 3.15.1 - Unauthenticated Privilege Escalation via Account Takeover\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-01-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "49cac6e5-c224-49f3-9f3d-07b07fc5e4cc"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/49cac6e5-c224-49f3-9f3d-07b07fc5e4cc?source=api-prod",
+  "cve": "CVE-2025-15030",
+  "affectedVersions": "<=3.15.1",
+  "severity": "critical"
+}

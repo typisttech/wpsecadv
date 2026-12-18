@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/eea99e1e-63c9-4021-80a0-1ed732b58ca9/wp-imagezoom",
+  "title": "Wp-ImageZoom < 1.0.5 - Directory Traversal\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2012-06-18 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "eea99e1e-63c9-4021-80a0-1ed732b58ca9"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/eea99e1e-63c9-4021-80a0-1ed732b58ca9?source=api-prod",
+  "affectedVersions": "<1.0.5",
+  "severity": "medium"
+}

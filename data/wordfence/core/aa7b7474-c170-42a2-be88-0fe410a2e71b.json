@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/aa7b7474-c170-42a2-be88-0fe410a2e71b/wordpress",
+  "title": "WordPress <= 6.9.1 - Authenticated (Author+) XML External Entity Injection via getID3 Library Media Upload\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-03-10 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "aa7b7474-c170-42a2-be88-0fe410a2e71b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/aa7b7474-c170-42a2-be88-0fe410a2e71b?source=api-prod",
+  "affectedVersions": ">=6.8,<=6.8.3|>=6.9,<=6.9.1",
+  "severity": "medium"
+}

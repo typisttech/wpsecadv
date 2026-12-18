@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/66b1f597-f357-4525-8c67-e0be3a07bcfa/wordpress",
+  "title": "WordPress Core 5.9-6.3.1 - Authenticated(Contributor+) Stored Cross-Site Scripting via Navigation Attributes\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-10-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "66b1f597-f357-4525-8c67-e0be3a07bcfa"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/66b1f597-f357-4525-8c67-e0be3a07bcfa?source=api-prod",
+  "cve": "CVE-2023-38000",
+  "affectedVersions": ">=5.9,<=5.9.7|>=6.0,<=6.0.5|>=6.1,<=6.1.3|>=6.2,<=6.2.2|>=6.3,<=6.3.1",
+  "severity": "medium"
+}

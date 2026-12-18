@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/3802cbf7-6725-4f93-a178-2af02bb022a1/wordpress",
+  "title": "WordPress Core < 5.2.3 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2019-09-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "3802cbf7-6725-4f93-a178-2af02bb022a1"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/3802cbf7-6725-4f93-a178-2af02bb022a1?source=api-prod",
+  "cve": "CVE-2019-16221",
+  "affectedVersions": "<3.7|>=3.7,<=3.7.29|>=3.8,<=3.8.29|>=3.9,<=3.9.27|>=4.0,<=4.0.26|>=4.1,<=4.1.26|>=4.2,<=4.2.23|>=4.3,<=4.3.19|>=4.4,<=4.4.18|>=4.5,<=4.5.17|>=4.6,<=4.6.13|>=4.7,<=4.7.13|>=4.8,<=4.8.9|>=4.9,<=4.9.10|>=5.0,<=5.0.5|>=5.1,<=5.1.1|>=5.2,<=5.2.2",
+  "severity": "medium"
+}

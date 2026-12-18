@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/09768e37-7ba8-43b6-93df-3d201fe780ba/woostify",
+  "title": "Woostify <= 1.9.1 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-06-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "09768e37-7ba8-43b6-93df-3d201fe780ba"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/09768e37-7ba8-43b6-93df-3d201fe780ba?source=api-prod",
+  "affectedVersions": "<=1.9.1",
+  "severity": "high"
+}

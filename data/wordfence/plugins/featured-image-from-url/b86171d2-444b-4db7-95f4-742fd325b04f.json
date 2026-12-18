@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b86171d2-444b-4db7-95f4-742fd325b04f/featured-image-from-url",
+  "title": "Featured Image from URL (FIFU) Free & Premium <= 6.0.7 - Cross-Site Request Forgery\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-09-29 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b86171d2-444b-4db7-95f4-742fd325b04f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b86171d2-444b-4db7-95f4-742fd325b04f?source=api-prod",
+  "cve": "CVE-2026-101147",
+  "affectedVersions": "<=6.0.7",
+  "severity": "high"
+}

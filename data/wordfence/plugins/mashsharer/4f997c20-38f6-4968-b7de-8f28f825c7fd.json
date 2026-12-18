@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/4f997c20-38f6-4968-b7de-8f28f825c7fd/mashsharer",
+  "title": "Social Media Share Buttons <= 3.8.3 - Authenticated (Admin+) Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-08-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4f997c20-38f6-4968-b7de-8f28f825c7fd"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4f997c20-38f6-4968-b7de-8f28f825c7fd?source=api-prod",
+  "affectedVersions": "<=3.8.3",
+  "severity": "medium"
+}

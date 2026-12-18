@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/9347dafb-1789-4855-b09e-2a1ef5f7f2c1/form-maker",
+  "title": "Form Maker by 10Web <= 1.13.35 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-05-26 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "9347dafb-1789-4855-b09e-2a1ef5f7f2c1"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9347dafb-1789-4855-b09e-2a1ef5f7f2c1?source=api-prod",
+  "affectedVersions": "<=1.13.35",
+  "severity": "high"
+}

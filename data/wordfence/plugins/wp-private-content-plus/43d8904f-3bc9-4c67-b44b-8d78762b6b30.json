@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/43d8904f-3bc9-4c67-b44b-8d78762b6b30/wp-private-content-plus",
+  "title": "WP Private Content Plus <= 3.6 - Protection Mechanism Bypass\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-02-27 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "43d8904f-3bc9-4c67-b44b-8d78762b6b30"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/43d8904f-3bc9-4c67-b44b-8d78762b6b30?source=api-prod",
+  "cve": "CVE-2024-0680",
+  "affectedVersions": "<=3.6",
+  "severity": "medium"
+}

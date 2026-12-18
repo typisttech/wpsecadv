@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/cd88b116-0a6e-412b-8d43-024fdf36bcdf/beaver-builder-lite-version",
+  "title": "Beaver Builder – WordPress Page Builder (Free & Pro) <= 1.7 - Authorization Bypass\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-02-08 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "cd88b116-0a6e-412b-8d43-024fdf36bcdf"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/cd88b116-0a6e-412b-8d43-024fdf36bcdf?source=api-prod",
+  "affectedVersions": "<=1.7",
+  "severity": "medium"
+}

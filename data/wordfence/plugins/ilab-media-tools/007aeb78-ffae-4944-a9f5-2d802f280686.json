@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/007aeb78-ffae-4944-a9f5-2d802f280686/ilab-media-tools",
+  "title": "Media Cloud for Bunny CDN, Amazon S3, Cloudflare R2, Google Cloud Storage, DigitalOcean and more <= 4.7.5 - Unauthenticated Stored Cross-Site Scripting via Cloudflare Stream Webhook Endpoint\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-09 19:23:34",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "007aeb78-ffae-4944-a9f5-2d802f280686"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/007aeb78-ffae-4944-a9f5-2d802f280686?source=api-prod",
+  "cve": "CVE-2026-128114",
+  "affectedVersions": "<=4.7.5",
+  "severity": "high"
+}

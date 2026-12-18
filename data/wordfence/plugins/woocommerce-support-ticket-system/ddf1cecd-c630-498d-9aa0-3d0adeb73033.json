@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ddf1cecd-c630-498d-9aa0-3d0adeb73033/woocommerce-support-ticket-system",
+  "title": "WooCommerce Support Ticket System <= 17.7 - Unauthenticated Arbitrary File Deletion\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-11-08 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ddf1cecd-c630-498d-9aa0-3d0adeb73033"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ddf1cecd-c630-498d-9aa0-3d0adeb73033?source=api-prod",
+  "cve": "CVE-2024-10625",
+  "affectedVersions": "<=17.6",
+  "severity": "critical"
+}

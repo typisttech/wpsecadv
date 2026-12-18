@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/2d60ea41-c103-4b56-a920-d4b82698d630/cleantalk-spam-protect",
+  "title": "Spam protection, AntiSpam, FireWall by CleanTalk < 5.22 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-08-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2d60ea41-c103-4b56-a920-d4b82698d630"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2d60ea41-c103-4b56-a920-d4b82698d630?source=api-prod",
+  "affectedVersions": "<5.22",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/c51889e4-9ca2-4c3f-addb-8285579324f6/advanced-custom-fields-pro",
+  "title": "Advanced Custom Fields <= 5.10 - Missing Authorization to Information Disclosure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-12-02 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c51889e4-9ca2-4c3f-addb-8285579324f6"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c51889e4-9ca2-4c3f-addb-8285579324f6?source=api-prod",
+  "cve": "CVE-2021-20865",
+  "affectedVersions": "<5.11",
+  "severity": "high"
+}

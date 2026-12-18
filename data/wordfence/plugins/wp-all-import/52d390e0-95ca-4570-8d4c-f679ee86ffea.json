@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/52d390e0-95ca-4570-8d4c-f679ee86ffea/wp-all-import",
+  "title": "Import any XML or CSV File to WordPress <= 3.2.4 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-02-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "52d390e0-95ca-4570-8d4c-f679ee86ffea"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/52d390e0-95ca-4570-8d4c-f679ee86ffea?source=api-prod",
+  "affectedVersions": "<=3.2.4",
+  "severity": "high"
+}

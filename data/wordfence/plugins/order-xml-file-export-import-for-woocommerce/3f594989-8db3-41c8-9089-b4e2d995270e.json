@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/3f594989-8db3-41c8-9089-b4e2d995270e/order-xml-file-export-import-for-woocommerce",
+  "title": "Order XML File Export Import for WooCommerce < 1.2.3 - Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2018-12-28 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "3f594989-8db3-41c8-9089-b4e2d995270e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/3f594989-8db3-41c8-9089-b4e2d995270e?source=api-prod",
+  "affectedVersions": "<1.2.3",
+  "severity": "medium"
+}

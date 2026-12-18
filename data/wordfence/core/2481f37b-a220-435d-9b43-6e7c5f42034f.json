@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/2481f37b-a220-435d-9b43-6e7c5f42034f/wordpress",
+  "title": "WordPress Core < 4.7.2 -  Arbitrary Page Modification\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2017-01-26 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2481f37b-a220-435d-9b43-6e7c5f42034f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2481f37b-a220-435d-9b43-6e7c5f42034f?source=api-prod",
+  "cve": "CVE-2017-1001000",
+  "affectedVersions": "<3.7|>=3.7,<=3.7.17|>=3.8,<=3.8.17|>=3.9,<=3.9.15|>=4.0,<=4.0.14|>=4.1,<=4.1.14|>=4.2,<=4.2.11|>=4.3,<=4.3.7|>=4.4,<=4.4.6|>=4.5,<=4.5.5|>=4.6,<=4.6.2|>=4.7,<=4.7.1",
+  "severity": "high"
+}

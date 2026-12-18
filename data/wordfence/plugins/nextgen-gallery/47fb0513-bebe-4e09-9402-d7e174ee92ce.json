@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/47fb0513-bebe-4e09-9402-d7e174ee92ce/nextgen-gallery",
+  "title": "NextGen Gallery <= 2.0.65 - Arbitrary File Upload\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2014-05-20 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "47fb0513-bebe-4e09-9402-d7e174ee92ce"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/47fb0513-bebe-4e09-9402-d7e174ee92ce?source=api-prod",
+  "affectedVersions": "<=2.0.65",
+  "severity": "high"
+}

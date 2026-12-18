@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/a3ecc238-1f84-47fd-96b9-753d4b528c47/woocommerce-exporter",
+  "title": "WooCommerce - Store Exporter <= 2.3.1 - CSV Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-01-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a3ecc238-1f84-47fd-96b9-753d4b528c47"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a3ecc238-1f84-47fd-96b9-753d4b528c47?source=api-prod",
+  "affectedVersions": "<=2.3.1",
+  "severity": "medium"
+}

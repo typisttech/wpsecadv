@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/a8b0bad8-7ee6-4c7c-95da-7adf37c9cb1f/woocommerce-product-vendors",
+  "title": "WooCommerce Products Vendor <= 2.1.68 - Insecure Direct Object Reference to Vendor Commission Percentage Update\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-10-04 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a8b0bad8-7ee6-4c7c-95da-7adf37c9cb1f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a8b0bad8-7ee6-4c7c-95da-7adf37c9cb1f?source=api-prod",
+  "affectedVersions": "<=2.1.68",
+  "severity": "medium"
+}

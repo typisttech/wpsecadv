@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/9adfc632-2e47-4fea-ad87-41840cdab225/download-plugins-dashboard",
+  "title": "Download Plugins and Themes from Dashboard <= 1.8.5 - Authenticated (Admin+) Arbitrary File Download\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-05-17 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "9adfc632-2e47-4fea-ad87-41840cdab225"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9adfc632-2e47-4fea-ad87-41840cdab225?source=api-prod",
+  "cve": "CVE-2024-35162",
+  "affectedVersions": "<=1.8.5",
+  "severity": "medium"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/7b834a3c-6af0-48fd-aa13-985d226b546d/nextend-facebook-connect",
+  "title": "Nextend Facebook Connect <= 1.5.8 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-03-15 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "7b834a3c-6af0-48fd-aa13-985d226b546d"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/7b834a3c-6af0-48fd-aa13-985d226b546d?source=api-prod",
+  "affectedVersions": "<=1.5.8",
+  "severity": "high"
+}

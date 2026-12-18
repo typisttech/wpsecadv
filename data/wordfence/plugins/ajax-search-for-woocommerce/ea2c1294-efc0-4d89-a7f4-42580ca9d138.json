@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ea2c1294-efc0-4d89-a7f4-42580ca9d138/ajax-search-for-woocommerce",
+  "title": "FiboSearch – Ajax Search for WooCommerce <= 1.34.1 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-02 07:48:12",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ea2c1294-efc0-4d89-a7f4-42580ca9d138"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ea2c1294-efc0-4d89-a7f4-42580ca9d138?source=api-prod",
+  "cve": "CVE-2026-96553",
+  "affectedVersions": "<=1.34.1",
+  "severity": "medium"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/3762cd92-604a-4dac-a09e-6b4a08c4d804/duplicator",
+  "title": "Duplicator <= 0.5.14 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-04-10 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "3762cd92-604a-4dac-a09e-6b4a08c4d804"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/3762cd92-604a-4dac-a09e-6b4a08c4d804?source=api-prod",
+  "affectedVersions": "<=0.5.14",
+  "severity": "high"
+}

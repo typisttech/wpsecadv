@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/5287cf42-6d0a-4fd2-943d-e8e44fc08576/jetpack",
+  "title": "Jetpack <= 7.9 - Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2019-10-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "5287cf42-6d0a-4fd2-943d-e8e44fc08576"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5287cf42-6d0a-4fd2-943d-e8e44fc08576?source=api-prod",
+  "affectedVersions": "<5.1|>=5.1,<5.1.1|>=5.2,<5.2.2|>=5.3,<5.3.1|>=5.4,<5.4.1|>=5.5,<5.5.2|>=5.6,<5.6.2|>=5.7,<5.7.2|>=5.8,<5.8.1|>=5.9,<5.9.1|>=6.0,<6.0.1|>=6.1,<6.1.2|>=6.2,<6.2.2|>=6.3,<6.3.4|>=6.4,<6.4.3|>=6.5,<6.5.1|>=6.6,<6.6.2|>=6.7,<6.7.1|>=6.8,<6.8.2|>=6.9,<6.9.1|>=7.0,<7.0.2|>=7.1,<7.1.2|>=7.2,<7.2.2|>=7.3,<7.3.2|>=7.4,<7.4.2|>=7.5,<7.5.4|>=7.6,<7.6.1|>=7.7,<7.7.3|>=7.8,<7.8.1|>=7.9,<7.9.1",
+  "severity": "medium"
+}

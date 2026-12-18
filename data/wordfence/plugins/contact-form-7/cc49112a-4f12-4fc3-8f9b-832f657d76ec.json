@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/cc49112a-4f12-4fc3-8f9b-832f657d76ec/contact-form-7",
+  "title": "Contact Form 7 6.2 - 6.2.3 - Unauthenticated Arbitrary File Upload\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-31 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "cc49112a-4f12-4fc3-8f9b-832f657d76ec"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/cc49112a-4f12-4fc3-8f9b-832f657d76ec?source=api-prod",
+  "affectedVersions": ">=6.2,<=6.2.3",
+  "severity": "critical"
+}

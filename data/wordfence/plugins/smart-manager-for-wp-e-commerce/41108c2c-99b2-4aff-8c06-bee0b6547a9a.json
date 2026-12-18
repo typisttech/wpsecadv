@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/41108c2c-99b2-4aff-8c06-bee0b6547a9a/smart-manager-for-wp-e-commerce",
+  "title": "Smart Manager For WooCommerce < 3.9.7 - Unauthenticated SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-07-08 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "41108c2c-99b2-4aff-8c06-bee0b6547a9a"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/41108c2c-99b2-4aff-8c06-bee0b6547a9a?source=api-prod",
+  "affectedVersions": "<3.9.7",
+  "severity": "critical"
+}

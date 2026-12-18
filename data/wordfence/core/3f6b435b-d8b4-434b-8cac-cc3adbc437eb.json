@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/3f6b435b-d8b4-434b-8cac-cc3adbc437eb/wordpress",
+  "title": "WordPress Core <= 7.0.3 - Authenticated (Author+) Remote Code Execution via Malicious File Upload\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "3f6b435b-d8b4-434b-8cac-cc3adbc437eb"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/3f6b435b-d8b4-434b-8cac-cc3adbc437eb?source=api-prod",
+  "cve": "CVE-2026-65640",
+  "affectedVersions": ">=4.7.0,<=4.7.34|>=4.8.0,<=4.8.29|>=4.9.0,<=4.9.30|>=5.0.0,<=5.0.26|>=5.1.0,<=5.1.23|>=5.2.0,<=5.2.25|>=5.3.0,<=5.3.22|>=5.4.0,<=5.4.20|>=5.5.0,<=5.5.19|>=5.6.0,<=5.6.18|>=5.7.0,<=5.7.16|>=5.8.0,<=5.8.14|>=5.9.0,<=5.9.15|>=6.0.0,<=6.0.13|>=6.1.0,<=6.1.11|>=6.2.0,<=6.2.10|>=6.3.0,<=6.3.9|>=6.4.0,<=6.4.9|>=6.5.0,<=6.5.9|>=6.6.0,<=6.6.6|>=6.7.0,<=6.7.6|>=6.8.0,<=6.8.7|>=6.9.0,<=6.9.6|>=7.0.0,<=7.0.3",
+  "severity": "high"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/54044fd7-facf-4ac2-8c87-e30db78eba40/traveler",
+  "title": "Travel Booking WordPress Theme < 2.7.8.4 - Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2019-05-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "54044fd7-facf-4ac2-8c87-e30db78eba40"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/54044fd7-facf-4ac2-8c87-e30db78eba40?source=api-prod",
+  "affectedVersions": "<2.7.8.4",
+  "severity": "medium"
+}

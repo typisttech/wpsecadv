@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/6ff76d9b-aa12-4391-90cd-f9df36d4a3a5/wordpress",
+  "title": "WordPress Core <= 7.1.1 - Unauthenticated Local File Inclusion via locate_template() Path Traversal\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-09-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6ff76d9b-aa12-4391-90cd-f9df36d4a3a5"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6ff76d9b-aa12-4391-90cd-f9df36d4a3a5?source=api-prod",
+  "cve": "CVE-2026-87902",
+  "affectedVersions": ">=4.7,<=4.7.36|>=4.8,<=4.8.31|>=4.9,<=4.9.32|>=5.0,<=5.0.28|>=5.1,<=5.1.25|>=5.2,<=5.2.27|>=5.3,<=5.3.24|>=5.4,<=5.4.22|>=5.5,<=5.5.21|>=5.6,<=5.6.20|>=5.7,<=5.7.18|>=5.8,<=5.8.16|>=5.9,<=5.9.17|>=6.0,<=6.0.15|>=6.1,<=6.1.13|>=6.2,<=6.2.12|>=6.3,<=6.3.11|>=6.4,<=6.4.11|>=6.5,<=6.5.11|>=6.6,<=6.6.8|>=6.7,<=6.7.8|>=6.8,<=6.8.9|>=6.9,<=6.9.8|>=7.0,<=7.0.5|>=7.1,<=7.1.1",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/da69e87f-5426-4edc-8861-c92b78fc0aae/ideapush",
+  "title": "IdeaPush <= 8.77 - Unauthenticated Stored Cross-Site Scripting via 'tab' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-08 22:41:25",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "da69e87f-5426-4edc-8861-c92b78fc0aae"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/da69e87f-5426-4edc-8861-c92b78fc0aae?source=api-prod",
+  "cve": "CVE-2026-126013",
+  "affectedVersions": "<=8.77",
+  "severity": "high"
+}

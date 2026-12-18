@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/8ba90d0f-5ef9-4931-85a9-edf08275510f/wp-email",
+  "title": "WP-EMail <= 2.68.2 - Cross-Site Request Forgery to Log Deletion\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-05-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "8ba90d0f-5ef9-4931-85a9-edf08275510f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/8ba90d0f-5ef9-4931-85a9-edf08275510f?source=api-prod",
+  "cve": "CVE-2022-1630",
+  "affectedVersions": "<2.69.0",
+  "severity": "medium"
+}

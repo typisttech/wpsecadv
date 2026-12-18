@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b7c6aefb-fe66-40bb-820d-f27f7c3b35c2/updraftplus",
+  "title": "UpdraftPlus: WP Backup & Migration Plugin <= 1.26.15 and UpdraftPlus Premium <= 2.26.15.0 - Authenticated (Subscriber+) Second-Order SQL Injection to Remote Code Execution via User Profile Description\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-18 01:01:06",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b7c6aefb-fe66-40bb-820d-f27f7c3b35c2"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b7c6aefb-fe66-40bb-820d-f27f7c3b35c2?source=api-prod",
+  "cve": "CVE-2026-108761",
+  "affectedVersions": "<=1.26.15|>=2.0.0,<=2.26.15.0",
+  "severity": "high"
+}

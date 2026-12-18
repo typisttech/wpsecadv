@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/4f88cbad-9b45-4fd9-a268-c4ad42b3547f/current-template-name",
+  "title": "TempTool  [Show Current Template Info] <= 1.3.1 - Authenticated (Contributor+) Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-10-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4f88cbad-9b45-4fd9-a268-c4ad42b3547f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4f88cbad-9b45-4fd9-a268-c4ad42b3547f?source=api-prod",
+  "cve": "CVE-2025-62926",
+  "affectedVersions": "<=1.3.1",
+  "severity": "medium"
+}

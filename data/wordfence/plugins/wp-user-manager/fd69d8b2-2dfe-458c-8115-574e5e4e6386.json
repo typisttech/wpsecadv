@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/fd69d8b2-2dfe-458c-8115-574e5e4e6386/wp-user-manager",
+  "title": "WP User Manager – Registration Form, Login Form, User Profile Builder & Member Directory <= 2.10.6 - Unauthenticated Protection Mechanism Bypass\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "fd69d8b2-2dfe-458c-8115-574e5e4e6386"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/fd69d8b2-2dfe-458c-8115-574e5e4e6386?source=api-prod",
+  "cve": "CVE-2026-135806",
+  "affectedVersions": "<=2.10.6",
+  "severity": "medium"
+}

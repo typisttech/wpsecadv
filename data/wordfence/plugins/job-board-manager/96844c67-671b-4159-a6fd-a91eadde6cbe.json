@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/96844c67-671b-4159-a6fd-a91eadde6cbe/job-board-manager",
+  "title": "Job Board Manager <= 2.1.60 - Authenticated (Contributor+) PHP Object Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-04-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "96844c67-671b-4159-a6fd-a91eadde6cbe"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/96844c67-671b-4159-a6fd-a91eadde6cbe?source=api-prod",
+  "cve": "CVE-2025-32144",
+  "affectedVersions": "<=2.1.60",
+  "severity": "high"
+}

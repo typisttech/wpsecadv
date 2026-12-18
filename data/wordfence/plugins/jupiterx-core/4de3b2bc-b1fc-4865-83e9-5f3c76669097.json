@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/4de3b2bc-b1fc-4865-83e9-5f3c76669097/jupiterx-core",
+  "title": "Jupiter X Core <= 4.62.0 - Missing Authorization to Unauthenticated Limited File Download via 'file' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-06 14:07:36",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4de3b2bc-b1fc-4865-83e9-5f3c76669097"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4de3b2bc-b1fc-4865-83e9-5f3c76669097?source=api-prod",
+  "cve": "CVE-2026-120555",
+  "affectedVersions": "<=4.62.0",
+  "severity": "medium"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/4d3fd9b8-b9b7-4884-9188-6bf255058323/users-ultra",
+  "title": "Users Ultra Membership, Users Community and Member Profiles With PayPal Integration Plugin <= 1.3.58 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2014-10-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4d3fd9b8-b9b7-4884-9188-6bf255058323"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4d3fd9b8-b9b7-4884-9188-6bf255058323?source=api-prod",
+  "affectedVersions": "<=1.3.58",
+  "severity": "critical"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/e46ff294-0be1-47c1-8c21-f6242c6f832a/import-users-from-csv-with-meta",
+  "title": "Import and export users and customers 1.15 - Sensitive Data Exposure\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-01-01 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e46ff294-0be1-47c1-8c21-f6242c6f832a"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e46ff294-0be1-47c1-8c21-f6242c6f832a?source=api-prod",
+  "affectedVersions": "=1.15",
+  "severity": "high"
+}

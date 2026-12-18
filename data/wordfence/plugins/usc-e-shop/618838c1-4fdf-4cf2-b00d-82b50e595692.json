@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/618838c1-4fdf-4cf2-b00d-82b50e595692/usc-e-shop",
+  "title": "Welcart e-Commerce < 2.12.6 - Authenticated (Editor+) SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-28 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "618838c1-4fdf-4cf2-b00d-82b50e595692"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/618838c1-4fdf-4cf2-b00d-82b50e595692?source=api-prod",
+  "cve": "CVE-2026-111027",
+  "affectedVersions": "<2.12.6",
+  "severity": "medium"
+}

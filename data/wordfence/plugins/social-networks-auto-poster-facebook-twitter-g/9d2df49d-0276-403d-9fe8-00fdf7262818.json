@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/9d2df49d-0276-403d-9fe8-00fdf7262818/social-networks-auto-poster-facebook-twitter-g",
+  "title": "NextScripts: Social Networks Auto-Poster <= 3.4.17 - Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-05-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "9d2df49d-0276-403d-9fe8-00fdf7262818"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9d2df49d-0276-403d-9fe8-00fdf7262818?source=api-prod",
+  "affectedVersions": "<3.4.18",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/c90844e1-0502-4d08-888f-4835f63f8dd0/wordpress",
+  "title": "WordPress Core < 5.9.1 - jQuery Prototype Pollution\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-03-11 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c90844e1-0502-4d08-888f-4835f63f8dd0"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c90844e1-0502-4d08-888f-4835f63f8dd0?source=api-prod",
+  "cve": "CVE-2021-20083",
+  "affectedVersions": "<3.7|>=3.7,<=3.7.37|>=3.8,<=3.8.37|>=3.9,<=3.9.35|>=4.0,<=4.0.34|>=4.1,<=4.1.34|>=4.2,<=4.2.31|>=4.3,<=4.3.27|>=4.4,<=4.4.26|>=4.5,<=4.5.25|>=4.6,<=4.6.22|>=4.7,<=4.7.22|>=4.8,<=4.8.18|>=4.9,<=4.9.19|>=5.0,<=5.0.15|>=5.1,<=5.1.12|>=5.2,<=5.2.14|>=5.3,<=5.3.11|>=5.4,<=5.4.9|>=5.5,<=5.5.8|>=5.6,<=5.6.7|>=5.7,<=5.7.5|>=5.8,<=5.8.3|>=5.9,<=5.9.1",
+  "severity": "high"
+}

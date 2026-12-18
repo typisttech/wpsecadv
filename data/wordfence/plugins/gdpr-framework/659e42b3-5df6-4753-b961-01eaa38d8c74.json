@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/659e42b3-5df6-4753-b961-01eaa38d8c74/gdpr-framework",
+  "title": "The GDPR Framework By Data443 <= 2.5.3 - Authenticated (Subscriber+) Insufficient Verification of Data Authenticity to Arbitrary Comment Deletion via 'forget' Action via Mutable user_email\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-04 14:10:49",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "659e42b3-5df6-4753-b961-01eaa38d8c74"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/659e42b3-5df6-4753-b961-01eaa38d8c74?source=api-prod",
+  "cve": "CVE-2026-130149",
+  "affectedVersions": "<=2.5.3",
+  "severity": "medium"
+}

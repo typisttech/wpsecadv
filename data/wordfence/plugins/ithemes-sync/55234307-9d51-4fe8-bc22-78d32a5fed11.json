@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/55234307-9d51-4fe8-bc22-78d32a5fed11/ithemes-sync",
+  "title": "Solid Central <= 3.0.0 - Stored Cross-Site Scripting via packages\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-11-07 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "55234307-9d51-4fe8-bc22-78d32a5fed11"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/55234307-9d51-4fe8-bc22-78d32a5fed11?source=api-prod",
+  "affectedVersions": "<3.0.1",
+  "severity": "medium"
+}

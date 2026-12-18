@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/96288db4-2758-4562-8b26-0523926c9156/rencontre",
+  "title": "Rencontre – Dating Site <= 3.2.2 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2019-12-11 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "96288db4-2758-4562-8b26-0523926c9156"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/96288db4-2758-4562-8b26-0523926c9156?source=api-prod",
+  "affectedVersions": "<=3.2.2",
+  "severity": "high"
+}

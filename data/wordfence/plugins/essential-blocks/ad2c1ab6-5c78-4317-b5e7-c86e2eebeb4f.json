@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ad2c1ab6-5c78-4317-b5e7-c86e2eebeb4f/essential-blocks",
+  "title": "Essential Blocks <= 4.0.6 - Missing Authorization via templates\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-04-18 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ad2c1ab6-5c78-4317-b5e7-c86e2eebeb4f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ad2c1ab6-5c78-4317-b5e7-c86e2eebeb4f?source=api-prod",
+  "cve": "CVE-2023-2085",
+  "affectedVersions": "<=4.0.6",
+  "severity": "medium"
+}

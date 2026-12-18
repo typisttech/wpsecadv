@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/52d1f9a3-243e-4e2c-a752-f40b6d275121/woocommerce-abandoned-cart",
+  "title": "Abandoned Cart Lite for WooCommerce <= 5.16.0 - Improper Authorization via wcal_delete_expired_used_coupon_code\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-11-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "52d1f9a3-243e-4e2c-a752-f40b6d275121"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/52d1f9a3-243e-4e2c-a752-f40b6d275121?source=api-prod",
+  "affectedVersions": "<5.16.1",
+  "severity": "low"
+}

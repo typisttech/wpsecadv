@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/966b43ea-dbd3-4f1e-b803-08027fff6f8f/wp-vertical-image-slider",
+  "title": "wordpress vertical image slider plugin < 1.2 - Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-09-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "966b43ea-dbd3-4f1e-b803-08027fff6f8f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/966b43ea-dbd3-4f1e-b803-08027fff6f8f?source=api-prod",
+  "affectedVersions": "<1.2",
+  "severity": "medium"
+}

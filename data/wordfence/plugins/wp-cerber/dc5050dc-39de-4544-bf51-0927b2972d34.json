@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/dc5050dc-39de-4544-bf51-0927b2972d34/wp-cerber",
+  "title": "WP Cerber Security <= 9.0 - Authenticated (Admin+) Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-08-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "dc5050dc-39de-4544-bf51-0927b2972d34"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/dc5050dc-39de-4544-bf51-0927b2972d34?source=api-prod",
+  "affectedVersions": "<=9.0",
+  "severity": "medium"
+}

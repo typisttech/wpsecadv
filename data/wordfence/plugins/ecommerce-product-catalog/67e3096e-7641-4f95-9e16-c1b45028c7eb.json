@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/67e3096e-7641-4f95-9e16-c1b45028c7eb/ecommerce-product-catalog",
+  "title": "eCommerce Product Catalog Plugin for WordPress <= 3.0.70 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-10-10 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "67e3096e-7641-4f95-9e16-c1b45028c7eb"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/67e3096e-7641-4f95-9e16-c1b45028c7eb?source=api-prod",
+  "affectedVersions": "<=3.0.70",
+  "severity": "medium"
+}

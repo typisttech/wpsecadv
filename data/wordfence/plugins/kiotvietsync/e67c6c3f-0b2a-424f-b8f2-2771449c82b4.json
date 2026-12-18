@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/e67c6c3f-0b2a-424f-b8f2-2771449c82b4/kiotvietsync",
+  "title": "KiotViet Sync <= 1.8.5 - Missing Authorization to Authenticated (Subscriber+) Settings Update\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-11-04 18:55:11",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e67c6c3f-0b2a-424f-b8f2-2771449c82b4"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e67c6c3f-0b2a-424f-b8f2-2771449c82b4?source=api-prod",
+  "cve": "CVE-2025-12675",
+  "affectedVersions": "<=1.8.5",
+  "severity": "medium"
+}

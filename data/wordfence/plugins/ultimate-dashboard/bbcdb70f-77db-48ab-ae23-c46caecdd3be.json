@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/bbcdb70f-77db-48ab-ae23-c46caecdd3be/ultimate-dashboard",
+  "title": "Ultimate Dashboard <= 3.8.14 - Cross-Site Request Forgery to Module Activation/Deactivation\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-04-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "bbcdb70f-77db-48ab-ae23-c46caecdd3be"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/bbcdb70f-77db-48ab-ae23-c46caecdd3be?source=api-prod",
+  "cve": "CVE-2026-3140",
+  "affectedVersions": "<=3.8.14",
+  "severity": "medium"
+}

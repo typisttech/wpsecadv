@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/e74be387-1413-49c5-91c6-66e620562b42/wordpress-popup",
+  "title": "Hustle <= 7.6.4 = Authenticated (Administrator+) Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-04-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e74be387-1413-49c5-91c6-66e620562b42"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e74be387-1413-49c5-91c6-66e620562b42?source=api-prod",
+  "affectedVersions": "<=7.6.4",
+  "severity": "medium"
+}

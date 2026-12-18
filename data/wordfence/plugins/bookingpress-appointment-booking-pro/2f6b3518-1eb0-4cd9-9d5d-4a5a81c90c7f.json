@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/2f6b3518-1eb0-4cd9-9d5d-4a5a81c90c7f/bookingpress-appointment-booking-pro",
+  "title": "BookingPress Appointment Booking Pro <= 6.0.6 - Unauthenticated SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-20 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2f6b3518-1eb0-4cd9-9d5d-4a5a81c90c7f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2f6b3518-1eb0-4cd9-9d5d-4a5a81c90c7f?source=api-prod",
+  "cve": "CVE-2026-68566",
+  "affectedVersions": "<=6.0.6",
+  "severity": "high"
+}

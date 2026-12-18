@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/736e51d4-da1d-4252-a10f-d89eb6a68de4/ip2location-country-blocker",
+  "title": "IP2Location Country Blocker <= 2.26.4 - Subscriber+ Arbitrary Country Ban\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-01-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "736e51d4-da1d-4252-a10f-d89eb6a68de4"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/736e51d4-da1d-4252-a10f-d89eb6a68de4?source=api-prod",
+  "cve": "CVE-2021-25095",
+  "affectedVersions": "<=2.26.4",
+  "severity": "high"
+}

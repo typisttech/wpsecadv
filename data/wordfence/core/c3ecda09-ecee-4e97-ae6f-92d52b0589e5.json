@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/c3ecda09-ecee-4e97-ae6f-92d52b0589e5/wordpress",
+  "title": "WordPress <= 6.8.2 - Authenticated (Author+) Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-09-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c3ecda09-ecee-4e97-ae6f-92d52b0589e5"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c3ecda09-ecee-4e97-ae6f-92d52b0589e5?source=api-prod",
+  "cve": "CVE-2025-58674",
+  "affectedVersions": "<=4.7|>=4.7,<=4.7.30|>=4.8,<=4.8.26|>=4.9,<=4.9.27|>=5.0,<=5.0.23|>=5.1,<=5.1.20|>=5.2,<=5.2.22|>=5.3,<=5.3.19|>=5.4,<=5.4.17|>=5.5,<=5.5.16|>=5.6,<=5.6.15|>=5.7,<=5.7.13|>=5.8,<=5.8.11|>=5.9,<=5.9.11|>=6.0,<=6.0.10|>=6.1,<=6.1.8|>=6.2,<=6.2.7|>=6.3,<=6.3.6|>=6.4,<=6.4.6|>=6.5,<=6.5.6|>=6.6,<=6.6.3|>=6.7,<=6.7.3|>=6.8,<=6.8.2",
+  "severity": "medium"
+}

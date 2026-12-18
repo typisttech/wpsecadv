@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/170a4cf2-d379-4c4e-b9e5-fb3b3bd91a40/woocommerce-google-adwords-conversion-tracking-tag",
+  "title": "Pixel Manager for WooCommerce (PRO) <= 1.49.0 - Authenticated (Contributor+) Cross-Site Scripting via Shortcode\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-06-18 13:52:25",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "170a4cf2-d379-4c4e-b9e5-fb3b3bd91a40"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/170a4cf2-d379-4c4e-b9e5-fb3b3bd91a40?source=api-prod",
+  "cve": "CVE-2025-6201",
+  "affectedVersions": "<=1.49.0",
+  "severity": "medium"
+}

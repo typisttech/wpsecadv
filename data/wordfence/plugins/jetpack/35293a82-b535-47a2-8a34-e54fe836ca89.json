@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/35293a82-b535-47a2-8a34-e54fe836ca89/jetpack",
+  "title": "Jetpack – WP Security, Backup, Speed, & Growth < 4.2 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2017-04-26 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "35293a82-b535-47a2-8a34-e54fe836ca89"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/35293a82-b535-47a2-8a34-e54fe836ca89?source=api-prod",
+  "affectedVersions": "<4.2",
+  "severity": "medium"
+}

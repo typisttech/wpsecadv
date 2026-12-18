@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/dd7b72bb-2cf7-4a8d-b323-66c94b500cb0/wpqa",
+  "title": "WPQA - Builder forms Addon For WordPress < 5.7 - Information Disclosure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-08-01 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "dd7b72bb-2cf7-4a8d-b323-66c94b500cb0"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/dd7b72bb-2cf7-4a8d-b323-66c94b500cb0?source=api-prod",
+  "cve": "CVE-2022-2198",
+  "affectedVersions": "<5.7",
+  "severity": "medium"
+}

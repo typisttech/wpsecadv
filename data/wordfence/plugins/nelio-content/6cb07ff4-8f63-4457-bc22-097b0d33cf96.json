@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/6cb07ff4-8f63-4457-bc22-097b0d33cf96/nelio-content",
+  "title": "Nelio Content <= 5.0.1 - Missing Authorization to Authenticated (Contributor+) Private/Draft Post Disclosure and Arbitrary Post Meta Update via 'url' Parameter of /nelio-content/v1/reference/search REST Endpoint\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-19 19:06:58",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6cb07ff4-8f63-4457-bc22-097b0d33cf96"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6cb07ff4-8f63-4457-bc22-097b0d33cf96?source=api-prod",
+  "cve": "CVE-2026-127171",
+  "affectedVersions": "<=5.0.1",
+  "severity": "medium"
+}

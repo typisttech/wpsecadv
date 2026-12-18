@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/a07e05b8-590e-41fa-acf7-bcaac4ee8615/wpcf7-redirect",
+  "title": "Redirection for Contact Form 7 <= 3.2.14 - Missing Authorization to Unauthenticated Arbitrary Post Meta Modification and Arbitrary File Copy via 'wpcf7-redirect' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-05 20:45:36",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a07e05b8-590e-41fa-acf7-bcaac4ee8615"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a07e05b8-590e-41fa-acf7-bcaac4ee8615?source=api-prod",
+  "cve": "CVE-2026-120659",
+  "affectedVersions": "<=3.2.14",
+  "severity": "medium"
+}

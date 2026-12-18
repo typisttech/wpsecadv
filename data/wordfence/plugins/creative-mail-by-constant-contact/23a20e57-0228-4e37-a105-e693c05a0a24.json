@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/23a20e57-0228-4e37-a105-e693c05a0a24/creative-mail-by-constant-contact",
+  "title": "Creative Mail <= 1.5.4 - Cross-Site Request Forgery to Plugin Deactivation\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-10-28 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "23a20e57-0228-4e37-a105-e693c05a0a24"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/23a20e57-0228-4e37-a105-e693c05a0a24?source=api-prod",
+  "cve": "CVE-2022-40686",
+  "affectedVersions": "<=1.5.4",
+  "severity": "high"
+}

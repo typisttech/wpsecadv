@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/4e7f310e-1e10-44dd-9928-23e63af21fef/bp-better-messages",
+  "title": "Better Messages <= 1.9.10.68 - Authorization Bypass to Blocking Control Bypass\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-11-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4e7f310e-1e10-44dd-9928-23e63af21fef"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4e7f310e-1e10-44dd-9928-23e63af21fef?source=api-prod",
+  "cve": "CVE-2022-40216",
+  "affectedVersions": "<=1.9.10.68",
+  "severity": "medium"
+}

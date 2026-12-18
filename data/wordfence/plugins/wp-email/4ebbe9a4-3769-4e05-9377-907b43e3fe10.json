@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/4ebbe9a4-3769-4e05-9377-907b43e3fe10/wp-email",
+  "title": "WP-EMail <= 2.67.2 - Unauthenticated Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-07-07 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4ebbe9a4-3769-4e05-9377-907b43e3fe10"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4ebbe9a4-3769-4e05-9377-907b43e3fe10?source=api-prod",
+  "affectedVersions": "<=2.67.2",
+  "severity": "high"
+}

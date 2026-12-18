@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/ff6e6101-8ba5-4cc7-9b02-67a0d9a978b6/browser-and-operating-system-finder",
+  "title": "Browser and Operating System Finder <= 1.2 - Missing Authorization\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-06-02 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ff6e6101-8ba5-4cc7-9b02-67a0d9a978b6"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ff6e6101-8ba5-4cc7-9b02-67a0d9a978b6?source=api-prod",
+  "affectedVersions": "<=1.2",
+  "severity": "medium"
+}

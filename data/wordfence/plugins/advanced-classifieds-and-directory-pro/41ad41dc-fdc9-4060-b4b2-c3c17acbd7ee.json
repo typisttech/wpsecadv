@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/41ad41dc-fdc9-4060-b4b2-c3c17acbd7ee/advanced-classifieds-and-directory-pro",
+  "title": "Advanced Classifieds & Directory Pro <= 3.4.2 - Unauthenticated Non-Public Listing Custom Field Disclosure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-07 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "41ad41dc-fdc9-4060-b4b2-c3c17acbd7ee"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/41ad41dc-fdc9-4060-b4b2-c3c17acbd7ee?source=api-prod",
+  "cve": "CVE-2026-19074",
+  "affectedVersions": "<=3.4.2",
+  "severity": "medium"
+}

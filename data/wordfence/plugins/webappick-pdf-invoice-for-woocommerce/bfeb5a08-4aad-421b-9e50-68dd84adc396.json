@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/bfeb5a08-4aad-421b-9e50-68dd84adc396/webappick-pdf-invoice-for-woocommerce",
+  "title": "Challan <= 3.7.58 - Cross-Site Request Forgery to Arbitrary Options Update\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-05-07 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "bfeb5a08-4aad-421b-9e50-68dd84adc396"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/bfeb5a08-4aad-421b-9e50-68dd84adc396?source=api-prod",
+  "cve": "CVE-2025-47462",
+  "affectedVersions": "<=3.7.58",
+  "severity": "high"
+}

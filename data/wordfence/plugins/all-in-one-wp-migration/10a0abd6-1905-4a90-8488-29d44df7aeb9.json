@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/10a0abd6-1905-4a90-8488-29d44df7aeb9/all-in-one-wp-migration",
+  "title": "All-in-One WP Migration <= 6.97 - Authenticated Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2019-07-18 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "10a0abd6-1905-4a90-8488-29d44df7aeb9"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/10a0abd6-1905-4a90-8488-29d44df7aeb9?source=api-prod",
+  "affectedVersions": "<7.0",
+  "severity": "medium"
+}

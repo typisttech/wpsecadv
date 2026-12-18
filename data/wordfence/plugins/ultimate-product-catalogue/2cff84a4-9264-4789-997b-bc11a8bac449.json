@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/2cff84a4-9264-4789-997b-bc11a8bac449/ultimate-product-catalogue",
+  "title": "Ultimate Product Catalog <= 3.8.1 - Missing Authorization to Plugin Settings Update\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-06-17 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2cff84a4-9264-4789-997b-bc11a8bac449"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2cff84a4-9264-4789-997b-bc11a8bac449?source=api-prod",
+  "affectedVersions": "<3.8.2",
+  "severity": "medium"
+}

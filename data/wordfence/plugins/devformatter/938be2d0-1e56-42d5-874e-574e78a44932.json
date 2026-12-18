@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/938be2d0-1e56-42d5-874e-574e78a44932/devformatter",
+  "title": "Developer Formatter < 2013.0.1.41 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2013-01-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "938be2d0-1e56-42d5-874e-574e78a44932"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/938be2d0-1e56-42d5-874e-574e78a44932?source=api-prod",
+  "affectedVersions": "<2013.0.1.41",
+  "severity": "high"
+}

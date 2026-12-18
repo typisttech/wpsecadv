@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/0a6707ef-aab7-449c-8160-034bc188a998/wordpress",
+  "title": "WordPress Core < 6.4.3 - Authenticated(Administrator+) PHP File Upload\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2018-08-04 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "0a6707ef-aab7-449c-8160-034bc188a998"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/0a6707ef-aab7-449c-8160-034bc188a998?source=api-prod",
+  "cve": "CVE-2018-14028",
+  "affectedVersions": "<4.1|>=4.1,<=4.1.39|>=4.2,<=4.2.36|>=4.3,<=4.3.32|>=4.4,<=4.4.31|>=4.5,<=4.5.30|>=4.6,<=4.6.27|>=4.7,<=4.7.27|>=4.8,<=4.8.23|>=4.9,<=4.9.24|>=5.0,<=5.0.20|>=5.1,<=5.1.17|>=5.2,<=5.2.19|>=5.3,<=5.3.16|>=5.4,<=5.4.14|>=5.5,<=5.5.13|>=5.6,<=5.6.12|>=5.7,<=5.7.10|>=5.8,<=5.8.8|>=5.9,<=5.9.8|>=6.0,<=6.0.6|>=6.1,<=6.1.4|>=6.2,<=6.2.3|>=6.3,<=6.3.2|>=6.4,<=6.4.2",
+  "severity": "medium"
+}

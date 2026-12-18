@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/7046717a-6f63-4a64-b4a3-ce52f2e0b000/shopengine",
+  "title": "ShopEngine – All-in-One Elementor WooCommerce Builder with eCommerce Templates & Woo Widgets < 4.9.11 - Authenticated (Contributor+) Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-03 08:46:20",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "7046717a-6f63-4a64-b4a3-ce52f2e0b000"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/7046717a-6f63-4a64-b4a3-ce52f2e0b000?source=api-prod",
+  "cve": "CVE-2026-138139",
+  "affectedVersions": "<4.9.11",
+  "severity": "medium"
+}

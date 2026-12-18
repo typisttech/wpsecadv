@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/c709b2d8-8bc2-40e8-91be-81063858d5a9/searchpro",
+  "title": "BerqWP: Page Speed, Cache and Core Web Vitals Optimization < 5.0.0 - Unauthenticated Sensitive Information Exposure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-04 08:33:52",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c709b2d8-8bc2-40e8-91be-81063858d5a9"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c709b2d8-8bc2-40e8-91be-81063858d5a9?source=api-prod",
+  "cve": "CVE-2026-143994",
+  "affectedVersions": "<5.0.0",
+  "severity": "medium"
+}

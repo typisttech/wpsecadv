@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b0c4ed13-2645-40c5-80ce-6d41a0e71a6f/shopmagic-for-woocommerce",
+  "title": "ShopMagic – email automation for WordPress < 4.9.8 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b0c4ed13-2645-40c5-80ce-6d41a0e71a6f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b0c4ed13-2645-40c5-80ce-6d41a0e71a6f?source=api-prod",
+  "cve": "CVE-2026-148650",
+  "affectedVersions": "<4.9.8",
+  "severity": "medium"
+}

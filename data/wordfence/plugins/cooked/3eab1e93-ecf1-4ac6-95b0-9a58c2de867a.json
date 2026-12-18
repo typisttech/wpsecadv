@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/3eab1e93-ecf1-4ac6-95b0-9a58c2de867a/cooked",
+  "title": "Cooked <= 1.7.9 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-06-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "3eab1e93-ecf1-4ac6-95b0-9a58c2de867a"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/3eab1e93-ecf1-4ac6-95b0-9a58c2de867a?source=api-prod",
+  "affectedVersions": "<=1.7.9",
+  "severity": "medium"
+}
