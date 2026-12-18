@@ -19,7 +19,7 @@ jobs:
       contents: read
       pull-requests: read
     cache-mode: none
-    uses: typisttech/.github/.github/workflows/dependabot-auto-merge.yml@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
+    uses: typisttech/.github/.github/workflows/dependabot-auto-merge.yml@ba6fc88260eadadaf5bfa432afbb8a9a15666161 # v10.1.1
     with:
       minor: true
       patch: true

@@ -34,7 +34,7 @@ jobs:
 
       - run: go generate ./internal/advisory ./internal/packagist
 
-      - uses: typisttech/.github/.github/actions/create-auto-merged-pull-request@5e9595069a8ee54c34da295f88d025ffe2c253da # v10.0.2
+      - uses: typisttech/.github/.github/actions/create-auto-merged-pull-request@ba6fc88260eadadaf5bfa432afbb8a9a15666161 # v10.1.1
         with:
           client-id: ${{ vars.TASTENDRUCK_CLIENT_ID }}
           private-key: ${{ secrets.TASTENDRUCK_PRIVATE_KEY }}
