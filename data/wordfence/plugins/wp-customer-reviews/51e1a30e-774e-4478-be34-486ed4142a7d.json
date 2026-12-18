@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/51e1a30e-774e-4478-be34-486ed4142a7d/wp-customer-reviews",
+  "title": "WP Customer Reviews <= 3.4.2 - Multiple Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-08-20 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "51e1a30e-774e-4478-be34-486ed4142a7d"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/51e1a30e-774e-4478-be34-486ed4142a7d?source=api-prod",
+  "cve": "CVE-2021-24135",
+  "affectedVersions": "<=3.4.2",
+  "severity": "medium"
+}

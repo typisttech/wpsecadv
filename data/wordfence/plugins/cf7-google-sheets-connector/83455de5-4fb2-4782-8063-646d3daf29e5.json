@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/83455de5-4fb2-4782-8063-646d3daf29e5/cf7-google-sheets-connector",
+  "title": "GSheetConnector <= 5.2.1 - Authenticated (Administrator+) SQL Injection via 's' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-07-31 19:30:52",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "83455de5-4fb2-4782-8063-646d3daf29e5"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/83455de5-4fb2-4782-8063-646d3daf29e5?source=api-prod",
+  "cve": "CVE-2026-16614",
+  "affectedVersions": "<=5.2.1",
+  "severity": "medium"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/f5292c55-6445-4aec-b06e-6e625794d842/ml-slider",
+  "title": "Slider, Gallery, and Carousel by MetaSlider <= 3.17.1 - Authenticated Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-08-28 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f5292c55-6445-4aec-b06e-6e625794d842"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f5292c55-6445-4aec-b06e-6e625794d842?source=api-prod",
+  "affectedVersions": "<3.17.2",
+  "severity": "medium"
+}

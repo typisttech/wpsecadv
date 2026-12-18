@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b7fca965-86f8-4ee4-a9d6-cb18fe5f098e/user-submitted-posts",
+  "title": "User Submitted Posts <= 20230901 - Authenticated (Contributor+) Stored Cross-Site Scripting via Shortcode\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-09-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b7fca965-86f8-4ee4-a9d6-cb18fe5f098e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b7fca965-86f8-4ee4-a9d6-cb18fe5f098e?source=api-prod",
+  "cve": "CVE-2023-7251",
+  "affectedVersions": "<=20230901",
+  "severity": "medium"
+}

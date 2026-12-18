@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/c55ca7d4-6bc0-49c9-8ce0-50fff8775a76/fv-wordpress-flowplayer",
+  "title": "FV Flowplayer Video Player <= 7.5.37.7212 - Insufficient Input Validation to Unauthenticated Stored Cross-Site Scripting and Arbitrary Usermeta Update\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-08-24 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c55ca7d4-6bc0-49c9-8ce0-50fff8775a76"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c55ca7d4-6bc0-49c9-8ce0-50fff8775a76?source=api-prod",
+  "cve": "CVE-2023-4520",
+  "affectedVersions": "<=7.5.37.7212",
+  "severity": "medium"
+}

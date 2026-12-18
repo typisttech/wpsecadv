@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/dd9826d7-f8f5-4d3d-8145-3d4e6a63d784/wp-hotel-booking",
+  "title": "WP Hotel Booking <= 1.10.1 - Cross-Site Request Forgery Bypass\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-09-16 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "dd9826d7-f8f5-4d3d-8145-3d4e6a63d784"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/dd9826d7-f8f5-4d3d-8145-3d4e6a63d784?source=api-prod",
+  "cve": "CVE-2020-36757",
+  "affectedVersions": "<1.10.2",
+  "severity": "medium"
+}

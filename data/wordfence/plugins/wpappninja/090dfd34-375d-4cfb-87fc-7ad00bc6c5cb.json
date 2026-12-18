@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/090dfd34-375d-4cfb-87fc-7ad00bc6c5cb/wpappninja",
+  "title": "WPMobile.App – Android and iOS App Builder <= 11.86 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "090dfd34-375d-4cfb-87fc-7ad00bc6c5cb"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/090dfd34-375d-4cfb-87fc-7ad00bc6c5cb?source=api-prod",
+  "cve": "CVE-2026-112359",
+  "affectedVersions": "<=11.86",
+  "severity": "medium"
+}

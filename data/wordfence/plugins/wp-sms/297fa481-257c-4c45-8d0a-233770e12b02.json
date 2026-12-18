@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/297fa481-257c-4c45-8d0a-233770e12b02/wp-sms",
+  "title": "WSMS (formerly WP SMS): SMS Notifications, OTP Login and WooCommerce SMS <= 7.2.14 - Missing Authorization to Authenticated (Author+) Arbitrary SMS Sending via 'wpsms_text_template' and 'wps_send_to' Parameters\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-20 17:39:48",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "297fa481-257c-4c45-8d0a-233770e12b02"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/297fa481-257c-4c45-8d0a-233770e12b02?source=api-prod",
+  "cve": "CVE-2026-131577",
+  "affectedVersions": "<=7.2.14",
+  "severity": "medium"
+}

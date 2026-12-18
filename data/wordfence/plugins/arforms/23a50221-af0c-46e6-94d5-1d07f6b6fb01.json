@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/23a50221-af0c-46e6-94d5-1d07f6b6fb01/arforms",
+  "title": "ARforms <= 7.2.4 - Unauthenticated Stored Cross-Site Scripting via Referer Header\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-10 19:05:30",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "23a50221-af0c-46e6-94d5-1d07f6b6fb01"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/23a50221-af0c-46e6-94d5-1d07f6b6fb01?source=api-prod",
+  "cve": "CVE-2026-12424",
+  "affectedVersions": "<=7.2.4",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ebe431a7-b552-4891-9784-c6a7353228da/ebook-store",
+  "title": "Ebook Store <= 5.8001 - Unauthenticated Full Path Disclosure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-08-01 13:11:47",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ebe431a7-b552-4891-9784-c6a7353228da"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ebe431a7-b552-4891-9784-c6a7353228da?source=api-prod",
+  "cve": "CVE-2024-6567",
+  "affectedVersions": "<=5.8001",
+  "severity": "medium"
+}

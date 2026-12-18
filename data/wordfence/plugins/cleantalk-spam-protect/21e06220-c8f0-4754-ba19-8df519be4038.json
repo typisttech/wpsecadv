@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/21e06220-c8f0-4754-ba19-8df519be4038/cleantalk-spam-protect",
+  "title": "AntiSpam by CleanTalk <= 5.185 - Authenticated (Administrator+) SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-10-03 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "21e06220-c8f0-4754-ba19-8df519be4038"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/21e06220-c8f0-4754-ba19-8df519be4038?source=api-prod",
+  "cve": "CVE-2022-3302",
+  "affectedVersions": "<=5.185",
+  "severity": "high"
+}

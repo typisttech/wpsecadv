@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/cd93da2b-a64d-45a0-8d6c-e2a93ef20e13/wp-to-hootsuite",
+  "title": "WordPress to Hootsuite <= 1.4.5 - Authenticated (Admin+) Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-08-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "cd93da2b-a64d-45a0-8d6c-e2a93ef20e13"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/cd93da2b-a64d-45a0-8d6c-e2a93ef20e13?source=api-prod",
+  "affectedVersions": "<=1.4.5",
+  "severity": "medium"
+}

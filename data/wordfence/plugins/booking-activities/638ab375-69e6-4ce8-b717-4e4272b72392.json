@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/638ab375-69e6-4ce8-b717-4e4272b72392/booking-activities",
+  "title": "Booking Activities < 1.19.7 - Authenticated (Subscriber+) PHP Object Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-03 11:29:15",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "638ab375-69e6-4ce8-b717-4e4272b72392"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/638ab375-69e6-4ce8-b717-4e4272b72392?source=api-prod",
+  "cve": "CVE-2026-136014",
+  "affectedVersions": "<1.19.7",
+  "severity": "high"
+}

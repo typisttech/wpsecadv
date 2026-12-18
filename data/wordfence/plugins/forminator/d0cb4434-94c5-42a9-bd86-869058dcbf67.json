@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/d0cb4434-94c5-42a9-bd86-869058dcbf67/forminator",
+  "title": "Forminator <= 1.22.1 - Missing Authorization on 'hubspot_support_request' AJAX function\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-04-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d0cb4434-94c5-42a9-bd86-869058dcbf67"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d0cb4434-94c5-42a9-bd86-869058dcbf67?source=api-prod",
+  "affectedVersions": "<=1.22.1",
+  "severity": "medium"
+}

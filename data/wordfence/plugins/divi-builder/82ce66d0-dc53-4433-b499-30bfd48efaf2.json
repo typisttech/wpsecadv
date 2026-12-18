@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/82ce66d0-dc53-4433-b499-30bfd48efaf2/divi-builder",
+  "title": "Elegant Themes Divi 3.23 - 4.0.9, Divi Extra 2.23 - 4.0.9, Divi Builder 2.23 - 4.0.9 - PHP Code Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-01-04 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "82ce66d0-dc53-4433-b499-30bfd48efaf2"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/82ce66d0-dc53-4433-b499-30bfd48efaf2?source=api-prod",
+  "affectedVersions": ">=2.23,<=4.0.9",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b043197c-4477-4663-abb8-5840173c574d/easy-wp-smtp",
+  "title": "Easy WP SMTP by SendLayer <= 2.3.0 - Exposure of Sensitive Information via the UI\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-06-12 20:02:54",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b043197c-4477-4663-abb8-5840173c574d"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b043197c-4477-4663-abb8-5840173c574d?source=api-prod",
+  "cve": "CVE-2024-3073",
+  "affectedVersions": "<=2.3.0",
+  "severity": "low"
+}

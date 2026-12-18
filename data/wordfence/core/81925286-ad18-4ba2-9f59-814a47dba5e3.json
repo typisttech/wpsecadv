@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/81925286-ad18-4ba2-9f59-814a47dba5e3/wordpress",
+  "title": "WordPress Core 5.9.0 - 7.1.3 - Authenticated (Contributor+) Stored Cross-Site Scripting via Navigation Block Labels\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-29 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "81925286-ad18-4ba2-9f59-814a47dba5e3"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/81925286-ad18-4ba2-9f59-814a47dba5e3?source=api-prod",
+  "affectedVersions": ">=5.9.0,<=5.9.19|>=6.0.0,<=6.0.17|>=6.1.0,<=6.1.15|>=6.2.0,<=6.2.14|>=6.3.0,<=6.3.13|>=6.4.0,<=6.4.13|>=6.5.0,<=6.5.13|>=6.6.0,<=6.6.10|>=6.7.0,<=6.7.10|>=6.8.0,<=6.8.11|>=6.9.0,<=6.9.10|>=7.0.0,<=7.0.7|>=7.1.0,<=7.1.3",
+  "severity": "medium"
+}

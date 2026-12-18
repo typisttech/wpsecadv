@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/242e99d1-db27-45fa-a90d-5a26c2d1901b/ultimate-addons-for-gutenberg",
+  "title": "Spectra – WordPress Gutenberg Blocks <= 2.3.1 - Missing Authorization Checks\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-01-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "242e99d1-db27-45fa-a90d-5a26c2d1901b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/242e99d1-db27-45fa-a90d-5a26c2d1901b?source=api-prod",
+  "affectedVersions": "<=2.3.1",
+  "severity": "medium"
+}

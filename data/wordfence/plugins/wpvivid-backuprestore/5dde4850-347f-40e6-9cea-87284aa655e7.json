@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/5dde4850-347f-40e6-9cea-87284aa655e7/wpvivid-backuprestore",
+  "title": "Migration, Backup, Staging – WPvivid <= 0.9.75 - Authenticated (Admin+) Directory Traversal\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-08-16 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "5dde4850-347f-40e6-9cea-87284aa655e7"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5dde4850-347f-40e6-9cea-87284aa655e7?source=api-prod",
+  "affectedVersions": "<=0.9.75",
+  "severity": "medium"
+}

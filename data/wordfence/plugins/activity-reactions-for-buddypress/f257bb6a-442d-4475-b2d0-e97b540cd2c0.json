@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/f257bb6a-442d-4475-b2d0-e97b540cd2c0/activity-reactions-for-buddypress",
+  "title": "Activity Reactions For Buddypress <= 1.0.22 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-04-10 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f257bb6a-442d-4475-b2d0-e97b540cd2c0"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f257bb6a-442d-4475-b2d0-e97b540cd2c0?source=api-prod",
+  "cve": "CVE-2025-31006",
+  "affectedVersions": "<=1.0.22",
+  "severity": "medium"
+}

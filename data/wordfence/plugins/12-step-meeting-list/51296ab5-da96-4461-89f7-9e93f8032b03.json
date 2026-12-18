@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/51296ab5-da96-4461-89f7-9e93f8032b03/12-step-meeting-list",
+  "title": "12 Step Meeting List <= 3.18.3 - Authenticated (Contributor+) Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-08-14 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "51296ab5-da96-4461-89f7-9e93f8032b03"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/51296ab5-da96-4461-89f7-9e93f8032b03?source=api-prod",
+  "cve": "CVE-2025-54054",
+  "affectedVersions": "<=3.18.3",
+  "severity": "medium"
+}

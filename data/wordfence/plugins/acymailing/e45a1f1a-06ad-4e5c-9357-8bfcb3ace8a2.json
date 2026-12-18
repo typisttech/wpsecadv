@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/e45a1f1a-06ad-4e5c-9357-8bfcb3ace8a2/acymailing",
+  "title": "AcyMailing – An Ultimate Newsletter Plugin and Marketing Automation Solution for WordPress < 11.2.0 - Unauthenticated Sensitive Information Exposure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-03 11:30:57",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e45a1f1a-06ad-4e5c-9357-8bfcb3ace8a2"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e45a1f1a-06ad-4e5c-9357-8bfcb3ace8a2?source=api-prod",
+  "cve": "CVE-2026-135988",
+  "affectedVersions": "<11.2.0",
+  "severity": "medium"
+}

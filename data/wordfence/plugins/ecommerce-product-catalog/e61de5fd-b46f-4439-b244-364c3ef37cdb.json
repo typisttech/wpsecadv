@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/e61de5fd-b46f-4439-b244-364c3ef37cdb/ecommerce-product-catalog",
+  "title": "eCommerce Product Catalog <= 3.6.5 - Unauthenticated Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-30 08:24:47",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e61de5fd-b46f-4439-b244-364c3ef37cdb"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e61de5fd-b46f-4439-b244-364c3ef37cdb?source=api-prod",
+  "cve": "CVE-2026-116851",
+  "affectedVersions": "<=3.6.5",
+  "severity": "high"
+}

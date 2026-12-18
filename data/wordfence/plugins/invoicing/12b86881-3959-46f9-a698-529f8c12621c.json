@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/12b86881-3959-46f9-a698-529f8c12621c/invoicing",
+  "title": "Payment forms, Buy now buttons, and Invoicing System | GetPaid 2.8.63 - 2.8.64 - Unauthenticated Free Item Acquisition\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-11 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "12b86881-3959-46f9-a698-529f8c12621c"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/12b86881-3959-46f9-a698-529f8c12621c?source=api-prod",
+  "cve": "CVE-2026-123668",
+  "affectedVersions": ">=2.8.63,<=2.8.64",
+  "severity": "medium"
+}

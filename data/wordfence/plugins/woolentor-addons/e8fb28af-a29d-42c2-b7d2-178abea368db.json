@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/e8fb28af-a29d-42c2-b7d2-178abea368db/woolentor-addons",
+  "title": "ShopLentor – All-in-One WooCommerce Growth & Store Enhancement Plugin <= 3.5.7 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-13 14:07:18",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e8fb28af-a29d-42c2-b7d2-178abea368db"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e8fb28af-a29d-42c2-b7d2-178abea368db?source=api-prod",
+  "cve": "CVE-2026-125733",
+  "affectedVersions": "<=3.5.7",
+  "severity": "medium"
+}

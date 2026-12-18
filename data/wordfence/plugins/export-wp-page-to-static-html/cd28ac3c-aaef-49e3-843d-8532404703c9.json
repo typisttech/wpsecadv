@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/cd28ac3c-aaef-49e3-843d-8532404703c9/export-wp-page-to-static-html",
+  "title": "Export WP Page to Static HTML & PDF <= 4.3.4 - Unauthenticated Cookie Exposure via Log File\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-12-12 15:39:07",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "cd28ac3c-aaef-49e3-843d-8532404703c9"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/cd28ac3c-aaef-49e3-843d-8532404703c9?source=api-prod",
+  "cve": "CVE-2025-11693",
+  "affectedVersions": "<=4.3.4",
+  "severity": "critical"
+}

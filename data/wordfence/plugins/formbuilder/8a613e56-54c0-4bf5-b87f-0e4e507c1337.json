@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/8a613e56-54c0-4bf5-b87f-0e4e507c1337/formbuilder",
+  "title": "FormBuilder < 1.08 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-07-01 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "8a613e56-54c0-4bf5-b87f-0e4e507c1337"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/8a613e56-54c0-4bf5-b87f-0e4e507c1337?source=api-prod",
+  "affectedVersions": "<1.08",
+  "severity": "high"
+}

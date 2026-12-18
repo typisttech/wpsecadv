@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/a95cbc9e-146a-4b6d-bfb7-9f7ea5ec394e/wr-age-verification",
+  "title": "Wr Age Verification <= 1.0.0 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-07-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a95cbc9e-146a-4b6d-bfb7-9f7ea5ec394e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a95cbc9e-146a-4b6d-bfb7-9f7ea5ec394e?source=api-prod",
+  "affectedVersions": "<=1.0.0",
+  "severity": "medium"
+}

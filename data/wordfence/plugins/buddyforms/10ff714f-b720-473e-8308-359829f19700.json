@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/10ff714f-b720-473e-8308-359829f19700/buddyforms",
+  "title": "BuddyForms 2.8.8 - 2.10.0 - Unauthenticated Arbitrary Guest Attachment Deletion\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-29 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "10ff714f-b720-473e-8308-359829f19700"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/10ff714f-b720-473e-8308-359829f19700?source=api-prod",
+  "cve": "CVE-2026-118437",
+  "affectedVersions": ">=2.8.8,<=2.10.0",
+  "severity": "medium"
+}

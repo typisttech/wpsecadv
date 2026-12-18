@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/98730677-200b-4b1a-8568-7af8b2b0e94b/intelly-welcome-bar",
+  "title": "Welcome Bar <= 2.0.3 - Missing Authorization\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-03-31 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "98730677-200b-4b1a-8568-7af8b2b0e94b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/98730677-200b-4b1a-8568-7af8b2b0e94b?source=api-prod",
+  "affectedVersions": "<=2.0.3",
+  "severity": "medium"
+}

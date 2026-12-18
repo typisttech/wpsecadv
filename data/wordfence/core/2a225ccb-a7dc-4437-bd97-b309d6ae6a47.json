@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/2a225ccb-a7dc-4437-bd97-b309d6ae6a47/wordpress",
+  "title": "WordPress Core < 6.5.5 - Authenticated (Contributor+) Stored Cross-Site Scripting via Template Part Block\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-06-24 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2a225ccb-a7dc-4437-bd97-b309d6ae6a47"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2a225ccb-a7dc-4437-bd97-b309d6ae6a47?source=api-prod",
+  "cve": "CVE-2024-31111",
+  "affectedVersions": ">=5.9,<=5.9.9|>=6.0,<=6.0.8|>=6.1,<=6.1.6|>=6.2,<=6.2.5|>=6.3,<=6.3.4|>=6.4,<=6.4.4|>=6.5,<=6.5.4",
+  "severity": "medium"
+}

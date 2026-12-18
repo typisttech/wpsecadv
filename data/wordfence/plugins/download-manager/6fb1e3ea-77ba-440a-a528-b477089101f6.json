@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/6fb1e3ea-77ba-440a-a528-b477089101f6/download-manager",
+  "title": "Download Manager <= 3.3.71 (free) & 7.5.9 (Pro) Cross-Site Request Forgery\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6fb1e3ea-77ba-440a-a528-b477089101f6"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6fb1e3ea-77ba-440a-a528-b477089101f6?source=api-prod",
+  "cve": "CVE-2026-86611",
+  "affectedVersions": "<=3.3.70|>=4.0.0,<=7.5.8",
+  "severity": "medium"
+}

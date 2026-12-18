@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b256c288-07ea-46a2-ae76-0f90b4a33b6e/redux-framework",
+  "title": "Redux Framework <= 4.5.16 - Authenticated (Custom+) Stored Cross-Site Scripting via theme_opts Parameter via User Profile\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-04 15:51:44",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b256c288-07ea-46a2-ae76-0f90b4a33b6e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b256c288-07ea-46a2-ae76-0f90b4a33b6e?source=api-prod",
+  "cve": "CVE-2026-120533",
+  "affectedVersions": "<=4.5.16",
+  "severity": "medium"
+}

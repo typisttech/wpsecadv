@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/6aae5b1d-9b84-4628-b0b6-7b39054e08a0/wp-all-import-pro",
+  "title": "Import any XML or CSV File to WordPress <= 3.2.4 - Missing Authorization and Cross-Site Request Forgery Checks\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-02-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6aae5b1d-9b84-4628-b0b6-7b39054e08a0"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6aae5b1d-9b84-4628-b0b6-7b39054e08a0?source=api-prod",
+  "affectedVersions": "<=4.1.1",
+  "severity": "medium"
+}

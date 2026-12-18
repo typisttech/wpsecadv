@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/cda2465e-b17e-4b5c-ad86-3c3c7a354d03/ninja-forms",
+  "title": "Ninja Forms Contact Form – The Drag and Drop Form Builder for WordPress <= 3.6.7 - Email Address Disclosure\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-03-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "cda2465e-b17e-4b5c-ad86-3c3c7a354d03"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/cda2465e-b17e-4b5c-ad86-3c3c7a354d03?source=api-prod",
+  "affectedVersions": "<=3.6.7",
+  "severity": "medium"
+}

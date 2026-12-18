@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ab99fad1-687e-4e06-9302-28ad7eb9eb56/xagio-seo",
+  "title": "Xagio SEO & AEO <= 7.1.0.54 - Missing Authorization to Authenticated (Subscriber+) Arbitrary Post Meta Modification via 'xagio_save_seo_search' admin_post Action\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-25 22:25:31",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ab99fad1-687e-4e06-9302-28ad7eb9eb56"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ab99fad1-687e-4e06-9302-28ad7eb9eb56?source=api-prod",
+  "cve": "CVE-2026-133404",
+  "affectedVersions": "<=7.1.0.54",
+  "severity": "medium"
+}

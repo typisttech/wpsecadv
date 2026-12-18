@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/05f87510-28c3-4ad1-b2be-2408a199cf68/homey",
+  "title": "Homey <= 2.4.3 - Limited Authentication Bypass due to Missing Empty Value Check\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-03-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "05f87510-28c3-4ad1-b2be-2408a199cf68"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/05f87510-28c3-4ad1-b2be-2408a199cf68?source=api-prod",
+  "cve": "CVE-2025-0749",
+  "affectedVersions": "<=2.4.3",
+  "severity": "high"
+}

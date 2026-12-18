@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/1e6c1e98-72a2-4e74-bfd4-4054187d4d19/woocommerce",
+  "title": "WooCommerce <= 6.2.0 - Incorrect Authorization Checks on REST API Endpoints\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-02-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "1e6c1e98-72a2-4e74-bfd4-4054187d4d19"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/1e6c1e98-72a2-4e74-bfd4-4054187d4d19?source=api-prod",
+  "cve": "CVE-2022-0775",
+  "affectedVersions": "<=6.2.0",
+  "severity": "medium"
+}

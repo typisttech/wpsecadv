@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ec56fc7e-9752-4418-87b2-b27b09cf2654/masterstudy-lms-learning-management-system",
+  "title": "MasterStudy LMS <= 3.2.1 - Cross-Site Request Forgery\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-06-20 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ec56fc7e-9752-4418-87b2-b27b09cf2654"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ec56fc7e-9752-4418-87b2-b27b09cf2654?source=api-prod",
+  "cve": "CVE-2024-37093",
+  "affectedVersions": "<=3.2.1",
+  "severity": "medium"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/b0907cb0-b101-4c88-9a8b-b35133e1d0a2/miwoftp",
+  "title": "MiwoFTP < 1.0.6 - Cross-Site Request Forgery leading to Remote Code Execution\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-04-15 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b0907cb0-b101-4c88-9a8b-b35133e1d0a2"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b0907cb0-b101-4c88-9a8b-b35133e1d0a2?source=api-prod",
+  "affectedVersions": "<1.0.6",
+  "severity": "high"
+}

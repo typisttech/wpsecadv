@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/58ab78f2-199b-44e8-9213-8c46025b55fb/infility-global",
+  "title": "Infility Global <= 2.15.36 - Unauthenticated Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-01-15 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "58ab78f2-199b-44e8-9213-8c46025b55fb"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/58ab78f2-199b-44e8-9213-8c46025b55fb?source=api-prod",
+  "cve": "CVE-2025-68864",
+  "affectedVersions": "<=2.15.36",
+  "severity": "high"
+}

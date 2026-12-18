@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/5954c35a-7d0a-4bc5-9cad-3223e7be56eb/instawp-connect",
+  "title": "InstaWP Connect <= 0.1.0.8 - Cross-Site Request Forgery via create_file_db_manager\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-01-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "5954c35a-7d0a-4bc5-9cad-3223e7be56eb"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5954c35a-7d0a-4bc5-9cad-3223e7be56eb?source=api-prod",
+  "affectedVersions": "<=0.1.0.8",
+  "severity": "medium"
+}

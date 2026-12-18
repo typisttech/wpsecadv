@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/20835df3-677c-4136-af50-46bc272e4f9e/pie-register",
+  "title": "Pie Register – User Registration Forms. Invitation based registrations, Custom Login, Payments <= 3.7.2.3 - Open Redirect\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-10-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "20835df3-677c-4136-af50-46bc272e4f9e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/20835df3-677c-4136-af50-46bc272e4f9e?source=api-prod",
+  "affectedVersions": "<3.7.2.4",
+  "severity": "medium"
+}

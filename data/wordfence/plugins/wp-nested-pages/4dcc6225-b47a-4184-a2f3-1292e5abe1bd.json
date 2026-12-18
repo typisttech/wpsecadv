@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/4dcc6225-b47a-4184-a2f3-1292e5abe1bd/wp-nested-pages",
+  "title": "Nested Pages <= 3.1.20 - Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-06-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4dcc6225-b47a-4184-a2f3-1292e5abe1bd"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4dcc6225-b47a-4184-a2f3-1292e5abe1bd?source=api-prod",
+  "cve": "CVE-2022-1990",
+  "affectedVersions": "<3.1.21",
+  "severity": "medium"
+}

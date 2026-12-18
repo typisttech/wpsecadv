@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/6b98996c-96b1-4794-8719-359b5c1ef8ce/login-with-phone-number",
+  "title": "OTP Login With Phone Number, OTP Verification <= 1.8.78 - Authenticated (Subscriber+) Account Takeover\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-27 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6b98996c-96b1-4794-8719-359b5c1ef8ce"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6b98996c-96b1-4794-8719-359b5c1ef8ce?source=api-prod",
+  "cve": "CVE-2026-115967",
+  "affectedVersions": "<=1.8.78",
+  "severity": "high"
+}

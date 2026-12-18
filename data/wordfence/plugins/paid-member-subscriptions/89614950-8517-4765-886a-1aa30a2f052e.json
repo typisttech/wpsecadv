@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/89614950-8517-4765-886a-1aa30a2f052e/paid-member-subscriptions",
+  "title": "Paid Member Subscriptions <= 2.4.1 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-08-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "89614950-8517-4765-886a-1aa30a2f052e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/89614950-8517-4765-886a-1aa30a2f052e?source=api-prod",
+  "affectedVersions": "<2.4.2",
+  "severity": "medium"
+}

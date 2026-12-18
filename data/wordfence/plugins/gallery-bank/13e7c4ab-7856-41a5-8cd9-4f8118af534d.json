@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/13e7c4ab-7856-41a5-8cd9-4f8118af534d/gallery-bank",
+  "title": "Gallery Bank – WordPress Photo Gallery <= 3.0.101 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-02-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "13e7c4ab-7856-41a5-8cd9-4f8118af534d"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/13e7c4ab-7856-41a5-8cd9-4f8118af534d?source=api-prod",
+  "affectedVersions": "<=3.0.101",
+  "severity": "high"
+}

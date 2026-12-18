@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/fadc1374-fe4d-414a-af84-1a4de5b89807/404-solution",
+  "title": "404 Solution <= 2.33.0 - Sensitive Information Exposure\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-10-16 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "fadc1374-fe4d-414a-af84-1a4de5b89807"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/fadc1374-fe4d-414a-af84-1a4de5b89807?source=api-prod",
+  "affectedVersions": "<=2.33.0",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ac86043d-caf9-4c25-86b2-0e063c21b2d7/email-tracker",
+  "title": "Email Tracker <= 5.2.6 - Cross-Site Request Forgery\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-11-01 20:42:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ac86043d-caf9-4c25-86b2-0e063c21b2d7"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ac86043d-caf9-4c25-86b2-0e063c21b2d7?source=api-prod",
+  "cve": "CVE-2021-44777",
+  "affectedVersions": "<=5.2.6",
+  "severity": "medium"
+}

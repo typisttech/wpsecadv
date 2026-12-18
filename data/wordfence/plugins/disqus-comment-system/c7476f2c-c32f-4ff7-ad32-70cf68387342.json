@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/c7476f2c-c32f-4ff7-ad32-70cf68387342/disqus-comment-system",
+  "title": "Disqus Comment System < 2.76 -  Remote Code Execution\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2014-06-20 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c7476f2c-c32f-4ff7-ad32-70cf68387342"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c7476f2c-c32f-4ff7-ad32-70cf68387342?source=api-prod",
+  "affectedVersions": "<2.76",
+  "severity": "critical"
+}

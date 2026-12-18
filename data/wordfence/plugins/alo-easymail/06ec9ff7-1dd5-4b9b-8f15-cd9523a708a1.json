@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/06ec9ff7-1dd5-4b9b-8f15-cd9523a708a1/alo-easymail",
+  "title": "ALO EasyMail Newsletter <= 2.9.2 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-08-01 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "06ec9ff7-1dd5-4b9b-8f15-cd9523a708a1"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/06ec9ff7-1dd5-4b9b-8f15-cd9523a708a1?source=api-prod",
+  "affectedVersions": "<2.9.3",
+  "severity": "medium"
+}

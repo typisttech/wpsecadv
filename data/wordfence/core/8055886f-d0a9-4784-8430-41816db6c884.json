@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/8055886f-d0a9-4784-8430-41816db6c884/wordpress",
+  "title": "WordPress Core < 5.4.2 - Comment Disclosure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-06-10 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "8055886f-d0a9-4784-8430-41816db6c884"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/8055886f-d0a9-4784-8430-41816db6c884?source=api-prod",
+  "cve": "CVE-2020-25286",
+  "affectedVersions": "<3.7|>=3.7,<=3.7.33|>=3.8,<=3.8.33|>=3.9,<=3.9.31|>=4.0,<=4.0.30|>=4.1,<=4.1.30|>=4.2,<=4.2.27|>=4.3,<=4.3.23|>=4.4,<=4.4.22|>=4.5,<=4.5.21|>=4.6,<=4.6.18|>=4.7,<=4.7.17|>=4.8,<=4.8.13|>=4.9,<=4.9.14|>=5.0,<=5.0.9|>=5.1,<=5.1.5|>=5.2,<=5.2.6|>=5.3,<=5.3.3",
+  "severity": "medium"
+}

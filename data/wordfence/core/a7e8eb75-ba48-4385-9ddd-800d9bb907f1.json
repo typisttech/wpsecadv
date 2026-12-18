@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/a7e8eb75-ba48-4385-9ddd-800d9bb907f1/wordpress",
+  "title": "WordPress Core < 4.5.3 - Bypass sanitize_file_name Protection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-06-18 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a7e8eb75-ba48-4385-9ddd-800d9bb907f1"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a7e8eb75-ba48-4385-9ddd-800d9bb907f1?source=api-prod",
+  "cve": "CVE-2016-5839",
+  "affectedVersions": "<3.7|>=3.7,<=3.7.14|>=3.8,<=3.8.14|>=3.9,<=3.9.12|>=4.0,<=4.0.11|>=4.1,<=4.1.11|>=4.2,<=4.2.8|>=4.3,<=4.3.4|>=4.4,<=4.4.3|>=4.5,<=4.5.2",
+  "severity": "high"
+}

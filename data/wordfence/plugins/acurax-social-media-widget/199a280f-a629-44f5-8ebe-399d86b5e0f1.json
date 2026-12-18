@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/199a280f-a629-44f5-8ebe-399d86b5e0f1/acurax-social-media-widget",
+  "title": "Social Media Widget by Acurax < 2.2 - Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-08-19 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "199a280f-a629-44f5-8ebe-399d86b5e0f1"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/199a280f-a629-44f5-8ebe-399d86b5e0f1?source=api-prod",
+  "affectedVersions": "<2.2",
+  "severity": "high"
+}

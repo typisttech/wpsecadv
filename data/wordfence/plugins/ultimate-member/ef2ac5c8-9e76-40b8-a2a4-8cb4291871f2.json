@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ef2ac5c8-9e76-40b8-a2a4-8cb4291871f2/ultimate-member",
+  "title": "Ultimate Member <= 2.1.11 - Unauthenticated Privilege Escalation via User Meta\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-11-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ef2ac5c8-9e76-40b8-a2a4-8cb4291871f2"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ef2ac5c8-9e76-40b8-a2a4-8cb4291871f2?source=api-prod",
+  "cve": "CVE-2020-36155",
+  "affectedVersions": "<2.1.12",
+  "severity": "critical"
+}

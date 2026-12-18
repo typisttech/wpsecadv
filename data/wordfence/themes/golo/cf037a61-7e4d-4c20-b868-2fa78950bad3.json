@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/cf037a61-7e4d-4c20-b868-2fa78950bad3/golo",
+  "title": "Golo - City Travel Guide WordPress Theme < 1.3.3 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2020-07-11 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "cf037a61-7e4d-4c20-b868-2fa78950bad3"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/cf037a61-7e4d-4c20-b868-2fa78950bad3?source=api-prod",
+  "affectedVersions": "<1.3.3",
+  "severity": "high"
+}

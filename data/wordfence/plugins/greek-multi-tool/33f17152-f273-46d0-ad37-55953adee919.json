@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/33f17152-f273-46d0-ad37-55953adee919/greek-multi-tool",
+  "title": "Greek Multi Tool <= 2.3.1 - Unauthenticated Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-03-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "33f17152-f273-46d0-ad37-55953adee919"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/33f17152-f273-46d0-ad37-55953adee919?source=api-prod",
+  "affectedVersions": "<=2.3.1",
+  "severity": "high"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/d8b544ba-8530-4c00-a8a8-b24d8b68a33a/double-opt-in-for-download",
+  "title": "Double Opt-In for Download <= 2.0.9 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-06-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d8b544ba-8530-4c00-a8a8-b24d8b68a33a"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d8b544ba-8530-4c00-a8a8-b24d8b68a33a?source=api-prod",
+  "affectedVersions": "<2.1.0",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/64eb4bfe-09b4-43c7-9d7e-f14fc5edf3c1/stopbadbots",
+  "title": "WP Block and Stop Bad Bots <= 6.88 - SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-03-08 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "64eb4bfe-09b4-43c7-9d7e-f14fc5edf3c1"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/64eb4bfe-09b4-43c7-9d7e-f14fc5edf3c1?source=api-prod",
+  "cve": "CVE-2021-25070",
+  "affectedVersions": "<6.88",
+  "severity": "critical"
+}

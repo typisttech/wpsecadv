@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ef86b1f2-d5aa-4e83-a792-5fa35734b3d3/modula-best-grid-gallery",
+  "title": "Modula Image Gallery <= 2.11.10 - Authenticated (Author+) Arbitrary File Upload\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-01-07 20:18:18",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ef86b1f2-d5aa-4e83-a792-5fa35734b3d3"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ef86b1f2-d5aa-4e83-a792-5fa35734b3d3?source=api-prod",
+  "cve": "CVE-2024-12853",
+  "affectedVersions": "<=2.11.10",
+  "severity": "high"
+}

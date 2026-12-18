@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/fd15f5c3-f4c3-40d3-b0ae-eee7ed9ed434/spider-facebook",
+  "title": "Spider Facebook <= 1.0.8 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2014-09-07 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "fd15f5c3-f4c3-40d3-b0ae-eee7ed9ed434"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/fd15f5c3-f4c3-40d3-b0ae-eee7ed9ed434?source=api-prod",
+  "affectedVersions": "<=1.0.8",
+  "severity": "high"
+}

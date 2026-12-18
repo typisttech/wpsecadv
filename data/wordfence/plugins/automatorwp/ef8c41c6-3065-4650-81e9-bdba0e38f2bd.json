@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ef8c41c6-3065-4650-81e9-bdba0e38f2bd/automatorwp",
+  "title": "AutomatorWP – Automator plugin for no-code automations, webhooks & custom integrations in WordPress <= 5.6.7 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-04-23 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ef8c41c6-3065-4650-81e9-bdba0e38f2bd"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ef8c41c6-3065-4650-81e9-bdba0e38f2bd?source=api-prod",
+  "cve": "CVE-2026-40785",
+  "affectedVersions": "<=5.6.7",
+  "severity": "medium"
+}

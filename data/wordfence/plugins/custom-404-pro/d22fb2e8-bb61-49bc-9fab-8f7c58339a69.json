@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/d22fb2e8-bb61-49bc-9fab-8f7c58339a69/custom-404-pro",
+  "title": "Custom 404 Pro <= 3.7.2 - Unauthenticated SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-04-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d22fb2e8-bb61-49bc-9fab-8f7c58339a69"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d22fb2e8-bb61-49bc-9fab-8f7c58339a69?source=api-prod",
+  "affectedVersions": "<3.7.3",
+  "severity": "critical"
+}

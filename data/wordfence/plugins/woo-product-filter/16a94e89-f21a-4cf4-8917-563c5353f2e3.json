@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/16a94e89-f21a-4cf4-8917-563c5353f2e3/woo-product-filter",
+  "title": "Product Filter for WooCommerce by WBW <= 3.4.6 - Unauthenticated SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-22 07:29:42",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "16a94e89-f21a-4cf4-8917-563c5353f2e3"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/16a94e89-f21a-4cf4-8917-563c5353f2e3?source=api-prod",
+  "cve": "CVE-2026-112866",
+  "affectedVersions": "<=3.4.6",
+  "severity": "high"
+}

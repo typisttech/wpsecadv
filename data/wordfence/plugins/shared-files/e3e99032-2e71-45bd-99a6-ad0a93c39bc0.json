@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/e3e99032-2e71-45bd-99a6-ad0a93c39bc0/shared-files",
+  "title": "Shared Files – Frontend File Upload Form & Secure File Sharing <= 1.7.64 - Unauthenticated Path Traversal\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-06-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "e3e99032-2e71-45bd-99a6-ad0a93c39bc0"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/e3e99032-2e71-45bd-99a6-ad0a93c39bc0?source=api-prod",
+  "cve": "CVE-2026-49112",
+  "affectedVersions": "<=1.7.64",
+  "severity": "medium"
+}

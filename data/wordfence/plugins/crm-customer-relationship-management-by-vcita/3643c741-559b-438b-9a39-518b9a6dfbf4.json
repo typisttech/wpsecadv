@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/3643c741-559b-438b-9a39-518b9a6dfbf4/crm-customer-relationship-management-by-vcita",
+  "title": "CRM and Lead Management by vcita <= 2.7.5 - Authenticated (Contributor+) Stored Cross-Site Scripting via type Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-07-21 11:35:18",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "3643c741-559b-438b-9a39-518b9a6dfbf4"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/3643c741-559b-438b-9a39-518b9a6dfbf4?source=api-prod",
+  "cve": "CVE-2025-5240",
+  "affectedVersions": "<=2.7.5",
+  "severity": "medium"
+}

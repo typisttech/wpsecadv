@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/99d73781-d0e8-4730-9ec1-ff2151982006/wp-emember",
+  "title": "WP eMember <= 10.6.5 - Reflected Cross-Site Scripting via 'login_pwd'\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-06-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "99d73781-d0e8-4730-9ec1-ff2151982006"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/99d73781-d0e8-4730-9ec1-ff2151982006?source=api-prod",
+  "cve": "CVE-2024-5074",
+  "affectedVersions": "<=10.6.5",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b97b84a8-cf4e-4648-8d58-b81a71b7988c/wp-accessibility-helper",
+  "title": "WP Accessibility Helper (WAH) <= 0.6.2.4 - Missing Authorization via AJAX action\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-09-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b97b84a8-cf4e-4648-8d58-b81a71b7988c"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b97b84a8-cf4e-4648-8d58-b81a71b7988c?source=api-prod",
+  "cve": "CVE-2023-41869",
+  "affectedVersions": "<=0.6.2.4",
+  "severity": "medium"
+}

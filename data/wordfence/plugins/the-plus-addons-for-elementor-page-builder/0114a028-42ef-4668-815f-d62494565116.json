@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/0114a028-42ef-4668-815f-d62494565116/the-plus-addons-for-elementor-page-builder",
+  "title": "The Plus Addons for Elementor – Addons for Elementor, Page Templates, Widgets, Mega Menu, WooCommerce <= 6.4.11 - Authenticated (Contributor+) Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-05-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "0114a028-42ef-4668-815f-d62494565116"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/0114a028-42ef-4668-815f-d62494565116?source=api-prod",
+  "affectedVersions": "<=6.4.11",
+  "severity": "medium"
+}

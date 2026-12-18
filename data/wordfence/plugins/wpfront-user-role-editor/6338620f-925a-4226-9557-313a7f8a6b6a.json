@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/6338620f-925a-4226-9557-313a7f8a6b6a/wpfront-user-role-editor",
+  "title": "WPFront User Role Editor < 3.2.1.11184 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-11-23 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6338620f-925a-4226-9557-313a7f8a6b6a"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6338620f-925a-4226-9557-313a7f8a6b6a?source=api-prod",
+  "affectedVersions": "<3.2.1.11184",
+  "severity": "medium"
+}

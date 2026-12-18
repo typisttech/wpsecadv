@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/fa7ca972-ddb0-416b-8c5a-b4e9648ca957/woocommerce-jetpack",
+  "title": "Booster for WooCommerce <= 5.6.8 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-11-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "fa7ca972-ddb0-416b-8c5a-b4e9648ca957"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/fa7ca972-ddb0-416b-8c5a-b4e9648ca957?source=api-prod",
+  "affectedVersions": "<=5.6.8",
+  "severity": "high"
+}

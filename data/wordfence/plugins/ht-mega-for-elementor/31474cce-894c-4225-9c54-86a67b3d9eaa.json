@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/31474cce-894c-4225-9c54-86a67b3d9eaa/ht-mega-for-elementor",
+  "title": "HT Mega Addons for Elementor – Elementor Widgets & Template Builder < 3.2.10 - Unauthenticated Arbitrary Shortcode Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-03 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "31474cce-894c-4225-9c54-86a67b3d9eaa"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/31474cce-894c-4225-9c54-86a67b3d9eaa?source=api-prod",
+  "cve": "CVE-2026-135909",
+  "affectedVersions": "<3.2.10",
+  "severity": "high"
+}

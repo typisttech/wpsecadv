@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/71df1c9a-b4fa-47c7-93c7-f2cb09fad3ab/nd-donations",
+  "title": "Donations <= 1.8 - Authenticated (Contributor+) Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-05-13 14:27:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "71df1c9a-b4fa-47c7-93c7-f2cb09fad3ab"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/71df1c9a-b4fa-47c7-93c7-f2cb09fad3ab?source=api-prod",
+  "cve": "CVE-2022-29433",
+  "affectedVersions": "<=1.8",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/3c730688-16aa-4593-baa7-4a64f83d88eb/wp-base-booking-of-appointments-services-and-events",
+  "title": "WP BASE Booking of Appointments, Services and Events <= 4.9.2 - Reflected Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-02-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "3c730688-16aa-4593-baa7-4a64f83d88eb"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/3c730688-16aa-4593-baa7-4a64f83d88eb?source=api-prod",
+  "cve": "CVE-2024-12737",
+  "affectedVersions": "<=4.9.2",
+  "severity": "medium"
+}

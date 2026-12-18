@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/fdbb60e5-4d67-4deb-94e0-788c1fb0e42f/wp-photo-album-plus",
+  "title": "WP Photo Album Plus <= 5.4.7 - Stored Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2014-09-17 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "fdbb60e5-4d67-4deb-94e0-788c1fb0e42f"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/fdbb60e5-4d67-4deb-94e0-788c1fb0e42f?source=api-prod",
+  "affectedVersions": "<=5.4.7",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/bc660a2d-9f9b-4ec1-b27a-74a41b528afa/smart-manager-for-wp-e-commerce",
+  "title": "Smart Manager <= 8.97.0 - Authenticated (Subscriber+) SQL Injection to Privilege Escalation via 'access_privileges' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-02 17:34:31",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "bc660a2d-9f9b-4ec1-b27a-74a41b528afa"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/bc660a2d-9f9b-4ec1-b27a-74a41b528afa?source=api-prod",
+  "cve": "CVE-2026-18443",
+  "affectedVersions": "<=8.97.0",
+  "severity": "high"
+}

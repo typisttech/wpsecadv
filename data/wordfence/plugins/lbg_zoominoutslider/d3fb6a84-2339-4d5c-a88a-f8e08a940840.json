@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/d3fb6a84-2339-4d5c-a88a-f8e08a940840/lbg_zoominoutslider",
+  "title": "Responsive Zoom In/Out Slider WordPress Plugin (Unknown Versions) - Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2013-09-24 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d3fb6a84-2339-4d5c-a88a-f8e08a940840"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d3fb6a84-2339-4d5c-a88a-f8e08a940840?source=api-prod",
+  "affectedVersions": "*",
+  "severity": "medium"
+}

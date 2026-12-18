@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/6d93ce6c-0139-472c-a5ec-21fdf33cd898/anti-spam",
+  "title": "Titan Anti-spam & Security <= 4.1 - Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-01-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6d93ce6c-0139-472c-a5ec-21fdf33cd898"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6d93ce6c-0139-472c-a5ec-21fdf33cd898?source=api-prod",
+  "affectedVersions": "<4.2",
+  "severity": "medium"
+}

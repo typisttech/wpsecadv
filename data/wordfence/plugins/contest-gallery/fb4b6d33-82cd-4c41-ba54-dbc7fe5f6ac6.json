@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/fb4b6d33-82cd-4c41-ba54-dbc7fe5f6ac6/contest-gallery",
+  "title": "Contest Gallery – Photo Contest Plugin for WordPress <= 10.4.4 - Cross-Site Request Forgery\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2019-06-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "fb4b6d33-82cd-4c41-ba54-dbc7fe5f6ac6"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/fb4b6d33-82cd-4c41-ba54-dbc7fe5f6ac6?source=api-prod",
+  "cve": "CVE-2019-5974",
+  "affectedVersions": "<=10.4.4",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/2144ba9f-cb0a-4b54-a23f-3ecb2548a490/wordpress",
+  "title": "WordPress Core < 5.2.4 - Cache Poisoning\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2019-10-14 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2144ba9f-cb0a-4b54-a23f-3ecb2548a490"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2144ba9f-cb0a-4b54-a23f-3ecb2548a490?source=api-prod",
+  "cve": "CVE-2019-17673",
+  "affectedVersions": "<3.7|>=3.7,<=3.7.30|>=3.8,<=3.8.30|>=3.9,<=3.9.28|>=4.0,<=4.0.27|>=4.1,<=4.1.27|>=4.2,<=4.2.24|>=4.3,<=4.3.20|>=4.4,<=4.4.19|>=4.5,<=4.5.18|>=4.6,<=4.6.15|>=4.7,<=4.7.14|>=4.8,<=4.8.10|>=4.9,<=4.9.11|>=5.0,<=5.0.6|>=5.1,<=5.1.2|>=5.2,<=5.2.3",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/ddb7b89a-85dc-491a-a539-7b151a1ec7a2/wpforo",
+  "title": "wpForo Forum <= 3.2.4 - Authenticated (Subscriber+) Stored Cross-Site Scripting via wpforo-default-attachment Anchor Text\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-20 22:28:35",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ddb7b89a-85dc-491a-a539-7b151a1ec7a2"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ddb7b89a-85dc-491a-a539-7b151a1ec7a2?source=api-prod",
+  "cve": "CVE-2026-123970",
+  "affectedVersions": "<=3.2.4",
+  "severity": "medium"
+}

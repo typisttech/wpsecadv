@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b8401d7e-970d-48be-9b5c-89388b840941/custom-facebook-feed",
+  "title": "Smash Balloon Social Post Feed <= 4.15.1 - Unauthenticated Stored Cross-Site Scripting via Facebook Post Attachment Description\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-18 00:24:41",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b8401d7e-970d-48be-9b5c-89388b840941"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b8401d7e-970d-48be-9b5c-89388b840941?source=api-prod",
+  "cve": "CVE-2026-125033",
+  "affectedVersions": "<=4.15.1",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/c43e5a7c-136a-4d24-b47c-cb94ca9cb1f5/ablocks",
+  "title": "aBlocks – Gutenberg Blocks, User Dashboard Builder, Popup Builder, Form Builder & Animation Builder <= 2.17.0 - Unauthenticated Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c43e5a7c-136a-4d24-b47c-cb94ca9cb1f5"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c43e5a7c-136a-4d24-b47c-cb94ca9cb1f5?source=api-prod",
+  "cve": "CVE-2026-40804",
+  "affectedVersions": "<=2.17.0",
+  "severity": "high"
+}

@@ -3,6 +3,7 @@
 **IMPORTANT:** **Do not** read, list, or use the following paths or files for analysis or suggestions. These files are machine-generated and very numerous; accessing them causes performance issues and is irrelevant to most tasks:
 
 - internal/data/assets/*_gen.json
+- ./data
 
 ## Development Commands
 

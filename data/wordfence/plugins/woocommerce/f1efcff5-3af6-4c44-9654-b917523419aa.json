@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/f1efcff5-3af6-4c44-9654-b917523419aa/woocommerce",
+  "title": "WooCommerce <= 7.0.0 - Authenticated(Shop Manager+) Sensitive Information Exposure\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-09-11 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f1efcff5-3af6-4c44-9654-b917523419aa"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f1efcff5-3af6-4c44-9654-b917523419aa?source=api-prod",
+  "affectedVersions": "<=7.0.0",
+  "severity": "medium"
+}

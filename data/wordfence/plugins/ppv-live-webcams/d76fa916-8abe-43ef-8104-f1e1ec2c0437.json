@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/d76fa916-8abe-43ef-8104-f1e1ec2c0437/ppv-live-webcams",
+  "title": "Paid Videochat Turnkey Site – HTML5 PPV Live Webcams <= 7.3.23 - Unauthenticated PHP Object Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-05-28 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d76fa916-8abe-43ef-8104-f1e1ec2c0437"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d76fa916-8abe-43ef-8104-f1e1ec2c0437?source=api-prod",
+  "cve": "CVE-2026-27333",
+  "affectedVersions": "<=7.3.23",
+  "severity": "high"
+}

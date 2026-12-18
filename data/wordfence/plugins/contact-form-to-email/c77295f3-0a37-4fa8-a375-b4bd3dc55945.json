@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/c77295f3-0a37-4fa8-a375-b4bd3dc55945/contact-form-to-email",
+  "title": "Contact Form Email < 1.1.48 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-07-24 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c77295f3-0a37-4fa8-a375-b4bd3dc55945"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c77295f3-0a37-4fa8-a375-b4bd3dc55945?source=api-prod",
+  "affectedVersions": "<1.1.48",
+  "severity": "high"
+}

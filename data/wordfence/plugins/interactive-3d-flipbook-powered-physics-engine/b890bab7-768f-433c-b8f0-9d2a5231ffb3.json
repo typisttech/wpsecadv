@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b890bab7-768f-433c-b8f0-9d2a5231ffb3/interactive-3d-flipbook-powered-physics-engine",
+  "title": "3D FlipBook – PDF Embedder, PDF Flipbook Viewer, Flipbook Image Gallery <= 1.16.20 - Unauthenticated Information Exposure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-17 17:11:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b890bab7-768f-433c-b8f0-9d2a5231ffb3"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b890bab7-768f-433c-b8f0-9d2a5231ffb3?source=api-prod",
+  "cve": "CVE-2026-74007",
+  "affectedVersions": "<=1.16.20",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/af96119c-e542-4922-bf5e-b063449ec587/avada",
+  "title": "Avada < 7.13.2 - Cross-Site Request Forgery\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-04-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "af96119c-e542-4922-bf5e-b063449ec587"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/af96119c-e542-4922-bf5e-b063449ec587?source=api-prod",
+  "cve": "CVE-2025-58922",
+  "affectedVersions": "<7.13.2",
+  "severity": "medium"
+}

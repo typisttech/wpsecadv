@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/b6e4d8c3-f3ab-40f9-a8d2-77b53a8dba72/wp-statistics",
+  "title": "WP Statistics <= 13.2.8 - Authenticated (Admin+) SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-12-27 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "b6e4d8c3-f3ab-40f9-a8d2-77b53a8dba72"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/b6e4d8c3-f3ab-40f9-a8d2-77b53a8dba72?source=api-prod",
+  "cve": "CVE-2022-4230",
+  "affectedVersions": "<=13.2.8",
+  "severity": "high"
+}

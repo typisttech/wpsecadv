@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/2ed1f200-5a27-4905-ac88-394b214bb430/woocommerce",
+  "title": "WooCommerce < 6.3.1 - Unauthorized Order Status Change\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-03-10 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2ed1f200-5a27-4905-ac88-394b214bb430"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2ed1f200-5a27-4905-ac88-394b214bb430?source=api-prod",
+  "affectedVersions": ">=3.5,<3.5.10|>=3.6,<3.6.7|>=3.7,<3.7.3|>=3.8,<3.8.3|>=3.9,<3.9.5|>=4.0,<4.0.4|>=4.1,<4.1.4|>=4.2,<4.2.5|>=4.3,<4.3.6|>=4.4,<4.4.4|>=4.5,<4.5.5|>=4.6,<4.6.5|>=4.7,<4.7.4|>=4.8,<4.8.3|>=4.9,<4.9.5|>=5.0,<5.0.3|>=5.1,<5.1.3|>=5.2,<5.2.5|>=5.3,<5.3.3|>=5.4,<5.4.4|>=5.5,<5.5.4|>=5.6,<5.6.2|>=5.7,<5.7.2|>=5.8,<5.8.1|>=5.9,<5.9.1|>=6.0,<6.0.1|>=6.1,<6.1.2|>=6.2,<6.2.2|>=6.3,<6.3.1",
+  "severity": "medium"
+}

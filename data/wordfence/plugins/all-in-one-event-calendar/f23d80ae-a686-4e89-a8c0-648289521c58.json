@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/f23d80ae-a686-4e89-a8c0-648289521c58/all-in-one-event-calendar",
+  "title": "All-in-One Events Calendar < 1.10 - SQL Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2013-03-07 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f23d80ae-a686-4e89-a8c0-648289521c58"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f23d80ae-a686-4e89-a8c0-648289521c58?source=api-prod",
+  "affectedVersions": "<1.10",
+  "severity": "critical"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/6077a093-b2ec-4491-a4a7-d70b2858d772/nelio-ab-testing",
+  "title": "Nelio AB Testing < 4.5.11 - Server-Side Request Forgery\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2016-12-29 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6077a093-b2ec-4491-a4a7-d70b2858d772"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6077a093-b2ec-4491-a4a7-d70b2858d772?source=api-prod",
+  "cve": "CVE-2016-10927",
+  "affectedVersions": "<4.5.11",
+  "severity": "high"
+}

@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/2621cb32-3753-42e7-8690-88c680bdf808/paid-memberships-pro",
+  "title": "Paid Memberships Pro – Restrict Member Access to Content, Courses, Communities – Free or Paid Subscriptions <= 2.5.9.1 - Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-06-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2621cb32-3753-42e7-8690-88c680bdf808"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2621cb32-3753-42e7-8690-88c680bdf808?source=api-prod",
+  "affectedVersions": "<2.5.10",
+  "severity": "medium"
+}

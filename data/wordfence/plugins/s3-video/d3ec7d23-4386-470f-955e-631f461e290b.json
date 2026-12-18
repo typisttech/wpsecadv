@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/d3ec7d23-4386-470f-955e-631f461e290b/s3-video",
+  "title": "S3 Video Plugin < 0.98 - Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2013-05-15 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d3ec7d23-4386-470f-955e-631f461e290b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d3ec7d23-4386-470f-955e-631f461e290b?source=api-prod",
+  "affectedVersions": "<0.98",
+  "severity": "medium"
+}

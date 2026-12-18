@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/2460058f-8cc5-416d-aac2-24a4a62d1c99/wp-data-access",
+  "title": "WP Data Access – App Builder for Tables, Forms, Dashboards, Charts & Maps < 5.5.84 - Unauthenticated Information Exposure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-14 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2460058f-8cc5-416d-aac2-24a4a62d1c99"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2460058f-8cc5-416d-aac2-24a4a62d1c99?source=api-prod",
+  "cve": "CVE-2026-106099",
+  "affectedVersions": "<5.5.84",
+  "severity": "medium"
+}

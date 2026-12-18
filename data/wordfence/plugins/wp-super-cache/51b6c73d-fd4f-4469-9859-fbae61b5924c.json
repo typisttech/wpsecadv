@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/51b6c73d-fd4f-4469-9859-fbae61b5924c/wp-super-cache",
+  "title": "WP Super Cache <= 1.4.4 - Authenticated File Deletion\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-09-25 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "51b6c73d-fd4f-4469-9859-fbae61b5924c"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/51b6c73d-fd4f-4469-9859-fbae61b5924c?source=api-prod",
+  "affectedVersions": "<1.4.5",
+  "severity": "medium"
+}

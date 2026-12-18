@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/499483a0-957b-459e-b2f5-fc39c4f86c9e/wp-file-upload",
+  "title": "WordPress File Upload <= 4.16.2 - Authenticated Stored Cross-Site Scripting via Shortcode\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-02-14 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "499483a0-957b-459e-b2f5-fc39c4f86c9e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/499483a0-957b-459e-b2f5-fc39c4f86c9e?source=api-prod",
+  "cve": "CVE-2021-24961",
+  "affectedVersions": "<4.16.3",
+  "severity": "medium"
+}

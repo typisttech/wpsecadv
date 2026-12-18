@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/9eb829f2-c05f-4f81-85d0-2429fb515d33/responsive-coming-soon-page",
+  "title": "Coming Soon Page – Responsive Coming Soon & Maintenance Mode <= 1.1.18 - Cross-Site Scripting via counter_title parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2018-01-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "9eb829f2-c05f-4f81-85d0-2429fb515d33"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9eb829f2-c05f-4f81-85d0-2429fb515d33?source=api-prod",
+  "cve": "CVE-2018-5662",
+  "affectedVersions": "<=1.1.18",
+  "severity": "medium"
+}

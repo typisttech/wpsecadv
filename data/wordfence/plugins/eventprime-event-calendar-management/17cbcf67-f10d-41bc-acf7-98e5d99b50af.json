@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/17cbcf67-f10d-41bc-acf7-98e5d99b50af/eventprime-event-calendar-management",
+  "title": "EventPrime <= 3.3.9 - Improper Input Validation via save_event_booking\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-02-02 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "17cbcf67-f10d-41bc-acf7-98e5d99b50af"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/17cbcf67-f10d-41bc-acf7-98e5d99b50af?source=api-prod",
+  "cve": "CVE-2024-24832",
+  "affectedVersions": "<=3.3.9",
+  "severity": "medium"
+}

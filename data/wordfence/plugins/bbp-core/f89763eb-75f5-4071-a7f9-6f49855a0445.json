@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/f89763eb-75f5-4071-a7f9-6f49855a0445/bbp-core",
+  "title": "Forumax <= 2.5.2 - Authenticated (Subscriber+) Stored Cross-Site Scripting via User Nickname Field\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-04 20:14:52",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "f89763eb-75f5-4071-a7f9-6f49855a0445"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f89763eb-75f5-4071-a7f9-6f49855a0445?source=api-prod",
+  "cve": "CVE-2026-128105",
+  "affectedVersions": "<=2.5.2",
+  "severity": "medium"
+}

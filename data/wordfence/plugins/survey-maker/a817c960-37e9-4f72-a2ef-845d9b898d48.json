@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/a817c960-37e9-4f72-a2ef-845d9b898d48/survey-maker",
+  "title": "Survey Maker <= 2.0.6 - Unauthenticated Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-12-03 10:28:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a817c960-37e9-4f72-a2ef-845d9b898d48"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a817c960-37e9-4f72-a2ef-845d9b898d48?source=api-prod",
+  "cve": "CVE-2021-26256",
+  "affectedVersions": "<=2.0.6",
+  "severity": "high"
+}

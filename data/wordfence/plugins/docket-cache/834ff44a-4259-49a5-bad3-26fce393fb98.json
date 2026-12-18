@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/834ff44a-4259-49a5-bad3-26fce393fb98/docket-cache",
+  "title": "Docket Cache – Object Cache Accelerator <= 21.08.01 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-08-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "834ff44a-4259-49a5-bad3-26fce393fb98"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/834ff44a-4259-49a5-bad3-26fce393fb98?source=api-prod",
+  "affectedVersions": "<=21.08.01",
+  "severity": "medium"
+}

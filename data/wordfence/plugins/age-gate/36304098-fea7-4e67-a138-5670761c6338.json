@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/36304098-fea7-4e67-a138-5670761c6338/age-gate",
+  "title": "Age Gate <= 2.17.0 - Cross-Site Scripting via Data Import\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-06-10 08:45:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "36304098-fea7-4e67-a138-5670761c6338"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/36304098-fea7-4e67-a138-5670761c6338?source=api-prod",
+  "cve": "CVE-2021-36901",
+  "affectedVersions": "<=2.17.0",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/28174722-5936-47ea-9d7d-93da269bc26b/breakdance",
+  "title": "Breakdance <= 2.7.1 - Unauthenticated Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-07-10 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "28174722-5936-47ea-9d7d-93da269bc26b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/28174722-5936-47ea-9d7d-93da269bc26b?source=api-prod",
+  "cve": "CVE-2026-57735",
+  "affectedVersions": "<=2.7.1",
+  "severity": "high"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/9fa3fa60-4352-4685-b131-e27bf5904fec/hide-my-wp",
+  "title": "WP Ghost (Hide My WP Ghost) – Security & Firewall < 7.0.05 - IP Spoofing to Protection Mechanism Bypass\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-04 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "9fa3fa60-4352-4685-b131-e27bf5904fec"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9fa3fa60-4352-4685-b131-e27bf5904fec?source=api-prod",
+  "cve": "CVE-2026-11870",
+  "affectedVersions": "<7.0.05",
+  "severity": "medium"
+}

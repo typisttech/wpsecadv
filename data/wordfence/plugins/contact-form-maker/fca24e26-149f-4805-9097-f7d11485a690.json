@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/fca24e26-149f-4805-9097-f7d11485a690/contact-form-maker",
+  "title": "Contact Form by WD – responsive drag & drop contact form builder tool <= 1.7.18 - Authorization Bypass\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2014-11-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "fca24e26-149f-4805-9097-f7d11485a690"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/fca24e26-149f-4805-9097-f7d11485a690?source=api-prod",
+  "affectedVersions": "<=1.7.18",
+  "severity": "high"
+}

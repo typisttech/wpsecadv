@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/2d1010bf-8c96-4007-bebe-6df38e3c19ba/customer-reviews-woocommerce",
+  "title": "Customer Reviews for WooCommerce <= 5.115.0 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-08-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "2d1010bf-8c96-4007-bebe-6df38e3c19ba"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/2d1010bf-8c96-4007-bebe-6df38e3c19ba?source=api-prod",
+  "cve": "CVE-2026-14941",
+  "affectedVersions": "<=5.115.0",
+  "severity": "medium"
+}

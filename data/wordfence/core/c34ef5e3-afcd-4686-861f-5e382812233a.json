@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/c34ef5e3-afcd-4686-861f-5e382812233a/wordpress",
+  "title": "WordPress Core <= 7.1 - Forced Theme Install/Preview and Selector Injection via Theme Installer Route\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-09-17 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c34ef5e3-afcd-4686-861f-5e382812233a"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c34ef5e3-afcd-4686-861f-5e382812233a?source=api-prod",
+  "affectedVersions": "<=6.6.7|=7.1|>=6.7,<=6.7.7|>=6.8,<=6.8.8|>=6.9,<=6.9.7|>=7.0,<=7.0.4",
+  "severity": "medium"
+}

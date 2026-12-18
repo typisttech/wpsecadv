@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/c3319993-6f2c-425d-8cb2-ab26f7a52139/client-portal",
+  "title": "Client Portal <= 1.1.8 - Cross-Site Request Forgery via cp_create_private_pages_for_all_users\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-02-21 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c3319993-6f2c-425d-8cb2-ab26f7a52139"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c3319993-6f2c-425d-8cb2-ab26f7a52139?source=api-prod",
+  "affectedVersions": "<=1.1.8",
+  "severity": "medium"
+}

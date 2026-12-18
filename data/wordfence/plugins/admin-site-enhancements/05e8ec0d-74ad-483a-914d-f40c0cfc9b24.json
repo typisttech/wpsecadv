@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/05e8ec0d-74ad-483a-914d-f40c0cfc9b24/admin-site-enhancements",
+  "title": "Admin and Site Enhancements (ASE) <= 7.6.9 - Password Protection Bypass\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2025-04-07 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "05e8ec0d-74ad-483a-914d-f40c0cfc9b24"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/05e8ec0d-74ad-483a-914d-f40c0cfc9b24?source=api-prod",
+  "cve": "CVE-2024-13688",
+  "affectedVersions": "<=7.6.9",
+  "severity": "medium"
+}

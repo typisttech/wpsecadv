@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/6a226790-0774-43f6-a476-a2dac7ae153b/freshdesk-support",
+  "title": "Freshdesk (official) <= 2.3.6 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-06-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "6a226790-0774-43f6-a476-a2dac7ae153b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/6a226790-0774-43f6-a476-a2dac7ae153b?source=api-prod",
+  "affectedVersions": "<=2.3.6",
+  "severity": "high"
+}

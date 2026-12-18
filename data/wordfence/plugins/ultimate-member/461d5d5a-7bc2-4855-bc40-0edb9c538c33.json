@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/461d5d5a-7bc2-4855-bc40-0edb9c538c33/ultimate-member",
+  "title": "Ultimate Member 1.2.98 - 1.2.997 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-06-18 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "461d5d5a-7bc2-4855-bc40-0edb9c538c33"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/461d5d5a-7bc2-4855-bc40-0edb9c538c33?source=api-prod",
+  "affectedVersions": ">=1.2.98,<=1.2.997",
+  "severity": "high"
+}

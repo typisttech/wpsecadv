@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/08f83fd1-5e8c-472f-819a-6078a5d2a56b/wordpress",
+  "title": "WordPress Core & WordPress MU < 2.8.1 - Username Enumeration\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2009-07-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "08f83fd1-5e8c-472f-819a-6078a5d2a56b"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/08f83fd1-5e8c-472f-819a-6078a5d2a56b?source=api-prod",
+  "cve": "CVE-2009-2336",
+  "affectedVersions": "<=2.8",
+  "severity": "medium"
+}

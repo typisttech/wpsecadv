@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/221be0f2-61ee-4130-be4a-0df72d3e0197/cm-pop-up-banners",
+  "title": "CM Pop-Up Banners <= 1.7.2 - Authenticated (Contributor+) Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-08-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "221be0f2-61ee-4130-be4a-0df72d3e0197"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/221be0f2-61ee-4130-be4a-0df72d3e0197?source=api-prod",
+  "cve": "CVE-2024-5799",
+  "affectedVersions": "<=1.7.2",
+  "severity": "medium"
+}

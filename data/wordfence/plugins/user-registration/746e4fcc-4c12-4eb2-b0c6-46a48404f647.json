@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/746e4fcc-4c12-4eb2-b0c6-46a48404f647/user-registration",
+  "title": "User Registration & Membership <= 5.3.1 - Unauthenticated Payment Bypass\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-09 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "746e4fcc-4c12-4eb2-b0c6-46a48404f647"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/746e4fcc-4c12-4eb2-b0c6-46a48404f647?source=api-prod",
+  "cve": "CVE-2026-109873",
+  "affectedVersions": "<=5.3.1",
+  "severity": "medium"
+}

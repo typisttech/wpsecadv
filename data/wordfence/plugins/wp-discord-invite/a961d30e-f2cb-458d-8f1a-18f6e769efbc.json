@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/a961d30e-f2cb-458d-8f1a-18f6e769efbc/wp-discord-invite",
+  "title": "WP Discord Invite <= 2.4.1 - Reflected Cross-Site Scripting via webhook\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-09-24 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "a961d30e-f2cb-458d-8f1a-18f6e769efbc"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/a961d30e-f2cb-458d-8f1a-18f6e769efbc?source=api-prod",
+  "affectedVersions": "<=2.4.1",
+  "severity": "medium"
+}

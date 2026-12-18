@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/d3039831-6a29-48de-bdf3-66cac7655719/wordpress",
+  "title": "WordPress Core < 4.9.5 - Authenticated Stored Cross-Site Scripting via Generator Tag\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2018-04-03 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d3039831-6a29-48de-bdf3-66cac7655719"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d3039831-6a29-48de-bdf3-66cac7655719?source=api-prod",
+  "cve": "CVE-2018-10102",
+  "affectedVersions": "<3.7|>=3.7,<=3.7.25|>=3.8,<=3.8.25|>=3.9,<=3.9.23|>=4.0,<=4.0.22|>=4.1,<=4.1.22|>=4.2,<=4.2.19|>=4.3,<=4.3.15|>=4.4,<=4.4.14|>=4.5,<=4.5.13|>=4.6,<=4.6.10|>=4.7,<=4.7.9|>=4.8,<=4.8.5|>=4.9,<=4.9.4",
+  "severity": "medium"
+}

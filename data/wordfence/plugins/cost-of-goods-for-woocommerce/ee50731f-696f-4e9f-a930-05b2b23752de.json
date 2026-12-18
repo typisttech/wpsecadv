@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/ee50731f-696f-4e9f-a930-05b2b23752de/cost-of-goods-for-woocommerce",
+  "title": "Cost of Goods for WooCommerce <= 2.8.6 - Cross-Site Request Forgery in save_costs\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-02-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "ee50731f-696f-4e9f-a930-05b2b23752de"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/ee50731f-696f-4e9f-a930-05b2b23752de?source=api-prod",
+  "affectedVersions": "<=2.8.6",
+  "severity": "medium"
+}

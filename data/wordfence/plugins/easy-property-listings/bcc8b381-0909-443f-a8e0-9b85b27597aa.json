@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/bcc8b381-0909-443f-a8e0-9b85b27597aa/easy-property-listings",
+  "title": "Easy Property Listings <= 3.5.25 - Unauthenticated Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-10-12 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "bcc8b381-0909-443f-a8e0-9b85b27597aa"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/bcc8b381-0909-443f-a8e0-9b85b27597aa?source=api-prod",
+  "cve": "CVE-2026-61989",
+  "affectedVersions": "<=3.5.25",
+  "severity": "high"
+}

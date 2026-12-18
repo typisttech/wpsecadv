@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/c80833c3-8ffc-41a1-8d11-dafa962191fd/woo-product-feed-pro",
+  "title": "Product Feed PRO for WooCommerce <= 12.4.4 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-04-05 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c80833c3-8ffc-41a1-8d11-dafa962191fd"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c80833c3-8ffc-41a1-8d11-dafa962191fd?source=api-prod",
+  "affectedVersions": "<=12.4.4",
+  "severity": "medium"
+}

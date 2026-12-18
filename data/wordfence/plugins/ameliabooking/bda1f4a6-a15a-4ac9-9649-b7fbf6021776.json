@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/bda1f4a6-a15a-4ac9-9649-b7fbf6021776/ameliabooking",
+  "title": "Booking for Appointments and Events Calendar – Amelia <= 2.4.9 - Authenticated (Editor+) SQL Injection\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-09-11 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "bda1f4a6-a15a-4ac9-9649-b7fbf6021776"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/bda1f4a6-a15a-4ac9-9649-b7fbf6021776?source=api-prod",
+  "cve": "CVE-2026-62112",
+  "affectedVersions": "<=2.4.9",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/5d34d357-e154-4916-9d19-4db71540f996/cf7-multi-step",
+  "title": "Multi Step for Contact Form 7 <= 2.9.1 - Insecure Direct Object Reference to Unauthenticated Arbitrary Submission Deletion via '_cf7mls_db_form_data_id' Parameter\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-11-18 00:46:12",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "5d34d357-e154-4916-9d19-4db71540f996"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5d34d357-e154-4916-9d19-4db71540f996?source=api-prod",
+  "cve": "CVE-2026-115826",
+  "affectedVersions": "<=2.9.1",
+  "severity": "high"
+}

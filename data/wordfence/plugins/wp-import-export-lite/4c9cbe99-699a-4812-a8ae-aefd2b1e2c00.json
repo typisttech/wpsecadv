@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/4c9cbe99-699a-4812-a8ae-aefd2b1e2c00/wp-import-export-lite",
+  "title": "WP Import Export Lite & WP Import Export <= 3.9.15 - Unauthenticated Sensitive Data Disclosure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2022-01-14 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "4c9cbe99-699a-4812-a8ae-aefd2b1e2c00"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/4c9cbe99-699a-4812-a8ae-aefd2b1e2c00?source=api-prod",
+  "cve": "CVE-2022-0236",
+  "affectedVersions": "<=3.9.15",
+  "severity": "high"
+}

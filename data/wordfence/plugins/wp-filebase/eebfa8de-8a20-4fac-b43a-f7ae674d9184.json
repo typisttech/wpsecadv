@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/eebfa8de-8a20-4fac-b43a-f7ae674d9184/wp-filebase",
+  "title": "WP-Filebase <= 0.2.9.24 - Missing Authorization Checks\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2012-11-13 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "eebfa8de-8a20-4fac-b43a-f7ae674d9184"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/eebfa8de-8a20-4fac-b43a-f7ae674d9184?source=api-prod",
+  "affectedVersions": "<=0.2.9.24",
+  "severity": "high"
+}

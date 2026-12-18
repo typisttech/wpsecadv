@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/0a439cd6-c9d1-42d0-9067-4b425f2869a9/portfolio-gallery",
+  "title": "Portfolio Gallery <= 1.5.7 - Reflected Cross-Site Scripting\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-08-24 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "0a439cd6-c9d1-42d0-9067-4b425f2869a9"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/0a439cd6-c9d1-42d0-9067-4b425f2869a9?source=api-prod",
+  "affectedVersions": "<=1.5.7",
+  "severity": "medium"
+}

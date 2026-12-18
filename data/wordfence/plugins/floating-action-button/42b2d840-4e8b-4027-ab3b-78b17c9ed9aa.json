@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/42b2d840-4e8b-4027-ab3b-78b17c9ed9aa/floating-action-button",
+  "title": "Floating Action Button <= 1.2.1 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2023-11-20 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "42b2d840-4e8b-4027-ab3b-78b17c9ed9aa"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/42b2d840-4e8b-4027-ab3b-78b17c9ed9aa?source=api-prod",
+  "affectedVersions": "<=1.2.1",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/1c61b3a7-25a9-4890-a294-378883ebe11d/data-tables-generator-by-supsystic",
+  "title": "Data Tables Generator by Supsystic <= 1.10.31 - Missing Authorization\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-04-22 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "1c61b3a7-25a9-4890-a294-378883ebe11d"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/1c61b3a7-25a9-4890-a294-378883ebe11d?source=api-prod",
+  "cve": "CVE-2024-32829",
+  "affectedVersions": "<=1.10.31",
+  "severity": "medium"
+}

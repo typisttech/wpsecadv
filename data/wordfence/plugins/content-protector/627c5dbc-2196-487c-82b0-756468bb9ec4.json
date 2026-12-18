@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/627c5dbc-2196-487c-82b0-756468bb9ec4/content-protector",
+  "title": "Content Protector (Passster) <= 4.3.5 - Unauthenticated Non-Public Post Content Disclosure\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-07-27 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "627c5dbc-2196-487c-82b0-756468bb9ec4"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/627c5dbc-2196-487c-82b0-756468bb9ec4?source=api-prod",
+  "cve": "CVE-2026-16602",
+  "affectedVersions": "<=4.3.5",
+  "severity": "medium"
+}

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/dd773571-1f30-4b2b-8a0a-dde3ee1c53d9/addons-for-visual-composer",
+  "title": "Livemesh Addons for WPBakery Page Builder <= 3.9.4 - Authenticated (Editor+) Stored Cross-Site Scripting\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-01-15 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "dd773571-1f30-4b2b-8a0a-dde3ee1c53d9"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/dd773571-1f30-4b2b-8a0a-dde3ee1c53d9?source=api-prod",
+  "cve": "CVE-2026-24594",
+  "affectedVersions": "<=3.9.4",
+  "severity": "medium"
+}

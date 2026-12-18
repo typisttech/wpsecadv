@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/db2a2ca9-a12c-412d-80f7-66f1dc3e09af/newsletter",
+  "title": "Newsletter <= 3.8.2 - Open Redirect\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2015-03-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "db2a2ca9-a12c-412d-80f7-66f1dc3e09af"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/db2a2ca9-a12c-412d-80f7-66f1dc3e09af?source=api-prod",
+  "affectedVersions": "<=3.8.2",
+  "severity": "medium"
+}

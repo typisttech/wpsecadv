@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/c881ddce-05f8-4b56-ac72-52c9b7773db0/wp-prayer",
+  "title": "WP Prayer <= 1.5.4 - Cross-Site Request Forgery\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2021-06-30 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c881ddce-05f8-4b56-ac72-52c9b7773db0"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c881ddce-05f8-4b56-ac72-52c9b7773db0?source=api-prod",
+  "affectedVersions": "<1.5.5",
+  "severity": "medium"
+}

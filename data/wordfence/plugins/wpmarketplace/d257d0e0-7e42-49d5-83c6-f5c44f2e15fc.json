@@ -1,0 +1,14 @@
+{
+  "advisoryId": "WPSECADV/WF/d257d0e0-7e42-49d5-83c6-f5c44f2e15fc/wpmarketplace",
+  "title": "WP Marketplace – Complete Shopping Cart / eCommerce Solution <= 1.2.1 - Arbitrary File Upload\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2012-04-08 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "d257d0e0-7e42-49d5-83c6-f5c44f2e15fc"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/d257d0e0-7e42-49d5-83c6-f5c44f2e15fc?source=api-prod",
+  "affectedVersions": "<1.2.2",
+  "severity": "critical"
+}

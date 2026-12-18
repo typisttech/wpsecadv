@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/c3277d93-4f47-445b-a193-ff990b55d054/strong-testimonials",
+  "title": "Strong Testimonials <= 3.1.12 - Authenticated(Contributor+) Improper Authorization to Views Modification\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2024-06-06 00:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "c3277d93-4f47-445b-a193-ff990b55d054"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/c3277d93-4f47-445b-a193-ff990b55d054?source=api-prod",
+  "cve": "CVE-2023-6491",
+  "affectedVersions": "<=3.1.12",
+  "severity": "medium"
+}
