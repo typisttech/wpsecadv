@@ -39,5 +39,9 @@ jobs:
           client-id: ${{ vars.TASTENDRUCK_CLIENT_ID }}
           private-key: ${{ secrets.TASTENDRUCK_PRIVATE_KEY }}
           branch: "tastendruck/github_actions/go-generate/${{ github.ref_name }}"
-          title: ":robot: Refresh Wordfence and Packagist data"
+          title: ":robot: Sync Wordfence and Packagist data"
           labels: go-generate
+          add-paths: |
+            **/*_gen.go
+            **/*_gen_test.go
+            /data
