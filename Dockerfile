@@ -14,9 +14,11 @@ RUN CGO_ENABLED=0 go build \
     -o /app/bin/serve ./cmd/serve
 
 FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
-EXPOSE 8080
-ENV ADVISORIES_DIR=/dist/advisories
 
-COPY --from=build /app/bin/serve /serve
-COPY --from=build /app/dist /dist
-ENTRYPOINT ["/serve"]
+ENV ADVISORIES_DIR=/app/dist/advisories
+
+COPY --from=build /app/bin/serve /app/bin/serve
+COPY --from=build /app/dist /app/dist
+
+EXPOSE 8080
+ENTRYPOINT ["/app/bin/serve"]
