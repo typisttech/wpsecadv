@@ -3,23 +3,20 @@ package wordfence
 import (
 	"cmp"
 	"maps"
-	"regexp"
 	"slices"
 	"strings"
 
 	"github.com/typisttech/comver"
-	"github.com/typisttech/wpsecadv/internal"
+	"github.com/typisttech/wpsecadv/internal/advisory"
 	"github.com/typisttech/wpsecadv/internal/wordfence/vuln"
 )
 
-var slugPattern = regexp.MustCompile(`^[a-z0-9](([_.]|-{1,2})?[a-z0-9]+)*$`)
-
-func makeRecords(logger logger, v vuln.Vulnerability) []internal.Record {
+func makeRecords(logger logger, v vuln.Vulnerability) []advisory.Record {
 	t := makeTitle(v.Title, v.Copyrights)
 	l := makeLink(v.References, v.CVELink)
 	sev := makeSeverity(v.CVSS.Rating)
 
-	byKindBySlug := make(map[internal.Kind]map[string][]vuln.Software, 5)
+	byKindBySlug := make(map[advisory.Kind]map[string][]vuln.Software, 5)
 
 	for _, s := range v.Software {
 		warn := func(msg string, args ...any) {
@@ -32,7 +29,7 @@ func makeRecords(logger logger, v vuln.Vulnerability) []internal.Record {
 			continue
 		}
 
-		if !slugPattern.MatchString(slug) {
+		if !advisory.ValidNameSegment(slug) {
 			warn("Skip invalid slug")
 			continue
 		}
@@ -45,7 +42,7 @@ func makeRecords(logger logger, v vuln.Vulnerability) []internal.Record {
 		byKindBySlug[kind][slug] = append(byKindBySlug[kind][slug], s)
 	}
 
-	rs := make([]internal.Record, 0, len(v.Software))
+	rs := make([]advisory.Record, 0, len(v.Software))
 
 	for kind, bySlug := range byKindBySlug {
 		for slug, ss := range bySlug {
@@ -64,14 +61,14 @@ func makeRecords(logger logger, v vuln.Vulnerability) []internal.Record {
 				continue
 			}
 
-			rs = append(rs, internal.Record{
+			rs = append(rs, advisory.Record{
 				Kind: kind,
 				Slug: slug,
-				Advisory: internal.Advisory{
+				Advisory: advisory.Advisory{
 					ID:               "WPSECADV/WF/" + v.ID + "/" + slug,
 					Title:            t,
 					ReportedAt:       v.Published, // Assume timestamp formats match.
-					Sources:          []internal.Source{{Name: "Wordfence", ID: v.ID}},
+					Sources:          []advisory.Source{{Name: "Wordfence", ID: v.ID}},
 					Link:             l,
 					CVE:              v.CVE,
 					AffectedVersions: avs,
@@ -201,19 +198,19 @@ func makeSeverity(r vuln.CVSSRating) string {
 	}
 }
 
-func makeKind(t vuln.SoftwareType, s string) internal.Kind {
+func makeKind(t vuln.SoftwareType, s string) advisory.Kind {
 	switch t {
 	case vuln.SoftwareTypeCore:
 		if s == "wpmu" {
-			return internal.KindWPMU
+			return advisory.KindWPMU
 		}
 
-		return internal.KindCore
+		return advisory.KindCore
 	case vuln.SoftwareTypePlugin:
-		return internal.KindPlugin
+		return advisory.KindPlugin
 	case vuln.SoftwareTypeTheme:
-		return internal.KindTheme
+		return advisory.KindTheme
 	default:
-		return internal.KindUnknown
+		return advisory.KindUnknown
 	}
 }
