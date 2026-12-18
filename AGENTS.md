@@ -4,3 +4,9 @@
 
 - ./data
 - ./dist
+
+## Go filesystem access
+
+Prefer `os.Root` for filesystem operations within a directory. Pass the open
+`*os.Root` to helpers and use its methods with relative paths. Use `os.Rename`
+for moves between roots on the same filesystem.
