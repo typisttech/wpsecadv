@@ -2,6 +2,7 @@
 package snapshot
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -11,32 +12,67 @@ import (
 	"github.com/rogpeppe/go-internal/lockedfile"
 )
 
-// WithLock coordinates generators that read or publish the same directory.
-func WithLock(dir string, run func() error) error {
-	abs, err := filepath.Abs(dir)
-	if err != nil {
-		return fmt.Errorf("resolving generation lock for %s: %w", dir, err)
+// WithLock coordinates writes to the same directory.
+func WithLock(ctx context.Context, dir string, run func(context.Context) error) error {
+	if err := ctx.Err(); err != nil {
+		return fmt.Errorf("before acquiring lock: %w", err)
 	}
 
-	unlock, err := lockedfile.MutexAt(abs + ".lock").Lock()
+	abs, err := filepath.Abs(dir)
 	if err != nil {
-		return fmt.Errorf("acquiring generation lock for %s: %w", dir, err)
+		return fmt.Errorf("resolving lock for %q: %w", dir, err)
+	}
+
+	unlock, err := acquire(ctx, abs+".lock")
+	if err != nil {
+		return fmt.Errorf("acquiring lock for %q: %w", dir, err)
 	}
 	defer unlock()
 
-	return run()
+	if err := ctx.Err(); err != nil {
+		return fmt.Errorf("before running generator for %q: %w", dir, err)
+	}
+
+	return run(ctx)
 }
 
-// Replace builds a snapshot before publishing it under a lock on its parent.
-// The destination and [os.TempDir] must be on the same filesystem.
-// Replace owns the staging root and closes it after publication.
-func Replace(dir string, populate func(stage *os.Root) error) error {
+func acquire(ctx context.Context, path string) (func(), error) {
+	type result struct {
+		unlock func()
+		err    error
+	}
+	ready := make(chan result)
+
+	go func() {
+		unlock, err := lockedfile.MutexAt(path).Lock()
+		select {
+		case ready <- result{unlock, err}:
+		case <-ctx.Done():
+			if err == nil {
+				unlock()
+			}
+		}
+	}()
+
+	select {
+	case r := <-ready:
+		return r.unlock, r.err
+	case <-ctx.Done():
+		return nil, fmt.Errorf("waiting for lock: %w", ctx.Err())
+	}
+}
+
+// Replace builds a snapshot before publishing it under a lock on the destination.
+func Replace(ctx context.Context, dir string, populate func(ctx context.Context, stage *os.Root) error) error {
+	if err := ctx.Err(); err != nil {
+		return fmt.Errorf("before staging snapshot: %w", err)
+	}
+
 	dirP, err := filepath.Abs(dir)
 	if err != nil {
 		return fmt.Errorf("resolving final destination: %w", err)
 	}
-	parentP := filepath.Dir(dirP)
-	if err := os.MkdirAll(parentP, 0o755); err != nil { // #nosec G301 -- Snapshot directories can be public.
+	if err := os.MkdirAll(filepath.Dir(dirP), 0o755); err != nil {
 		return fmt.Errorf("creating destination parent: %w", err)
 	}
 
@@ -51,53 +87,67 @@ func Replace(dir string, populate func(stage *os.Root) error) error {
 	}
 	defer tmp.Close()
 
-	if err := tmp.Mkdir("stage", 0o755); err != nil { // #nosec G301 -- Published snapshots can be public.
-		return fmt.Errorf("creating staging directory: %w", err)
+	if err := tmp.Mkdir("stage", 0o755); err != nil {
+		return fmt.Errorf("creating stage directory: %w", err)
 	}
-
 	stage, err := tmp.OpenRoot("stage")
 	if err != nil {
-		return fmt.Errorf("opening staging directory: %w", err)
+		return fmt.Errorf("opening stage directory: %w", err)
 	}
 	defer stage.Close()
 
-	if err := populate(stage); err != nil {
+	if err := populate(ctx, stage); err != nil {
 		return err
 	}
 
-	backupP := filepath.Join(tmp.Name(), "previous")
+	backupP := filepath.Join(tmp.Name(), "backup")
 
-	return WithLock(parentP, func() error {
-		dest, err := os.OpenRoot(dirP)
-		if errors.Is(err, fs.ErrNotExist) {
-			// First publication has no destination root or backup.
-			if err := os.Rename(stage.Name(), dirP); err != nil {
-				return fmt.Errorf("publishing snapshot: %w", err)
-			}
-			return nil
-		}
-		if err != nil {
-			return fmt.Errorf("opening final destination: %w", err)
-		}
-		defer dest.Close()
-
-		return publish(dest, stage, backupP)
+	return WithLock(ctx, dirP, func(ctx context.Context) error {
+		return replace(ctx, dirP, stage.Name(), backupP)
 	})
 }
 
-// publish restores the original directory if moving the staged snapshot fails.
-func publish(dest, staged *os.Root, backupP string) error {
-	if err := os.Rename(dest.Name(), backupP); err != nil {
+func replace(ctx context.Context, dest, src, backup string) error {
+	if err := ctx.Err(); err != nil {
+		return fmt.Errorf("before publishing snapshot: %w", err)
+	}
+
+	_, err := os.Lstat(dest)
+	if errors.Is(err, fs.ErrNotExist) {
+		// First publication has no destination.
+		if err := os.Rename(src, dest); err != nil {
+			return fmt.Errorf("publishing snapshot: %w", err)
+		}
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("checking final destination: %w", err)
+	}
+
+	return publish(ctx, dest, src, backup)
+}
+
+func publish(ctx context.Context, dest, staged, backup string) error {
+	if err := ctx.Err(); err != nil {
+		return fmt.Errorf("before backing up original directory: %w", err)
+	}
+
+	if err := os.Rename(dest, backup); err != nil {
 		return fmt.Errorf("backing up original directory: %w", err)
 	}
 
-	if err := os.Rename(staged.Name(), dest.Name()); err != nil {
-		err = fmt.Errorf("publishing snapshot: %w", err)
-		if restoreErr := os.Rename(backupP, dest.Name()); restoreErr != nil {
-			return errors.Join(err, fmt.Errorf("restoring snapshot from %s: %w", backupP, restoreErr))
-		}
-		return err
+	if err := ctx.Err(); err != nil {
+		return restore(dest, backup, fmt.Errorf("before publishing snapshot: %w", err))
 	}
-
+	if err := os.Rename(staged, dest); err != nil {
+		return restore(dest, backup, fmt.Errorf("publishing snapshot: %w", err))
+	}
 	return nil
+}
+
+func restore(dest, backup string, cause error) error {
+	if err := os.Rename(backup, dest); err != nil {
+		return errors.Join(cause, fmt.Errorf("restoring snapshot from %q: %w", backup, err))
+	}
+	return cause
 }

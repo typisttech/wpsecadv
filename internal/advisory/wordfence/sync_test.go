@@ -144,3 +144,25 @@ func syncFixture(t *testing.T, data, feed string) error {
 	logger := slog.New(slog.DiscardHandler)
 	return sync(t.Context(), logger, data, server.URL, "")
 }
+
+func TestSyncRejectsEmptySnapshot(t *testing.T) {
+	t.Parallel()
+
+	for name, feed := range map[string]string{
+		"empty": "{}",
+		"all skipped": `{"incomplete":{"id":"incomplete","software":[
+			{"type":"plugin","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"*"}}}
+		]}}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			const prior = "wordfence/core/prior.json"
+			root := testSourceRoot(t, prior)
+			if err := syncFixture(t, root.Name(), feed); err == nil {
+				t.Fatal("sync accepted an empty snapshot")
+			}
+			assertAdvisoryFile(t, root, prior, "{}")
+		})
+	}
+}

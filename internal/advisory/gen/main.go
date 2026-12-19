@@ -27,5 +27,5 @@ func run() error {
 	out := flag.String("out", "dist/advisories", "Directory for combined advisories")
 	flag.Parse()
 
-	return combine(*data, *out)
+	return combine(ctx, *data, *out)
 }

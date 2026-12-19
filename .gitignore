@@ -28,4 +28,4 @@ _artifacts/
 /dist
 
 # Advisory generation lock
-/data.lock
+/data/*.lock

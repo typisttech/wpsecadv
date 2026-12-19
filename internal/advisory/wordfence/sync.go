@@ -20,34 +20,46 @@ import (
 
 func sync(ctx context.Context, logger *slog.Logger, dataDir, url string, token vuln.Token) error {
 	dest := filepath.Join(dataDir, "wordfence")
-	err := snapshot.Replace(dest, func(stage *os.Root) error {
+	return snapshot.Replace(ctx, dest, func(ctx context.Context, stage *os.Root) error {
+		if err := ctx.Err(); err != nil {
+			return fmt.Errorf("before fetching Wordfence feed: %w", err)
+		}
 		fetchCtx, cancel := context.WithCancel(ctx)
 		defer cancel()
 
 		records, errs := wordfence.Fetch(fetchCtx, logger, nil, url, token)
 		var count int
-		for r := range records {
-			if skip(logger, r) {
-				continue
+		for records != nil || errs != nil {
+			select {
+			case <-ctx.Done():
+				return fmt.Errorf("staging Wordfence advisories: %w", ctx.Err())
+			case err := <-errs:
+				if err != nil {
+					return fmt.Errorf("fetching Wordfence feed: %w", err)
+				}
+				errs = nil
+			case r, ok := <-records:
+				if !ok {
+					records = nil
+					continue
+				}
+				if skip(logger, r) {
+					continue
+				}
+				if err := writeAdvisory(stage, r); err != nil {
+					return err
+				}
+				count++
 			}
-			if err := writeAdvisory(stage, r); err != nil {
-				return err
-			}
-			count++
 		}
-		if err := <-errs; err != nil {
-			return fmt.Errorf("fetching Wordfence feed: %w", err)
+
+		if count == 0 {
+			return errors.New("refusing to publish an empty Wordfence snapshot")
 		}
-		if err := ctx.Err(); err != nil {
-			return fmt.Errorf("staging Wordfence advisories: %w", err)
-		}
+
 		logger.Info("Staged Wordfence advisories", "count", count)
 		return nil
 	})
-	if err != nil {
-		return fmt.Errorf("replacing Wordfence snapshot: %w", err)
-	}
-	return nil
 }
 
 func skip(logger *slog.Logger, r advisory.Record) bool {
@@ -69,21 +81,21 @@ func writeAdvisory(stage *os.Root, r advisory.Record) error {
 	if err != nil {
 		return err
 	}
+
 	id := r.Advisory.Sources[0].ID
 	if !filepath.IsLocal(id) || id == "." || strings.ContainsAny(id, `/\`) {
 		return fmt.Errorf("invalid Wordfence vulnerability ID %q", id)
 	}
 
-	if err := stage.MkdirAll(dir, 0o755); err != nil { // #nosec G301 -- Source directories contain public data.
-		return fmt.Errorf("creating directory for Wordfence advisory %q: %w", r.Advisory.ID, err)
+	if err := stage.MkdirAll(dir, 0o755); err != nil {
+		return fmt.Errorf("creating component directory for Wordfence advisory %q: %w", r.Advisory.ID, err)
 	}
 
 	n := filepath.Join(dir, id+".json")
-	// #nosec G302 -- Advisory data is public.
 	f, err := stage.OpenFile(n, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o644)
 	if err != nil {
 		if errors.Is(err, fs.ErrExist) {
-			return fmt.Errorf("duplicate Wordfence vulnerability %q for %s: %w", id, r.Slug, err)
+			return fmt.Errorf("duplicate Wordfence vulnerability %q for %q: %w", id, r.Slug, err)
 		}
 		return fmt.Errorf("creating Wordfence advisory: %w", err)
 	}
@@ -96,7 +108,7 @@ func writeAdvisory(stage *os.Root, r advisory.Record) error {
 
 	cErr := f.Close()
 	if err := errors.Join(wErr, cErr); err != nil {
-		return fmt.Errorf("writing Wordfence advisory %s: %w", f.Name(), err)
+		return fmt.Errorf("writing Wordfence advisory %q: %w", f.Name(), err)
 	}
 
 	return nil
