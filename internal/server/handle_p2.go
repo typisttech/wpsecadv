@@ -1,11 +1,15 @@
 package server
 
 import (
+	"errors"
+	"io/fs"
+	"log/slog"
 	"net/http"
 	"strings"
 )
 
 type AdvisoriesMarshaler interface {
+	// MarshalAdvisoriesFor returns an error matching [fs.ErrNotExist] on a miss.
 	MarshalAdvisoriesFor(vendor, slug string) ([]byte, error)
 }
 
@@ -23,8 +27,13 @@ func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
 		}
 
 		advisories, err := store.MarshalAdvisoriesFor(vendor, slug)
-		if err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
 			http.NotFound(w, r)
+			return
+		}
+		if err != nil {
+			slog.ErrorContext(r.Context(), "Reading advisories", "vendor", vendor, "slug", slug, "error", err)
+			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 			return
 		}
 
@@ -32,7 +41,7 @@ func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
 		w.WriteHeader(http.StatusOK)
 
 		w.Write([]byte(`{"packages":[],"security-advisories":`))
-		//gosec:disable G705 -- Advisories bytes originate from trusted embedded asset files
+		//gosec:disable G705 -- Advisory bytes come from files validated by the combiner
 		w.Write(advisories)
 		w.Write([]byte(`}`))
 	}

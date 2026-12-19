@@ -8,7 +8,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/typisttech/wpsecadv/internal"
+	"github.com/typisttech/wpsecadv/internal/advisory"
 )
 
 type noopLogger struct{}
@@ -17,7 +17,7 @@ func (noopLogger) Info(string, ...any) {}
 func (noopLogger) Warn(string, ...any) {}
 
 func sortRecords() cmp.Option {
-	return cmpopts.SortSlices(func(a, b internal.Record) bool {
+	return cmpopts.SortSlices(func(a, b advisory.Record) bool {
 		if a.Slug != b.Slug {
 			return a.Slug < b.Slug
 		}
@@ -31,7 +31,7 @@ func TestFetch(t *testing.T) {
 	tests := []struct {
 		name        string
 		body        string
-		wantRecords []internal.Record
+		wantRecords []advisory.Record
 	}{
 		{
 			name: "single_vulnerability_produces_records",
@@ -47,13 +47,13 @@ func TestFetch(t *testing.T) {
 					}]
 				}
 			}`,
-			wantRecords: []internal.Record{
+			wantRecords: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/abc-123/my-plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "abc-123"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "abc-123"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
@@ -83,22 +83,22 @@ func TestFetch(t *testing.T) {
 					}]
 				}
 			}`,
-			wantRecords: []internal.Record{
+			wantRecords: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "plugin-a",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/aaa-111/plugin-a",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "aaa-111"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "aaa-111"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
 				{
-					Kind: internal.KindTheme,
+					Kind: advisory.KindTheme,
 					Slug: "theme-b",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/bbb-222/theme-b",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "bbb-222"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "bbb-222"}},
 						AffectedVersions: "<=2.0",
 					},
 				},
@@ -122,7 +122,7 @@ func TestFetch(t *testing.T) {
 
 			rc, errc := Fetch(t.Context(), noopLogger{}, srv.Client(), srv.URL, "")
 
-			var got []internal.Record
+			var got []advisory.Record
 			for r := range rc {
 				got = append(got, r)
 			}

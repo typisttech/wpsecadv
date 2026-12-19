@@ -23,3 +23,9 @@ go.work.sum
 
 # Test artifacts
 _artifacts/
+
+# Dist data
+/dist
+
+# Advisory generation lock
+/data/*.lock

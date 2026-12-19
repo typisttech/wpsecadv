@@ -1,19 +1,12 @@
 ## Content Exclusion
 
-**IMPORTANT:** **Do not** read, list, or use the following paths or files for analysis or suggestions. These files are machine-generated and very numerous; accessing them causes performance issues and is irrelevant to most tasks:
+**Do not** read, list, or use the following directories unless necessary. These directories contain large amount of machine-generated data files; accessing them waste tokens and is irrelevant to most tasks:
 
-- internal/data/assets/*_gen.json
 - ./data
+- ./dist
 
-## Development Commands
+## Go filesystem access
 
-```sh
-# Test
-mise run test:unit
-
-# Lint
-mise run lint
-
-# Format & fix linting issues, including gofmt & gofumpt
-mise run fix
-```
+Prefer `os.Root` for filesystem operations within a directory. Pass the open
+`*os.Root` to helpers and use its methods with relative paths. Use `os.Rename`
+for moves between roots on the same filesystem.
