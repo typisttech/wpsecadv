@@ -222,7 +222,7 @@ func TestVulnerabilities(t *testing.T) {
 	}
 }
 
-func TestVulnerabilities_Malformed(t *testing.T) {
+func TestVulnerabilities_malformedJSON(t *testing.T) {
 	t.Parallel()
 
 	cases := []struct {
