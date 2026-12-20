@@ -38,7 +38,7 @@ func TestIsCoreImplementation(t *testing.T) {
 	}
 }
 
-func TestCoreImplementation_AllAreCoreImplementation(t *testing.T) {
+func TestIsCoreImplementation_acceptsAllListedPackages(t *testing.T) {
 	t.Parallel()
 
 	for _, pkg := range CoreImplementations() {
@@ -78,7 +78,7 @@ func TestCoreImplementations(t *testing.T) {
 	}
 }
 
-func TestCoreImplementations_Format(t *testing.T) {
+func TestCoreImplementations_packageNameFormat(t *testing.T) {
 	t.Parallel()
 
 	for _, pkg := range CoreImplementations() {

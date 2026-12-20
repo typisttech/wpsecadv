@@ -138,7 +138,7 @@ func TestFetch(t *testing.T) {
 	}
 }
 
-func TestFetch_Non200Response(t *testing.T) {
+func TestFetch_rejectsNon200Response(t *testing.T) {
 	t.Parallel()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
@@ -154,7 +154,7 @@ func TestFetch_Non200Response(t *testing.T) {
 	}
 }
 
-func TestFetch_ContextCancelled_BeforeFetch(t *testing.T) {
+func TestFetch_alreadyCanceled(t *testing.T) {
 	t.Parallel()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
@@ -175,7 +175,7 @@ func TestFetch_ContextCancelled_BeforeFetch(t *testing.T) {
 	}
 }
 
-func TestFetch_ContextCancelled_MidStream(t *testing.T) {
+func TestFetch_canceledMidstream(t *testing.T) {
 	t.Parallel()
 
 	body := `{
