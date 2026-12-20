@@ -23,3 +23,10 @@ go.work.sum
 
 # Test artifacts
 _artifacts/
+
+# Generated assets
+/assets/
+
+# Advisory generation workspaces and locks
+/.tmp/
+/data/*.lock

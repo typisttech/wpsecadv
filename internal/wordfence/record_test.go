@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/google/go-cmp/cmp/cmpopts"
-	"github.com/typisttech/wpsecadv/internal"
+	"github.com/typisttech/wpsecadv/internal/advisory"
 	"github.com/typisttech/wpsecadv/internal/wordfence/vuln"
 )
 
@@ -26,7 +26,7 @@ func TestMakeRecords(t *testing.T) {
 	tests := []struct {
 		name string
 		vuln vuln.Vulnerability
-		want []internal.Record
+		want []advisory.Record
 	}{
 		{
 			name: "plugin_vulnerability_produces_plugin_record",
@@ -42,13 +42,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/abc-123/my-plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "abc-123"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "abc-123"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
@@ -68,13 +68,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindTheme,
+					Kind: advisory.KindTheme,
 					Slug: "my-theme",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/def-456/my-theme",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "def-456"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "def-456"}},
 						AffectedVersions: "<=2.0",
 					},
 				},
@@ -94,13 +94,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindCore,
+					Kind: advisory.KindCore,
 					Slug: "wordpress",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/ghi-789/wordpress",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "ghi-789"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "ghi-789"}},
 						AffectedVersions: "<=6.0",
 					},
 				},
@@ -120,13 +120,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindWPMU,
+					Kind: advisory.KindWPMU,
 					Slug: "wpmu",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/jkl-000/wpmu",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "jkl-000"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "jkl-000"}},
 						AffectedVersions: "<=3.0",
 					},
 				},
@@ -181,58 +181,58 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "plugin-a",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/mno-111/plugin-a",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "mno-111"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "mno-111"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "plugin-b",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/mno-111/plugin-b",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "mno-111"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "mno-111"}},
 						AffectedVersions: "<=2.0",
 					},
 				},
 				{
-					Kind: internal.KindTheme,
+					Kind: advisory.KindTheme,
 					Slug: "theme-a",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/mno-111/theme-a",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "mno-111"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "mno-111"}},
 						AffectedVersions: "<=3.0",
 					},
 				},
 				{
-					Kind: internal.KindTheme,
+					Kind: advisory.KindTheme,
 					Slug: "theme-b",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/mno-111/theme-b",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "mno-111"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "mno-111"}},
 						AffectedVersions: "<=4.0",
 					},
 				},
 				{
-					Kind: internal.KindCore,
+					Kind: advisory.KindCore,
 					Slug: "wordpress",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/mno-111/wordpress",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "mno-111"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "mno-111"}},
 						AffectedVersions: "<=5.0",
 					},
 				},
 				{
-					Kind: internal.KindWPMU,
+					Kind: advisory.KindWPMU,
 					Slug: "wpmu",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/mno-111/wpmu",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "mno-111"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "mno-111"}},
 						AffectedVersions: "<=6.0",
 					},
 				},
@@ -259,13 +259,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/dup-111/my-plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "dup-111"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "dup-111"}},
 						AffectedVersions: "<=1.0|>=2.0,<=3.0",
 					},
 				},
@@ -299,13 +299,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/dup-match-all/my-plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "dup-match-all"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "dup-match-all"}},
 						AffectedVersions: "*",
 					},
 				},
@@ -332,13 +332,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/dup-222/my-plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "dup-222"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "dup-222"}},
 						AffectedVersions: "<=1.0|>=2.0,<=3.0",
 					},
 				},
@@ -370,13 +370,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/dup-333/my-plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "dup-333"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "dup-333"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
@@ -436,22 +436,22 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-slug",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/dup-666/my-slug",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "dup-666"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "dup-666"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
 				{
-					Kind: internal.KindTheme,
+					Kind: advisory.KindTheme,
 					Slug: "my-slug",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/dup-666/my-slug",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "dup-666"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "dup-666"}},
 						AffectedVersions: "*",
 					},
 				},
@@ -478,13 +478,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/dup-555/my-plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "dup-555"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "dup-555"}},
 						AffectedVersions: "<=1.0|>=2.0,<=3.0",
 					},
 				},
@@ -540,13 +540,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my-uppercased-plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/abc-123/my-uppercased-plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "abc-123"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "abc-123"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
@@ -630,13 +630,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "block--editor",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/abc-123/block--editor",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "abc-123"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "abc-123"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
@@ -656,13 +656,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my_plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/abc-123/my_plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "abc-123"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "abc-123"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
@@ -682,13 +682,13 @@ func TestMakeRecords(t *testing.T) {
 					},
 				},
 			},
-			want: []internal.Record{
+			want: []advisory.Record{
 				{
-					Kind: internal.KindPlugin,
+					Kind: advisory.KindPlugin,
 					Slug: "my.plugin",
-					Advisory: internal.Advisory{
+					Advisory: advisory.Advisory{
 						ID:               "WPSECADV/WF/abc-123/my.plugin",
-						Sources:          []internal.Source{{Name: "Wordfence", ID: "abc-123"}},
+						Sources:          []advisory.Source{{Name: "Wordfence", ID: "abc-123"}},
 						AffectedVersions: "<=1.0",
 					},
 				},
@@ -1170,15 +1170,15 @@ func TestMakeKind(t *testing.T) {
 		name     string
 		softType vuln.SoftwareType
 		slug     string
-		want     internal.Kind
+		want     advisory.Kind
 	}{
-		{"core", vuln.SoftwareTypeCore, "wordpress", internal.KindCore},
-		{"core_any_slug", vuln.SoftwareTypeCore, "foobar", internal.KindCore},
-		{"wpmu", vuln.SoftwareTypeCore, "wpmu", internal.KindWPMU},
-		{"plugin", vuln.SoftwareTypePlugin, "foobar", internal.KindPlugin},
-		{"theme", vuln.SoftwareTypeTheme, "foobar", internal.KindTheme},
-		{"unknown", "unknown", "foobar", internal.KindUnknown},
-		{"empty", "", "foobar", internal.KindUnknown},
+		{"core", vuln.SoftwareTypeCore, "wordpress", advisory.KindCore},
+		{"core_any_slug", vuln.SoftwareTypeCore, "foobar", advisory.KindCore},
+		{"wpmu", vuln.SoftwareTypeCore, "wpmu", advisory.KindWPMU},
+		{"plugin", vuln.SoftwareTypePlugin, "foobar", advisory.KindPlugin},
+		{"theme", vuln.SoftwareTypeTheme, "foobar", advisory.KindTheme},
+		{"unknown", "unknown", "foobar", advisory.KindUnknown},
+		{"empty", "", "foobar", advisory.KindUnknown},
 	}
 
 	for _, tt := range tests {

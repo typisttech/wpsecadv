@@ -1,19 +1,40 @@
-## Content Exclusion
+## Searching the repository
 
-**IMPORTANT:** **Do not** read, list, or use the following paths or files for analysis or suggestions. These files are machine-generated and very numerous; accessing them causes performance issues and is irrelevant to most tasks:
-
-- internal/data/assets/*_gen.json
-- ./data
-
-## Development Commands
+Only read or list `data/` and `assets/` when the task requires generated
+advisories. From the repository root, exclude both directories by default.
 
 ```sh
-# Test
-mise run test:unit
-
-# Lint
-mise run lint
-
-# Format & fix linting issues, including gofmt & gofumpt
-mise run fix
+git status --short -- . ':!data' ':!assets'
+git diff --stat -- . ':!data' ':!assets'
+rg -g '!/data/**' -g '!/assets/**' 'pattern'
 ```
+
+## Advisory generation
+
+Never run `go generate ./...`. It builds assets before refreshing Wordfence.
+Use `mise run gen` for a full refresh or `mise run gen:assets` to build from
+the committed data without fetching feeds.
+
+- Run the Wordfence refresh and asset generation sequentially. The combiner
+  assumes the source directories stay unchanged until it finishes.
+- Assume all source directories are readable. We accept that `fs.Glob` ignores
+  directory read errors and the combiner may publish an incomplete snapshot.
+- Both generators accept `-tmp` (default `.tmp` relative to the working directory).
+  The `go:generate` directives point it at the repository-root `.tmp/`.
+  Each run stages in a unique `run-*` directory before taking the publication lock.
+- Keep `-tmp` on the destination filesystem for `os.Rename`. When using custom
+  paths, keep it outside the snapshot destination.
+- Remove each run's workspace after publication or successful rollback.
+  If rollback fails, preserve the workspace and recover the original snapshot
+  from the backup path in the error before cleaning up.
+- Advisory order in `assets/` is unspecified. Do not sort the generated arrays
+  or require a particular order in tests.
+
+## Go filesystem access
+
+Prefer `os.Root` for filesystem operations within a directory. Pass the open
+`*os.Root` to helpers and use its methods with relative paths. Use `os.Rename`
+for moves between roots on the same filesystem.
+
+Do not special-case `syscall.ENAMETOOLONG` or impose a fixed slug length.
+We accept HTTP 500 when an advisory filename exceeds the filesystem limit.
