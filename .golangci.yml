@@ -128,12 +128,14 @@ linters:
           files:
             - "**/cmd/serve/*.go"
             - "**/internal/server/*.go"
-            - "**/internal/data/*.go"
+            - "**/internal/advisory/*.go"
+            - "**/internal/composer/*.go"
             - "**/internal/packagist/*.go"
             - "!$test"
           allow:
             - $gostd
-            - "github.com/typisttech/wpsecadv/internal/data$"
+            - "github.com/typisttech/wpsecadv/internal/advisory$"
+            - "github.com/typisttech/wpsecadv/internal/composer$"
             - "github.com/typisttech/wpsecadv/internal/server$"
             - "github.com/typisttech/wpsecadv/internal/packagist$"
           deny:
@@ -210,10 +212,6 @@ linters:
         linters:
           - errcheck
 
-      - source: "^\\s*fmt\\.Fprint(f|ln)\\(stderr,\\s+"
-        linters:
-          - errcheck
-
       - text: "^\\s*shadow: declaration of \"err\" shadows declaration at\\s+"
         linters:
           - govet
@@ -228,15 +226,7 @@ linters:
         linters:
           - gocritic
 
-      - path: (_gen|_gen_test)\.go
-        linters:
-          - misspell
-
       - path: cmd/serve/(.+).go
-        linters:
-          - wrapcheck
-
-      - path: internal/data/gen/(.+).go
         linters:
           - wrapcheck
 

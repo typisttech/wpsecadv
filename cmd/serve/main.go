@@ -14,7 +14,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/typisttech/wpsecadv/internal/data"
+	"github.com/typisttech/wpsecadv/internal/advisory"
 	"github.com/typisttech/wpsecadv/internal/server"
 )
 
@@ -78,9 +78,21 @@ func run(ctx context.Context, w io.Writer) error {
 	}
 	logger.Printf(" * %-15s%s", "304 Mod Time:", modTime.Format(time.RFC3339))
 
+	dir := os.Getenv("ADVISORIES_DIR")
+	if dir == "" {
+		logger.Printf("ADVISORIES_DIR not set. Defaults to assets/advisories")
+		dir = "assets/advisories"
+	}
+	repo, err := advisory.NewRepo(dir)
+	if err != nil {
+		return err
+	}
+	defer repo.Close()
+	logger.Printf(" * %-15s%s", "Advisories:", dir)
+
 	srv := &http.Server{
 		Addr:        ":" + port,
-		Handler:     server.New(&data.Store{}, modTime),
+		Handler:     server.New(repo, modTime),
 		ReadTimeout: 5 * time.Second, // TODO: Allow customization.
 	}
 

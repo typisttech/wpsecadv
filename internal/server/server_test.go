@@ -1,25 +1,26 @@
 package server
 
 import (
-	"errors"
+	"io/fs"
 	"net/http"
 	"time"
 )
 
 type stubStore struct {
 	data map[string][]byte
+	err  error
 }
 
 func (s *stubStore) MarshalAdvisoriesFor(vendor, slug string) ([]byte, error) {
-	if s.data == nil {
-		return nil, errors.New("not found")
+	if s.err != nil {
+		return nil, s.err
 	}
 	key := vendor + "/" + slug
 	if b, ok := s.data[key]; ok {
 		return b, nil
 	}
 
-	return nil, errors.New("not found")
+	return nil, fs.ErrNotExist
 }
 
 func newTestServer() (http.Handler, time.Time) {
@@ -27,7 +28,10 @@ func newTestServer() (http.Handler, time.Time) {
 }
 
 func newTestServerWithData(data map[string][]byte) (http.Handler, time.Time) {
-	store := &stubStore{data: data}
+	return newTestServerWithStore(&stubStore{data: data})
+}
+
+func newTestServerWithStore(store AdvisoriesMarshaler) (http.Handler, time.Time) {
 	modTime := time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
 
 	return New(store, modTime), modTime

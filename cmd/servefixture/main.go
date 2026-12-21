@@ -14,7 +14,7 @@ func main() {
 	}
 }
 
-// run serves the given directory over HTTP. It backs the gen:data:fixture
+// run serves the given directory over HTTP. It backs the gen:wordfence:fixture
 // mise task, replacing an external static file server with the standard
 // library so development needs one fewer dependency.
 func run(args []string) error {

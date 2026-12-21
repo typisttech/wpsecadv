@@ -4,7 +4,7 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/typisttech/wpsecadv/internal"
+	"github.com/typisttech/wpsecadv/internal/advisory"
 	"github.com/typisttech/wpsecadv/internal/wordfence/vuln"
 )
 
@@ -19,21 +19,21 @@ func Fetch(
 	client *http.Client,
 	url string,
 	token vuln.Token,
-) (<-chan internal.Record, <-chan error) {
+) (<-chan advisory.Record, <-chan error) {
 	logger.Info("Fetching Wordfence vulnerability data feed", "feed", url, "token", token)
 
 	errc := make(chan error, 1)
 
 	f, err := vuln.Get(ctx, client, url, token)
 	if err != nil {
-		rc := make(chan internal.Record)
+		rc := make(chan advisory.Record)
 		close(rc)
 		errc <- err
 		close(errc)
 		return rc, errc
 	}
 
-	rc := make(chan internal.Record)
+	rc := make(chan advisory.Record)
 
 	go func() {
 		defer func() {

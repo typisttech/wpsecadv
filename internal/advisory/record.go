@@ -1,4 +1,4 @@
-package internal
+package advisory
 
 import "log/slog"
 
