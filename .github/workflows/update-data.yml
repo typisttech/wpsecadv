@@ -32,7 +32,7 @@ jobs:
         env:
           WORDFENCE_INTELLIGENCE_API_KEY: ${{ secrets.WORDFENCE_INTELLIGENCE_API_KEY }}
 
-      - uses: typisttech/.github/.github/actions/create-auto-merged-pull-request@aa0731e6704c3d19c671062042b679cfc15ce935 # v10.2.1
+      - uses: typisttech/.github/.github/actions/create-auto-merged-pull-request@24065089caa8cf72fa1713bb9fea93c16d138e0b # v10.3.0
         with:
           client-id: ${{ vars.TASTENDRUCK_CLIENT_ID }}
           private-key: ${{ secrets.TASTENDRUCK_PRIVATE_KEY }}
