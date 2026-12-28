@@ -11,7 +11,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -100,6 +99,16 @@ func TestSync_RejectsInvalidFeed(t *testing.T) {
 	const allSkipped = `{"incomplete":{"id":"incomplete","software":[
 		{"type":"plugin","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"*"}}}
 	]}}`
+	const invalidID = `{
+		"example": {
+			"id":"../example",
+			"title":"Example",
+			"published":"2026-12-14 19:00:00",
+			"software":[
+				{"type":"plugin","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"1.0"}}}
+			]
+		}
+	}`
 	for _, tt := range []struct {
 		name string
 		feed string
@@ -109,6 +118,7 @@ func TestSync_RejectsInvalidFeed(t *testing.T) {
 		{name: "malformed local", feed: fixtureFeed + " garbage", sync: syncLocalFeed},
 		{name: "empty", feed: "{}", sync: syncHTTPFixture},
 		{name: "all skipped", feed: allSkipped, sync: syncHTTPFixture},
+		{name: "invalid vulnerability ID", feed: invalidID, sync: syncHTTPFixture},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
@@ -129,18 +139,6 @@ func TestSync_MissingLocalFeed(t *testing.T) {
 	fixture := filepath.Join(t.TempDir(), "feed.json")
 	if err := syncLocalFixture(t, root.Name(), fixture); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("missing fixture error = %v, want %v", err, fs.ErrNotExist)
-	}
-	assertSnapshotUnchanged(t, root)
-}
-
-func TestSync_WriteFailure(t *testing.T) {
-	t.Parallel()
-
-	root := newDataRoot(t)
-	feed := strings.Replace(fixtureFeed, `"id":"example"`, `"id":"../example"`, 1)
-	err := syncHTTPFixture(t, root.Name(), feed)
-	if err == nil || !strings.Contains(err.Error(), "invalid Wordfence vulnerability ID") {
-		t.Fatalf("sync error = %v, want invalid vulnerability ID", err)
 	}
 	assertSnapshotUnchanged(t, root)
 }
