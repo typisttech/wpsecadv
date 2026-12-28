@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"io"
 	"io/fs"
@@ -12,6 +13,9 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/typisttech/wpsecadv/internal/advisory"
+	"github.com/typisttech/wpsecadv/internal/wordfence"
 )
 
 const fixtureFeed = `{
@@ -143,7 +147,10 @@ func syncFixture(t *testing.T, data, feed string) error {
 	defer server.Close()
 
 	logger := slog.New(slog.DiscardHandler)
-	return sync(t.Context(), logger, data, t.TempDir(), server.URL, "")
+	feedRecords := func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
+		return wordfence.Fetch(ctx, logger, server.Client(), server.URL, "")
+	}
+	return sync(t.Context(), logger, data, t.TempDir(), feedRecords)
 }
 
 func TestSync_RejectsEmptySnapshot(t *testing.T) {
@@ -180,4 +187,42 @@ func TestSync_WriteFailure(t *testing.T) {
 	}
 	assertAdvisoryFile(t, root, prior, "{}")
 	assertSnapshotFiles(t, root, []string{"core/prior.json"})
+}
+
+func TestSync_LocalFeed(t *testing.T) {
+	t.Parallel()
+
+	const prior = "wordfence/core/prior.json"
+	root := testSourceRoot(t, prior)
+	fixture := filepath.Join(t.TempDir(), "feed fixture.json")
+	logger := slog.New(slog.DiscardHandler)
+	tmp := t.TempDir()
+	feed := func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
+		return wordfence.ReadFile(ctx, logger, fixture)
+	}
+	if err := sync(t.Context(), logger, root.Name(), tmp, feed); !errors.Is(err, fs.ErrNotExist) {
+		t.Fatalf("missing fixture error = %v, want %v", err, fs.ErrNotExist)
+	}
+	assertAdvisoryFile(t, root, prior, "{}")
+
+	if err := os.WriteFile(fixture, []byte(fixtureFeed+" garbage"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := sync(t.Context(), logger, root.Name(), tmp, feed); err == nil {
+		t.Fatal("malformed fixture succeeded")
+	}
+	assertAdvisoryFile(t, root, prior, "{}")
+
+	if err := os.WriteFile(fixture, []byte(fixtureFeed), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := sync(t.Context(), logger, root.Name(), tmp, feed); err != nil {
+		t.Fatal(err)
+	}
+	assertSnapshotFiles(t, root, []string{
+		"core/example.json",
+		"plugins/another/example.json",
+		"plugins/shared/example.json",
+		"themes/shared/example.json",
+	})
 }

@@ -9,6 +9,8 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/typisttech/wpsecadv/internal/advisory"
+	"github.com/typisttech/wpsecadv/internal/wordfence"
 	"github.com/typisttech/wpsecadv/internal/wordfence/vuln"
 )
 
@@ -31,6 +33,13 @@ func run() error {
 	tmp := flag.String("tmp", ".tmp", "Directory for staging snapshots on the destination filesystem")
 	flag.Parse()
 
+	logger := slog.Default()
+	if path := os.Getenv("WORDFENCE_FEED_FILE"); path != "" {
+		return sync(ctx, logger, *data, *tmp, func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
+			return wordfence.ReadFile(ctx, logger, path)
+		})
+	}
+
 	url := os.Getenv("WORDFENCE_FEED_URL")
 	if url == "" {
 		url = vuln.FeedProduction
@@ -38,5 +47,7 @@ func run() error {
 
 	token := vuln.Token(os.Getenv("WORDFENCE_INTELLIGENCE_API_KEY"))
 
-	return sync(ctx, slog.Default(), *data, *tmp, url, token)
+	return sync(ctx, logger, *data, *tmp, func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
+		return wordfence.Fetch(ctx, logger, nil, url, token)
+	})
 }

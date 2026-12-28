@@ -2,7 +2,9 @@ package wordfence
 
 import (
 	"context"
+	"io"
 	"net/http"
+	"os"
 
 	"github.com/typisttech/wpsecadv/internal/advisory"
 	"github.com/typisttech/wpsecadv/internal/wordfence/vuln"
@@ -22,18 +24,33 @@ func Fetch(
 ) (<-chan advisory.Record, <-chan error) {
 	logger.Info("Fetching Wordfence vulnerability data feed", "feed", url, "token", token)
 
+	f, err := vuln.Get(ctx, client, url, token)
+	return streamRecords(ctx, logger, f, err)
+}
+
+// ReadFile streams records from a local Wordfence vulnerability data feed.
+func ReadFile(ctx context.Context, logger logger, path string) (<-chan advisory.Record, <-chan error) {
+	logger.Info("Reading local Wordfence vulnerability data feed", "file", path)
+
+	f, err := os.Open(path) //nolint:gosec // The generator operator selects the fixture file.
+	return streamRecords(ctx, logger, f, err)
+}
+
+func streamRecords(
+	ctx context.Context,
+	logger logger,
+	f io.ReadCloser,
+	err error,
+) (<-chan advisory.Record, <-chan error) {
+	rc := make(chan advisory.Record)
 	errc := make(chan error, 1)
 
-	f, err := vuln.Get(ctx, client, url, token)
 	if err != nil {
-		rc := make(chan advisory.Record)
 		close(rc)
 		errc <- err
 		close(errc)
 		return rc, errc
 	}
-
-	rc := make(chan advisory.Record)
 
 	go func() {
 		defer func() {
