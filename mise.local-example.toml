@@ -10,4 +10,5 @@ DOCKER = "docker"
 # You should load it via password managers.
 WORDFENCE_INTELLIGENCE_API_KEY = "your-secret-api-key"
 
-FEED_FIXTURE = "/absolute/path/to/vulnerabilities.production.json"
+# Local JSON feed for mise run gen:wordfence:fixture.
+WORDFENCE_FEED_FILE = "path/to/vulnerabilities.production.json"

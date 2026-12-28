@@ -16,12 +16,15 @@ import (
 	"github.com/typisttech/wpsecadv/internal/advisory"
 	"github.com/typisttech/wpsecadv/internal/advisory/internal/snapshot"
 	"github.com/typisttech/wpsecadv/internal/composer"
-	"github.com/typisttech/wpsecadv/internal/wordfence"
-	"github.com/typisttech/wpsecadv/internal/wordfence/vuln"
 	"golang.org/x/sync/errgroup"
 )
 
-func sync(ctx context.Context, logger *slog.Logger, dataDir, tmp, url string, token vuln.Token) error {
+func sync(
+	ctx context.Context,
+	logger *slog.Logger,
+	dataDir, tmp string,
+	feed func(context.Context) (<-chan advisory.Record, <-chan error),
+) error {
 	dest := filepath.Join(dataDir, "wordfence")
 	err := snapshot.Replace(ctx, dest, tmp, func(ctx context.Context, stage *os.Root) error {
 		if err := ctx.Err(); err != nil {
@@ -31,7 +34,7 @@ func sync(ctx context.Context, logger *slog.Logger, dataDir, tmp, url string, to
 		g, fetchCtx := errgroup.WithContext(ctx)
 		g.SetLimit(runtime.GOMAXPROCS(0) + 1) // Reserve one slot for the feed error.
 
-		records, errs := wordfence.Fetch(fetchCtx, logger, nil, url, token)
+		records, errs := feed(fetchCtx)
 		g.Go(func() error {
 			if err := <-errs; err != nil {
 				return fmt.Errorf("fetching Wordfence feed: %w", err)
