@@ -689,20 +689,15 @@ To auto-deploy via GitHub Actions, see [`deploy.yml`](.github/workflows/deploy.y
 
 ### Generate advisories from a local Wordfence feed
 
-Set `WORDFENCE_FEED_FILE` to a saved Wordfence vulnerability feed in JSON format.
-The path can be absolute or relative to the repository root. It must resolve
-to a regular file. The generator rejects directories, named pipes and devices.
+Save the Wordfence vulnerability feed to local. Then, set`WORDFENCE_FEED_FILE` to its path.
 
-By default, a successful run replaces `data/wordfence/`. To try a fixture
-without changing the committed advisories, use a separate output directory.
+By default, a successful run replaces `data/wordfence/`. To try a fixture without changing the committed advisories, use a separate output directory.
 
 ```sh
 WORDFENCE_FEED_FILE=path/to/feed.json mise run gen:wordfence:fixture -- -data .tmp/fixture-data
 ```
 
-The task passes arguments after `--` directly to the Wordfence generator.
-Use `-data` for the output parent and `-tmp` for staging on the same filesystem.
-
+The task passes arguments after `--` directly to the Wordfence generator. Use `-data` for the output parent and `-tmp` for staging on the same filesystem.
 
 ## People Also Use
 
