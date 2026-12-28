@@ -214,18 +214,8 @@ func TestFetch_AlreadyCanceled(t *testing.T) {
 	}
 }
 
-func TestFetch_CanceledMidstream(t *testing.T) {
+func TestStreamRecords_CanceledMidstream(t *testing.T) {
 	t.Parallel()
-	testCanceledMidstream(t, fetchTestFeed)
-}
-
-func TestReadFile_CanceledMidstream(t *testing.T) {
-	t.Parallel()
-	testCanceledMidstream(t, readTestFeed)
-}
-
-func testCanceledMidstream(t *testing.T, read feedReader) {
-	t.Helper()
 
 	body := `{
 		"id-a": {"id": "id-a", "software": [{"type": "plugin", "slug": "plugin-a", "affected_versions": {"*-1.0": {"from_version": "*", "from_inclusive": true, "to_version": "1.0", "to_inclusive": true}}}]},
@@ -233,19 +223,31 @@ func testCanceledMidstream(t *testing.T, read feedReader) {
 		"id-c": {"id": "id-c", "software": [{"type": "plugin", "slug": "plugin-c", "affected_versions": {"*-3.0": {"from_version": "*", "from_inclusive": true, "to_version": "3.0", "to_inclusive": true}}}]}
 	}`
 
-	ctx, cancel := context.WithCancel(t.Context())
-	defer cancel()
+	for _, tt := range []struct {
+		name string
+		read feedReader
+	}{
+		{name: "HTTP", read: fetchTestFeed},
+		{name: "local", read: readTestFeed},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
 
-	rc, errc := read(t, ctx, body)
+			ctx, cancel := context.WithCancel(t.Context())
+			defer cancel()
 
-	// Wait for the first record, then cancel while subsequent records have no receiver.
-	if _, ok := <-rc; !ok {
-		t.Fatalf("stream closed before its first record: %v", <-errc)
-	}
-	cancel()
+			rc, errc := tt.read(t, ctx, body)
 
-	if err := <-errc; !errors.Is(err, context.Canceled) {
-		t.Errorf("stream error = %v, want %v", err, context.Canceled)
+			// Wait for the first record, then cancel while subsequent records have no receiver.
+			if _, ok := <-rc; !ok {
+				t.Fatalf("stream closed before its first record: %v", <-errc)
+			}
+			cancel()
+
+			if err := <-errc; !errors.Is(err, context.Canceled) {
+				t.Errorf("stream error = %v, want %v", err, context.Canceled)
+			}
+		})
 	}
 }
 
