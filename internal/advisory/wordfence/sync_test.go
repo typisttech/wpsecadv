@@ -47,16 +47,6 @@ func TestSync(t *testing.T) {
 	const prior = "wordfence/core/withdrawn.json"
 	const file = "wordfence/plugins/shared/example.json"
 	root := testSourceRoot(t, prior)
-	if err := syncFixture(t, root.Name(), fixtureFeed+" garbage"); err == nil {
-		t.Fatal("malformed feed succeeded")
-	}
-	if _, err := root.Stat(prior); err != nil {
-		t.Fatalf("prior snapshot lost after failed sync: %v", err)
-	}
-	if _, err := root.Stat(file); !errors.Is(err, fs.ErrNotExist) {
-		t.Fatalf("partial snapshot published: %v", err)
-	}
-
 	if err := syncFixture(t, root.Name(), fixtureFeed); err != nil {
 		t.Fatal(err)
 	}
@@ -84,6 +74,23 @@ func TestSync(t *testing.T) {
 		"plugins/shared/example.json",
 		"themes/shared/example.json",
 	})
+}
+
+func TestSync_MalformedFeed(t *testing.T) {
+	t.Parallel()
+
+	const prior = "wordfence/core/withdrawn.json"
+	const file = "wordfence/plugins/shared/example.json"
+	root := testSourceRoot(t, prior)
+	if err := syncFixture(t, root.Name(), fixtureFeed+" garbage"); err == nil {
+		t.Fatal("malformed feed succeeded")
+	}
+	if _, err := root.Stat(prior); err != nil {
+		t.Fatalf("prior snapshot lost after failed sync: %v", err)
+	}
+	if _, err := root.Stat(file); !errors.Is(err, fs.ErrNotExist) {
+		t.Fatalf("partial snapshot published: %v", err)
+	}
 }
 
 func testSourceRoot(t *testing.T, prior string) *os.Root {
