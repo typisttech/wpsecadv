@@ -2,6 +2,7 @@ package wordfence
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"net/http"
 	"os"
@@ -28,9 +29,17 @@ func Fetch(
 	return streamRecords(ctx, logger, f, err)
 }
 
-// ReadFile streams records from a local Wordfence vulnerability data feed.
+// ReadFile streams a Wordfence feed from a regular file.
 func ReadFile(ctx context.Context, logger logger, path string) (<-chan advisory.Record, <-chan error) {
 	logger.Info("Reading local Wordfence vulnerability data feed", "file", path)
+
+	info, err := os.Stat(path)
+	if err != nil {
+		return streamRecords(ctx, logger, nil, err)
+	}
+	if !info.Mode().IsRegular() {
+		return streamRecords(ctx, logger, nil, fmt.Errorf("feed fixture %q is not a regular file", path))
+	}
 
 	f, err := os.Open(path) //nolint:gosec // The generator operator selects the fixture file.
 	return streamRecords(ctx, logger, f, err)

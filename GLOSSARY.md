@@ -18,3 +18,6 @@ A notice describing which versions of one **component** are affected by a **vuln
 
 **Source**:
 A provider of vulnerability reports, such as Wordfence. Different sources can report the same **vulnerability** under different identifiers.
+
+**Vulnerability feed**:
+A collection of **vulnerability** reports published by a **source**. A single report can give rise to an **advisory** for each affected **component**.
