@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
 	"log/slog"
 	"os"
@@ -35,7 +36,10 @@ func run() error {
 
 	logger := slog.Default()
 	var feed func(context.Context) (<-chan advisory.Record, <-chan error)
-	if path := os.Getenv("WORDFENCE_FEED_FILE"); path != "" {
+	if path, ok := os.LookupEnv("WORDFENCE_FEED_FILE"); ok {
+		if path == "" {
+			return errors.New("WORDFENCE_FEED_FILE is set but empty")
+		}
 		feed = func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
 			return wordfence.ReadFile(ctx, logger, path)
 		}

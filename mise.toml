@@ -155,12 +155,12 @@ run = [
 
 [tasks."gen:wordfence"]
 env.WORDFENCE_INTELLIGENCE_API_KEY = { required = true, redact = true }
-env.WORDFENCE_FEED_FILE = ""
+env.WORDFENCE_FEED_FILE = false
 run = 'go generate ./internal/advisory/wordfence'
 
 [tasks."gen:wordfence:fixture"]
 env.WORDFENCE_FEED_FILE = { required = true }
-run = ': "${WORDFENCE_FEED_FILE:?}" && go run ./internal/advisory/wordfence'
+run = 'go run ./internal/advisory/wordfence'
 
 [tasks."gen:packagist"]
 run = 'go generate ./internal/packagist'
