@@ -10,6 +10,6 @@
   ],
   "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/eb81f83f-a0e7-46d9-b106-fe31f8ad3eb9?source=api-prod",
   "cve": "CVE-2024-10633",
-  "affectedVersions": ">=20.0.0,<=21.8.0|>=30.0.0,<=31.8.0|>=7.0.0,<=8.8.0",
+  "affectedVersions": ">=7.0.0,<=8.8.0",
   "severity": "high"
 }
