@@ -146,7 +146,7 @@ func syncFixture(t *testing.T, data, feed string) error {
 	return sync(t.Context(), logger, data, t.TempDir(), server.URL, "")
 }
 
-func TestSync_rejectsEmptySnapshot(t *testing.T) {
+func TestSync_RejectsEmptySnapshot(t *testing.T) {
 	t.Parallel()
 
 	for name, feed := range map[string]string{
@@ -168,7 +168,7 @@ func TestSync_rejectsEmptySnapshot(t *testing.T) {
 	}
 }
 
-func TestSync_writeFailure(t *testing.T) {
+func TestSync_WriteFailure(t *testing.T) {
 	t.Parallel()
 
 	const prior = "wordfence/core/prior.json"

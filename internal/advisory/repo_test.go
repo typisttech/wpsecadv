@@ -20,7 +20,7 @@ import (
 
 var _ server.AdvisoriesMarshaler = (*advisory.Repo)(nil)
 
-func TestRepo(t *testing.T) {
+func TestRepo_MarshalAdvisoriesFor(t *testing.T) {
 	t.Parallel()
 
 	const core = `[{"advisoryId":"core"}]`
@@ -134,7 +134,7 @@ func TestRepo(t *testing.T) {
 	}
 }
 
-func TestRepo_themeReadError(t *testing.T) {
+func TestRepo_MarshalAdvisoriesFor_ThemeReadError(t *testing.T) {
 	t.Parallel()
 
 	repo := testRepo(t, map[string]string{

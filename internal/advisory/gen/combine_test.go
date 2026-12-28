@@ -72,7 +72,7 @@ func TestCombine(t *testing.T) {
 	}
 }
 
-func TestCombine_withoutCoreAdvisories(t *testing.T) {
+func TestCombine_WithoutCoreAdvisories(t *testing.T) {
 	t.Parallel()
 
 	root := fixtureRoot(t)
@@ -87,7 +87,7 @@ func TestCombine_withoutCoreAdvisories(t *testing.T) {
 	}
 }
 
-func TestCombine_rejectsEmptySnapshot(t *testing.T) {
+func TestCombine_RejectsEmptySnapshot(t *testing.T) {
 	t.Parallel()
 
 	for _, source := range []string{"empty", "data/one", "nonregular"} {
@@ -116,7 +116,7 @@ func TestCombine_rejectsEmptySnapshot(t *testing.T) {
 	}
 }
 
-func TestCombine_rejectsInvalidSources(t *testing.T) {
+func TestCombine_RejectsInvalidSources(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
@@ -152,7 +152,7 @@ func TestCombine_rejectsInvalidSources(t *testing.T) {
 	}
 }
 
-func TestCombine_doesNotPublishPartialOutput(t *testing.T) {
+func TestCombine_DoesNotPublishPartialOutput(t *testing.T) {
 	t.Parallel()
 
 	root := fixtureRoot(t)
@@ -205,7 +205,7 @@ func report(id string) string {
 	return b.String()
 }
 
-func TestCombine_deadlineWaitingForOutput(t *testing.T) {
+func TestCombine_DeadlineWaitingForOutput(t *testing.T) {
 	t.Parallel()
 
 	root := fixtureRoot(t)
@@ -233,7 +233,7 @@ func TestCombine_deadlineWaitingForOutput(t *testing.T) {
 	}
 }
 
-func TestCombine_alreadyCanceled(t *testing.T) {
+func TestCombine_AlreadyCanceled(t *testing.T) {
 	t.Parallel()
 
 	root := fixtureRoot(t)

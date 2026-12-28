@@ -707,7 +707,7 @@ func TestMakeRecords(t *testing.T) {
 	}
 }
 
-func TestMakeRecords_warnings(t *testing.T) {
+func TestMakeRecords_Warnings(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
@@ -1086,7 +1086,7 @@ func TestMakeConstraints(t *testing.T) {
 	}
 }
 
-func TestMakeConstraints_warnings(t *testing.T) {
+func TestMakeConstraints_Warnings(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
