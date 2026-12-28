@@ -720,7 +720,7 @@ Feedbacks / bug reports / pull requests are welcome.
 
 ### Generate advisories from a local Wordfence feed
 
-Set `FEED_FIXTURE` to a saved Wordfence vulnerability feed in JSON format.
+Set `WORDFENCE_FEED_FILE` to a saved Wordfence vulnerability feed in JSON format.
 The path can be absolute or relative to the repository root. It must resolve
 to a regular file. The generator rejects directories, named pipes and devices.
 
@@ -728,7 +728,7 @@ By default, a successful run replaces `data/wordfence/`. To try a fixture
 without changing the committed advisories, use a separate output directory.
 
 ```sh
-FEED_FIXTURE=path/to/feed.json mise run gen:wordfence:fixture -- -data .tmp/fixture-data
+WORDFENCE_FEED_FILE=path/to/feed.json mise run gen:wordfence:fixture -- -data .tmp/fixture-data
 ```
 
 The task passes arguments after `--` directly to the Wordfence generator.
