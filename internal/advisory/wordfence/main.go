@@ -34,20 +34,22 @@ func run() error {
 	flag.Parse()
 
 	logger := slog.Default()
+	var feed func(context.Context) (<-chan advisory.Record, <-chan error)
 	if path := os.Getenv("WORDFENCE_FEED_FILE"); path != "" {
-		return sync(ctx, logger, *data, *tmp, func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
+		feed = func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
 			return wordfence.ReadFile(ctx, logger, path)
-		})
+		}
+	} else {
+		url := os.Getenv("WORDFENCE_FEED_URL")
+		if url == "" {
+			url = vuln.FeedProduction
+		}
+		token := vuln.Token(os.Getenv("WORDFENCE_INTELLIGENCE_API_KEY"))
+
+		feed = func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
+			return wordfence.Fetch(ctx, logger, nil, url, token)
+		}
 	}
 
-	url := os.Getenv("WORDFENCE_FEED_URL")
-	if url == "" {
-		url = vuln.FeedProduction
-	}
-
-	token := vuln.Token(os.Getenv("WORDFENCE_INTELLIGENCE_API_KEY"))
-
-	return sync(ctx, logger, *data, *tmp, func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
-		return wordfence.Fetch(ctx, logger, nil, url, token)
-	})
+	return sync(ctx, logger, *data, *tmp, feed)
 }
