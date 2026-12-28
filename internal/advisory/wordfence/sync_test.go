@@ -46,7 +46,7 @@ func TestSync(t *testing.T) {
 
 	const prior = "wordfence/core/withdrawn.json"
 	const file = "wordfence/plugins/shared/example.json"
-	root := testSourceRoot(t, prior)
+	root := sourceRoot(t, prior)
 	if err := syncFixture(t, root.Name(), fixtureFeed); err != nil {
 		t.Fatal(err)
 	}
@@ -81,7 +81,7 @@ func TestSync_MalformedFeed(t *testing.T) {
 
 	const prior = "wordfence/core/withdrawn.json"
 	const file = "wordfence/plugins/shared/example.json"
-	root := testSourceRoot(t, prior)
+	root := sourceRoot(t, prior)
 	if err := syncFixture(t, root.Name(), fixtureFeed+" garbage"); err == nil {
 		t.Fatal("malformed feed succeeded")
 	}
@@ -93,7 +93,7 @@ func TestSync_MalformedFeed(t *testing.T) {
 	}
 }
 
-func testSourceRoot(t *testing.T, prior string) *os.Root {
+func sourceRoot(t *testing.T, prior string) *os.Root {
 	t.Helper()
 
 	root, err := os.OpenRoot(t.TempDir())
@@ -173,7 +173,7 @@ func TestSync_RejectsEmptySnapshot(t *testing.T) {
 			t.Parallel()
 
 			const prior = "wordfence/core/prior.json"
-			root := testSourceRoot(t, prior)
+			root := sourceRoot(t, prior)
 			if err := syncFixture(t, root.Name(), feed); err == nil {
 				t.Fatal("sync accepted an empty snapshot")
 			}
@@ -186,7 +186,7 @@ func TestSync_WriteFailure(t *testing.T) {
 	t.Parallel()
 
 	const prior = "wordfence/core/prior.json"
-	root := testSourceRoot(t, prior)
+	root := sourceRoot(t, prior)
 	feed := strings.Replace(fixtureFeed, `"id":"example"`, `"id":"../example"`, 1)
 	err := syncFixture(t, root.Name(), feed)
 	if err == nil || !strings.Contains(err.Error(), "invalid Wordfence vulnerability ID") {
@@ -200,7 +200,7 @@ func TestSync_LocalFeed(t *testing.T) {
 	t.Parallel()
 
 	const prior = "wordfence/core/prior.json"
-	root := testSourceRoot(t, prior)
+	root := sourceRoot(t, prior)
 	fixture := filepath.Join(t.TempDir(), "feed fixture.json")
 	logger := slog.New(slog.DiscardHandler)
 	tmp := t.TempDir()
