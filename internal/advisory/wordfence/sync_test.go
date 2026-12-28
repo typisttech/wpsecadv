@@ -163,23 +163,26 @@ func syncFixture(t *testing.T, data, feed string) error {
 func TestSync_RejectsEmptySnapshot(t *testing.T) {
 	t.Parallel()
 
-	for name, feed := range map[string]string{
-		"empty": "{}",
-		"all skipped": `{"incomplete":{"id":"incomplete","software":[
-			{"type":"plugin","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"*"}}}
-		]}}`,
-	} {
-		t.Run(name, func(t *testing.T) {
-			t.Parallel()
-
-			const prior = "wordfence/core/prior.json"
-			root := sourceRoot(t, prior)
-			if err := syncFixture(t, root.Name(), feed); err == nil {
-				t.Fatal("sync accepted an empty snapshot")
-			}
-			assertAdvisoryFile(t, root, prior, "{}")
-		})
+	const prior = "wordfence/core/prior.json"
+	root := sourceRoot(t, prior)
+	if err := syncFixture(t, root.Name(), "{}"); err == nil {
+		t.Fatal("sync accepted an empty snapshot")
 	}
+	assertAdvisoryFile(t, root, prior, "{}")
+}
+
+func TestSync_RejectsAllSkippedFeed(t *testing.T) {
+	t.Parallel()
+
+	const prior = "wordfence/core/prior.json"
+	const feed = `{"incomplete":{"id":"incomplete","software":[
+		{"type":"plugin","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"*"}}}
+	]}}`
+	root := sourceRoot(t, prior)
+	if err := syncFixture(t, root.Name(), feed); err == nil {
+		t.Fatal("sync accepted a feed with no publishable records")
+	}
+	assertAdvisoryFile(t, root, prior, "{}")
 }
 
 func TestSync_WriteFailure(t *testing.T) {
