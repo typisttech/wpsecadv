@@ -10,6 +10,6 @@
   ],
   "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/afa25845-492e-4c72-a1c4-1d7f6c2f3020?source=api-prod",
   "cve": "CVE-2026-16795",
-  "affectedVersions": "<=8.8.6",
+  "affectedVersions": ">=20.0.0,<=21.8.6|>=30.0.0,<=31.8.6|>=7.0.0,<=8.8.6",
   "severity": "high"
 }

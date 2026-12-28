@@ -10,6 +10,6 @@
   ],
   "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9bd873e5-fd65-48c3-a71d-aaf6d8372606?source=api-prod",
   "cve": "CVE-2024-10628",
-  "affectedVersions": ">=20.0.0,<=21.8.0|>=30.0.0,<=31.8.0|>=7.0.0,<=8.8.0",
+  "affectedVersions": ">=7.0.0,<=8.8.0",
   "severity": "high"
 }

@@ -1,0 +1,15 @@
+{
+  "advisoryId": "WPSECADV/WF/5a159478-dea0-435f-b65e-dffbd1e8cf5e/simple-tags",
+  "title": "PublishPress Taxonomies <= 4.0.4 - Authenticated (Contributor+) Stored DOM-Based Cross-Site Scripting via 'term' and 'name' Parameters\n### Copyright 1999-2026 The MITRE Corporation\nCVE Usage: MITRE hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE®). Any copy you make for such purposes is authorized provided that you reproduce MITRE's copyright designation and this license in any such copy.\nhttps://www.cve.org/Legal/TermsOfUse\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "reportedAt": "2026-12-22 15:33:42",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "5a159478-dea0-435f-b65e-dffbd1e8cf5e"
+    }
+  ],
+  "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5a159478-dea0-435f-b65e-dffbd1e8cf5e?source=api-prod",
+  "cve": "CVE-2026-149537",
+  "affectedVersions": "<=4.0.4",
+  "severity": "medium"
+}

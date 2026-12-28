@@ -11,5 +11,5 @@
   "link": "https://www.wordfence.com/threat-intel/vulnerabilities/id/823fd48f-c16b-4d2c-bd65-b17df448fbf1?source=api-prod",
   "cve": "CVE-2026-131840",
   "affectedVersions": "<=4.18.1",
-  "severity": "critical"
+  "severity": "medium"
 }
