@@ -1,0 +1,20 @@
+# WP Sec Adv
+
+WP Sec Adv publishes security advisories for WordPress core, plugins and themes so Composer can flag affected versions.
+
+## Language
+
+**Vulnerability**:
+A security flaw that can affect more than one WordPress component. Wordfence assigns a single vulnerability ID to the flaw across all affected components.
+
+**Component**:
+WordPress core, an individual plugin or an individual theme. A plugin and a theme with the same **slug** are distinct components.
+
+**Slug**:
+The short name that identifies a plugin or theme within its kind.
+
+**Advisory**:
+A notice describing which versions of one **component** are affected by a **vulnerability**. A vulnerability affecting two plugins gives rise to two advisories.
+
+**Source**:
+A provider of vulnerability reports, such as Wordfence. Different sources can report the same **vulnerability** under different identifiers.

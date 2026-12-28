@@ -1,6 +1,7 @@
 package server
 
 import (
+	"io/fs"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -12,6 +13,7 @@ func TestP2(t *testing.T) {
 	tests := []struct {
 		name     string
 		data     map[string][]byte
+		storeErr error
 		path     string
 		wantCode int
 		wantCT   string
@@ -57,13 +59,19 @@ func TestP2(t *testing.T) {
 		{name: "no_extension/dev", path: "/p2/foo/bar~dev", wantCode: http.StatusNotFound},
 		{name: "not_json/stable", path: "/p2/foo/bar.txt", wantCode: http.StatusNotFound},
 		{name: "not_json/dev", path: "/p2/foo/bar~dev.txt", wantCode: http.StatusNotFound},
+		{
+			name:     "error/file_permission",
+			storeErr: &fs.PathError{Op: "read", Path: "plugins/bar.json", Err: fs.ErrPermission},
+			path:     "/p2/foo/bar.json",
+			wantCode: http.StatusInternalServerError,
+		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			srv, modTime := newTestServerWithData(tt.data)
+			srv, modTime := newTestServerWithStore(&stubStore{data: tt.data, err: tt.storeErr})
 			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, tt.path, http.NoBody)
 			rec := httptest.NewRecorder()
 
@@ -83,7 +91,11 @@ func TestP2(t *testing.T) {
 				t.Errorf("body = %q, want %q", gotBody, tt.wantBody)
 			}
 
-			assertCacheControl(t, rec, defaultCacheControl)
+			if tt.wantCode == http.StatusInternalServerError {
+				assertCacheControl(t, rec, "public, max-age=3600")
+			} else {
+				assertCacheControl(t, rec, defaultCacheControl)
+			}
 			assertLastModified(t, rec, modTime)
 		})
 	}
