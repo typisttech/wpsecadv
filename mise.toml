@@ -159,18 +159,7 @@ run = 'go generate ./internal/advisory/wordfence'
 
 [tasks."gen:wordfence:fixture"]
 env.FEED_FIXTURE = { required = true }
-run = '''
-#!/usr/bin/env bash
-set -e
-
-# Resolve relative paths before go generate changes into the package directory.
-case "${FEED_FIXTURE}" in
-  /*) export WORDFENCE_FEED_FILE="${FEED_FIXTURE}" ;;
-  *) export WORDFENCE_FEED_FILE="${PWD}/${FEED_FIXTURE}" ;;
-esac
-
-go generate "$@" ./internal/advisory/wordfence
-'''
+run = 'WORDFENCE_FEED_FILE="${FEED_FIXTURE:?}" go run ./internal/advisory/wordfence'
 
 [tasks."gen:packagist"]
 run = 'go generate ./internal/packagist'
