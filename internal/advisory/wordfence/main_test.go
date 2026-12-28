@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -15,10 +16,16 @@ import (
 	"time"
 )
 
+const generatorDirEnv = "WPSECADV_TEST_GENERATOR_DIR"
+
 // Re-execute the test binary as the actual generator command to exercise its
 // flags, environment handling and exit status without building another binary.
 func TestMain(m *testing.M) {
-	if os.Getenv("WPSECADV_TEST_GENERATOR") == "1" {
+	if dir := os.Getenv(generatorDirEnv); dir != "" {
+		if err := os.Chdir(dir); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
 		main()
 		return
 	}
@@ -43,7 +50,7 @@ func TestRun_FeedSelection(t *testing.T) {
 			t.Parallel()
 
 			root := newDataRoot(t)
-			local := filepath.Join(t.TempDir(), "feed.json")
+			local := filepath.Join(root.Name(), "feed.json")
 			if tt.local == "valid" {
 				if err := os.WriteFile(local, []byte(fixtureFeed), 0o600); err != nil {
 					t.Fatal(err)
@@ -62,7 +69,7 @@ func TestRun_FeedSelection(t *testing.T) {
 			cmd := generatorCommand(t, ctx, root.Name(), server.URL)
 			switch tt.local {
 			case "valid", "missing":
-				cmd.Env = append(cmd.Env, "WORDFENCE_FEED_FILE="+local)
+				cmd.Env = append(cmd.Env, "WORDFENCE_FEED_FILE=feed.json")
 			case "empty":
 				cmd.Env = append(cmd.Env, "WORDFENCE_FEED_FILE=")
 			}
@@ -88,7 +95,7 @@ func TestRun_FeedSelection(t *testing.T) {
 	}
 }
 
-func generatorCommand(t *testing.T, ctx context.Context, data, url string) *exec.Cmd {
+func generatorCommand(t *testing.T, ctx context.Context, dir, url string) *exec.Cmd {
 	t.Helper()
 
 	exe, err := os.Executable()
@@ -96,12 +103,14 @@ func generatorCommand(t *testing.T, ctx context.Context, data, url string) *exec
 		t.Fatal(err)
 	}
 	//nolint:gosec // Re-execute only this test binary with test paths.
-	cmd := exec.CommandContext(ctx, exe, "-data", data, "-tmp", t.TempDir())
+	cmd := exec.CommandContext(ctx, exe, "-data", ".", "-tmp", "staging")
+	// Keep even the initial working directory disposable if child dispatch fails.
+	cmd.Dir = t.TempDir()
 	cmd.Env = slices.DeleteFunc(cmd.Environ(), func(e string) bool {
 		return strings.HasPrefix(e, "WORDFENCE_FEED_FILE=")
 	})
 	cmd.Env = append(cmd.Env,
-		"WPSECADV_TEST_GENERATOR=1",
+		generatorDirEnv+"="+dir,
 		"WORDFENCE_FEED_URL="+url,
 		"WORDFENCE_INTELLIGENCE_API_KEY=",
 	)
