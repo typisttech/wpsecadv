@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-func TestReplace_publishesSnapshot(t *testing.T) {
+func TestReplace_PublishesSnapshot(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.WriteFile(filepath.Join(dir, "old.json"), []byte("[]"), 0o600); err != nil {
 		t.Fatal(err)
@@ -61,7 +61,7 @@ func assertEmptyArray(t *testing.T, dir, name string) {
 	}
 }
 
-func TestWithLock_usesSiblingFile(t *testing.T) {
+func TestWithLock_UsesSiblingFile(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "snapshot")
 	otherDir := filepath.Join(t.TempDir(), "snapshot")
 
@@ -80,7 +80,7 @@ func TestWithLock_usesSiblingFile(t *testing.T) {
 	}
 }
 
-func TestWithReadLock_retriesAfterFirstPublication(t *testing.T) {
+func TestWithReadLock_RetriesAfterFirstPublication(t *testing.T) {
 	t.Parallel()
 
 	dir := filepath.Join(t.TempDir(), "snapshot")
@@ -105,7 +105,7 @@ func TestWithReadLock_retriesAfterFirstPublication(t *testing.T) {
 	}
 }
 
-func TestPublish_restoresPreviousSnapshot(t *testing.T) {
+func TestPublish_RestoresPreviousSnapshot(t *testing.T) {
 	dir := t.TempDir()
 	dest := t.TempDir()
 	old := filepath.Join(dest, "old.json")
@@ -119,7 +119,7 @@ func TestPublish_restoresPreviousSnapshot(t *testing.T) {
 	assertEmptyArray(t, dest, "old.json")
 }
 
-func TestPublish_canceledBeforeBackup(t *testing.T) {
+func TestPublish_CanceledBeforeBackup(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel()
 	dest := t.TempDir()
@@ -143,7 +143,7 @@ func assertLockFile(t *testing.T, path string) {
 	}
 }
 
-func TestReplace_skipsCanceledPopulation(t *testing.T) {
+func TestReplace_SkipsCanceledPopulation(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel()
 	err := Replace(ctx, t.TempDir(), t.TempDir(), func(ctx context.Context, _ *os.Root) error {
@@ -155,7 +155,7 @@ func TestReplace_skipsCanceledPopulation(t *testing.T) {
 	}
 }
 
-func TestReplace_canceledDuringPopulation(t *testing.T) {
+func TestReplace_CanceledDuringPopulation(t *testing.T) {
 	dir := t.TempDir()
 	old := filepath.Join(dir, "old.json")
 	if err := os.WriteFile(old, []byte("[]"), 0o600); err != nil {
@@ -185,7 +185,7 @@ func TestReplace_canceledDuringPopulation(t *testing.T) {
 	}
 }
 
-func TestWithLock_alreadyCanceled(t *testing.T) {
+func TestWithLock_AlreadyCanceled(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "missing", "snapshot")
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel()
@@ -198,7 +198,7 @@ func TestWithLock_alreadyCanceled(t *testing.T) {
 	}
 }
 
-func TestReplace_canceledBeforeRename(t *testing.T) {
+func TestReplace_CanceledBeforeRename(t *testing.T) {
 	root := t.TempDir()
 	stage, err := os.OpenRoot(t.TempDir())
 	if err != nil {
@@ -214,7 +214,7 @@ func TestReplace_canceledBeforeRename(t *testing.T) {
 	}
 }
 
-func TestReplace_firstPublication(t *testing.T) {
+func TestReplace_FirstPublication(t *testing.T) {
 	dest := filepath.Join(t.TempDir(), "new", "snapshot")
 	err := Replace(t.Context(), dest, t.TempDir(), func(ctx context.Context, stage *os.Root) error {
 		if err := ctx.Err(); err != nil {
@@ -229,7 +229,7 @@ func TestReplace_firstPublication(t *testing.T) {
 }
 
 //nolint:cyclop,gocyclo // Exercise both destination types with the same assertions.
-func TestReplace_backsUpNonDirectories(t *testing.T) {
+func TestReplace_BacksUpNonDirectories(t *testing.T) {
 	for _, kind := range []string{"file", "symlink"} {
 		t.Run(kind, func(t *testing.T) {
 			dir := t.TempDir()
@@ -274,7 +274,7 @@ func (c cancelOnBackup) Err() error {
 	return c.Context.Err() //nolint:wrapcheck // Context.Err must return the exact sentinel.
 }
 
-func TestPublish_restoresSnapshotOnCancellationAfterBackup(t *testing.T) {
+func TestPublish_RestoresSnapshotOnCancellationAfterBackup(t *testing.T) {
 	dest := t.TempDir()
 	old := filepath.Join(dest, "old.json")
 	if err := os.WriteFile(old, []byte("[]"), 0o600); err != nil {
