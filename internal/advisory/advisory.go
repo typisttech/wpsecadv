@@ -1,4 +1,4 @@
-package internal
+package advisory
 
 type Advisory struct {
 	// ID is the unique identifier of the advisory in the WP Sec Adv database.
