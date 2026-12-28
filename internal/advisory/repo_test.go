@@ -4,10 +4,13 @@ import (
 	"context"
 	"errors"
 	"io/fs"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/typisttech/wpsecadv/internal/advisory"
 	"github.com/typisttech/wpsecadv/internal/advisory/internal/snapshot"
@@ -165,6 +168,32 @@ func TestRepo_MarshalAdvisoriesFor_AfterPublication(t *testing.T) {
 	if err != nil || string(b) != published {
 		t.Errorf("got %q, %v, want %q", b, err, published)
 	}
+}
+
+func TestRepo_MarshalAdvisoriesFor_MissingSnapshot(t *testing.T) {
+	t.Parallel()
+
+	dir := filepath.Join(t.TempDir(), "advisories")
+	writeRepoFiles(t, dir, map[string]string{"core.json": `[]`})
+	repo, err := advisory.NewRepo(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := server.New(repo, time.Now())
+	assertStatus := func(want int) {
+		t.Helper()
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/wp-plugin/missing.json", http.NoBody)
+		rec := httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		if rec.Code != want {
+			t.Errorf("status = %d, want %d", rec.Code, want)
+		}
+	}
+	assertStatus(http.StatusNotFound)
+	if err := os.RemoveAll(dir); err != nil {
+		t.Fatal(err)
+	}
+	assertStatus(http.StatusInternalServerError)
 }
 
 func testRepo(t *testing.T, files map[string]string) *advisory.Repo {

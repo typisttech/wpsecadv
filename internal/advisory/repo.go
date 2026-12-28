@@ -56,6 +56,9 @@ func (r *Repo) MarshalAdvisoriesFor(vendor, slug string) ([]byte, error) {
 	var b []byte
 	err := snapshot.WithReadLock(r.dir, func() error {
 		root, err := os.OpenRoot(r.dir)
+		if errors.Is(err, fs.ErrNotExist) {
+			return fmt.Errorf("advisories directory %q is missing", r.dir)
+		}
 		if err != nil {
 			return fmt.Errorf("opening advisories directory: %w", err)
 		}
