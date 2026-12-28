@@ -44,13 +44,13 @@ const fixtureFeed = `{
 func TestSync(t *testing.T) {
 	t.Parallel()
 
-	const prior = "wordfence/core/withdrawn.json"
+	const priorAdvisoryPath = "wordfence/core/withdrawn.json"
 	const file = "wordfence/plugins/shared/example.json"
-	root := sourceRoot(t, prior)
+	root := newDataRoot(t, priorAdvisoryPath)
 	if err := syncFixture(t, root.Name(), fixtureFeed); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := root.Stat(prior); !errors.Is(err, fs.ErrNotExist) {
+	if _, err := root.Stat(priorAdvisoryPath); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("withdrawn entry remains: %v", err)
 	}
 
@@ -79,13 +79,13 @@ func TestSync(t *testing.T) {
 func TestSync_MalformedFeed(t *testing.T) {
 	t.Parallel()
 
-	const prior = "wordfence/core/withdrawn.json"
+	const priorAdvisoryPath = "wordfence/core/withdrawn.json"
 	const file = "wordfence/plugins/shared/example.json"
-	root := sourceRoot(t, prior)
+	root := newDataRoot(t, priorAdvisoryPath)
 	if err := syncFixture(t, root.Name(), fixtureFeed+" garbage"); err == nil {
 		t.Fatal("malformed feed succeeded")
 	}
-	if _, err := root.Stat(prior); err != nil {
+	if _, err := root.Stat(priorAdvisoryPath); err != nil {
 		t.Fatalf("prior snapshot lost after failed sync: %v", err)
 	}
 	if _, err := root.Stat(file); !errors.Is(err, fs.ErrNotExist) {
@@ -93,7 +93,7 @@ func TestSync_MalformedFeed(t *testing.T) {
 	}
 }
 
-func sourceRoot(t *testing.T, prior string) *os.Root {
+func newDataRoot(t *testing.T, priorAdvisoryPath string) *os.Root {
 	t.Helper()
 
 	root, err := os.OpenRoot(t.TempDir())
@@ -101,10 +101,10 @@ func sourceRoot(t *testing.T, prior string) *os.Root {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = root.Close() })
-	if err := root.MkdirAll(filepath.Dir(prior), 0o750); err != nil {
+	if err := root.MkdirAll(filepath.Dir(priorAdvisoryPath), 0o750); err != nil {
 		t.Fatal(err)
 	}
-	if err := root.WriteFile(prior, []byte("{}"), 0o600); err != nil {
+	if err := root.WriteFile(priorAdvisoryPath, []byte("{}"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	return root
@@ -163,47 +163,47 @@ func syncFixture(t *testing.T, data, feed string) error {
 func TestSync_RejectsEmptySnapshot(t *testing.T) {
 	t.Parallel()
 
-	const prior = "wordfence/core/prior.json"
-	root := sourceRoot(t, prior)
+	const priorAdvisoryPath = "wordfence/core/prior.json"
+	root := newDataRoot(t, priorAdvisoryPath)
 	if err := syncFixture(t, root.Name(), "{}"); err == nil {
 		t.Fatal("sync accepted an empty snapshot")
 	}
-	assertAdvisoryFile(t, root, prior, "{}")
+	assertAdvisoryFile(t, root, priorAdvisoryPath, "{}")
 }
 
 func TestSync_RejectsAllSkippedFeed(t *testing.T) {
 	t.Parallel()
 
-	const prior = "wordfence/core/prior.json"
+	const priorAdvisoryPath = "wordfence/core/prior.json"
 	const feed = `{"incomplete":{"id":"incomplete","software":[
 		{"type":"plugin","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"*"}}}
 	]}}`
-	root := sourceRoot(t, prior)
+	root := newDataRoot(t, priorAdvisoryPath)
 	if err := syncFixture(t, root.Name(), feed); err == nil {
 		t.Fatal("sync accepted a feed with no publishable records")
 	}
-	assertAdvisoryFile(t, root, prior, "{}")
+	assertAdvisoryFile(t, root, priorAdvisoryPath, "{}")
 }
 
 func TestSync_WriteFailure(t *testing.T) {
 	t.Parallel()
 
-	const prior = "wordfence/core/prior.json"
-	root := sourceRoot(t, prior)
+	const priorAdvisoryPath = "wordfence/core/prior.json"
+	root := newDataRoot(t, priorAdvisoryPath)
 	feed := strings.Replace(fixtureFeed, `"id":"example"`, `"id":"../example"`, 1)
 	err := syncFixture(t, root.Name(), feed)
 	if err == nil || !strings.Contains(err.Error(), "invalid Wordfence vulnerability ID") {
 		t.Fatalf("sync error = %v, want invalid vulnerability ID", err)
 	}
-	assertAdvisoryFile(t, root, prior, "{}")
+	assertAdvisoryFile(t, root, priorAdvisoryPath, "{}")
 	assertSnapshotFiles(t, root, []string{"core/prior.json"})
 }
 
 func TestSync_LocalFeed(t *testing.T) {
 	t.Parallel()
 
-	const prior = "wordfence/core/prior.json"
-	root := sourceRoot(t, prior)
+	const priorAdvisoryPath = "wordfence/core/prior.json"
+	root := newDataRoot(t, priorAdvisoryPath)
 	fixture := filepath.Join(t.TempDir(), "feed fixture.json")
 	logger := slog.New(slog.DiscardHandler)
 	tmp := t.TempDir()
@@ -213,7 +213,7 @@ func TestSync_LocalFeed(t *testing.T) {
 	if err := sync(t.Context(), logger, root.Name(), tmp, feed); !errors.Is(err, fs.ErrNotExist) {
 		t.Fatalf("missing fixture error = %v, want %v", err, fs.ErrNotExist)
 	}
-	assertAdvisoryFile(t, root, prior, "{}")
+	assertAdvisoryFile(t, root, priorAdvisoryPath, "{}")
 
 	if err := os.WriteFile(fixture, []byte(fixtureFeed+" garbage"), 0o600); err != nil {
 		t.Fatal(err)
@@ -221,7 +221,7 @@ func TestSync_LocalFeed(t *testing.T) {
 	if err := sync(t.Context(), logger, root.Name(), tmp, feed); err == nil {
 		t.Fatal("malformed fixture succeeded")
 	}
-	assertAdvisoryFile(t, root, prior, "{}")
+	assertAdvisoryFile(t, root, priorAdvisoryPath, "{}")
 
 	if err := os.WriteFile(fixture, []byte(fixtureFeed), 0o600); err != nil {
 		t.Fatal(err)
