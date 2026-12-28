@@ -67,7 +67,7 @@ func TestRun_FeedSelection(t *testing.T) {
 				cmd.Env = append(cmd.Env, "WORDFENCE_FEED_FILE=")
 			}
 			out, err := cmd.CombinedOutput()
-			if cmd.ProcessState == nil || cmd.ProcessState.ExitCode() != tt.wantExit {
+			if cmd.ProcessState.ExitCode() != tt.wantExit {
 				t.Fatalf("generator exit = %v, want %d; output: %s", err, tt.wantExit, out)
 			}
 
