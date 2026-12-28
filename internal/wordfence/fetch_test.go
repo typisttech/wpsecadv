@@ -29,8 +29,6 @@ func sortRecords() cmp.Option {
 	})
 }
 
-type feedReader func(t *testing.T, ctx context.Context, body string) (<-chan advisory.Record, <-chan error)
-
 func fetchTestFeed(t *testing.T, ctx context.Context, body string) (<-chan advisory.Record, <-chan error) {
 	t.Helper()
 
@@ -54,18 +52,20 @@ func readTestFeed(t *testing.T, ctx context.Context, body string) (<-chan adviso
 	return ReadFile(ctx, noopLogger{}, path)
 }
 
-func TestFetch(t *testing.T) {
-	t.Parallel()
-	testReadFeed(t, fetchTestFeed)
+type feedReader struct {
+	name string
+	read func(t *testing.T, ctx context.Context, body string) (<-chan advisory.Record, <-chan error)
 }
 
-func TestReadFile(t *testing.T) {
-	t.Parallel()
-	testReadFeed(t, readTestFeed)
+func feedReaders() []feedReader {
+	return []feedReader{
+		{name: "HTTP", read: fetchTestFeed},
+		{name: "local", read: readTestFeed},
+	}
 }
 
-func testReadFeed(t *testing.T, read feedReader) {
-	t.Helper()
+func TestStreamRecords(t *testing.T) {
+	t.Parallel()
 
 	tests := []struct {
 		name        string
@@ -156,22 +156,28 @@ func testReadFeed(t *testing.T, read feedReader) {
 		},
 	}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
+	for _, source := range feedReaders() {
+		t.Run(source.name, func(t *testing.T) {
 			t.Parallel()
 
-			rc, errc := read(t, t.Context(), tt.body)
+			for _, tt := range tests {
+				t.Run(tt.name, func(t *testing.T) {
+					t.Parallel()
 
-			var got []advisory.Record
-			for r := range rc {
-				got = append(got, r)
-			}
-			if err := <-errc; (err != nil) != tt.wantErr {
-				t.Errorf("stream error = %v, want error %t", err, tt.wantErr)
-			}
+					rc, errc := source.read(t, t.Context(), tt.body)
 
-			if diff := cmp.Diff(tt.wantRecords, got, sortRecords(), cmpopts.EquateEmpty()); diff != "" {
-				t.Errorf("records mismatch (-want +got):\n%s", diff)
+					var got []advisory.Record
+					for r := range rc {
+						got = append(got, r)
+					}
+					if err := <-errc; (err != nil) != tt.wantErr {
+						t.Errorf("stream error = %v, want error %t", err, tt.wantErr)
+					}
+
+					if diff := cmp.Diff(tt.wantRecords, got, sortRecords(), cmpopts.EquateEmpty()); diff != "" {
+						t.Errorf("records mismatch (-want +got):\n%s", diff)
+					}
+				})
 			}
 		})
 	}
@@ -223,13 +229,7 @@ func TestStreamRecords_CanceledMidstream(t *testing.T) {
 		"id-c": {"id": "id-c", "software": [{"type": "plugin", "slug": "plugin-c", "affected_versions": {"*-3.0": {"from_version": "*", "from_inclusive": true, "to_version": "3.0", "to_inclusive": true}}}]}
 	}`
 
-	for _, tt := range []struct {
-		name string
-		read feedReader
-	}{
-		{name: "HTTP", read: fetchTestFeed},
-		{name: "local", read: readTestFeed},
-	} {
+	for _, tt := range feedReaders() {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
