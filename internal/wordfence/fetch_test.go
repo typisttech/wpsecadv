@@ -2,8 +2,12 @@ package wordfence
 
 import (
 	"context"
+	"errors"
+	"io/fs"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/google/go-cmp/cmp"
@@ -25,13 +29,49 @@ func sortRecords() cmp.Option {
 	})
 }
 
+type feedReader func(t *testing.T, ctx context.Context, body string) (<-chan advisory.Record, <-chan error)
+
+func fetchTestFeed(t *testing.T, ctx context.Context, body string) (<-chan advisory.Record, <-chan error) {
+	t.Helper()
+
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.Write([]byte(body))
+	}))
+	t.Cleanup(srv.Close)
+
+	return Fetch(ctx, noopLogger{}, srv.Client(), srv.URL, "")
+}
+
+func readTestFeed(t *testing.T, ctx context.Context, body string) (<-chan advisory.Record, <-chan error) {
+	t.Helper()
+
+	path := filepath.Join(t.TempDir(), "feed.json")
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	return ReadFile(ctx, noopLogger{}, path)
+}
+
 func TestFetch(t *testing.T) {
 	t.Parallel()
+	testReadFeed(t, fetchTestFeed)
+}
+
+func TestReadFile(t *testing.T) {
+	t.Parallel()
+	testReadFeed(t, readTestFeed)
+}
+
+func testReadFeed(t *testing.T, read feedReader) {
+	t.Helper()
 
 	tests := []struct {
 		name        string
 		body        string
 		wantRecords []advisory.Record
+		wantErr     bool
 	}{
 		{
 			name: "single_vulnerability_produces_records",
@@ -109,30 +149,29 @@ func TestFetch(t *testing.T) {
 			body:        `{"abc-123": {"id": "abc-123", "software": []}}`,
 			wantRecords: nil,
 		},
+		{
+			name:    "malformed_json",
+			body:    `not json`,
+			wantErr: true,
+		},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-				w.Write([]byte(tt.body))
-			}))
-			t.Cleanup(srv.Close)
-
-			rc, errc := Fetch(t.Context(), noopLogger{}, srv.Client(), srv.URL, "")
+			rc, errc := read(t, t.Context(), tt.body)
 
 			var got []advisory.Record
 			for r := range rc {
 				got = append(got, r)
 			}
-			err := <-errc
-			if err != nil {
-				t.Fatalf("Fetch() unexpected error: %v", err)
+			if err := <-errc; (err != nil) != tt.wantErr {
+				t.Errorf("stream error = %v, want error %t", err, tt.wantErr)
 			}
 
 			if diff := cmp.Diff(tt.wantRecords, got, sortRecords(), cmpopts.EquateEmpty()); diff != "" {
-				t.Errorf("Fetch() mismatch (-want +got):\n%s", diff)
+				t.Errorf("records mismatch (-want +got):\n%s", diff)
 			}
 		})
 	}
@@ -177,6 +216,16 @@ func TestFetch_AlreadyCanceled(t *testing.T) {
 
 func TestFetch_CanceledMidstream(t *testing.T) {
 	t.Parallel()
+	testCanceledMidstream(t, fetchTestFeed)
+}
+
+func TestReadFile_CanceledMidstream(t *testing.T) {
+	t.Parallel()
+	testCanceledMidstream(t, readTestFeed)
+}
+
+func testCanceledMidstream(t *testing.T, read feedReader) {
+	t.Helper()
 
 	body := `{
 		"id-a": {"id": "id-a", "software": [{"type": "plugin", "slug": "plugin-a", "affected_versions": {"*-1.0": {"from_version": "*", "from_inclusive": true, "to_version": "1.0", "to_inclusive": true}}}]},
@@ -184,24 +233,31 @@ func TestFetch_CanceledMidstream(t *testing.T) {
 		"id-c": {"id": "id-c", "software": [{"type": "plugin", "slug": "plugin-c", "affected_versions": {"*-3.0": {"from_version": "*", "from_inclusive": true, "to_version": "3.0", "to_inclusive": true}}}]}
 	}`
 
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		w.Write([]byte(body))
-	}))
-	t.Cleanup(srv.Close)
-
 	ctx, cancel := context.WithCancel(t.Context())
-	t.Cleanup(cancel)
+	defer cancel()
 
-	rc, errc := Fetch(ctx, noopLogger{}, srv.Client(), srv.URL, "")
+	rc, errc := read(t, ctx, body)
 
-	// Read one record to confirm the stream has started, then cancel and stop
-	// reading. The goroutine will be blocked on rc <- r and pick ctx.Done().
-	<-rc
+	// Wait for the first record, then cancel while subsequent records have no receiver.
+	if _, ok := <-rc; !ok {
+		t.Fatalf("stream closed before its first record: %v", <-errc)
+	}
 	cancel()
 
-	err := <-errc
-	if err == nil {
-		t.Error("Fetch() unexpected success")
+	if err := <-errc; !errors.Is(err, context.Canceled) {
+		t.Errorf("stream error = %v, want %v", err, context.Canceled)
+	}
+}
+
+func TestReadFile_MissingFile(t *testing.T) {
+	t.Parallel()
+
+	rc, errc := ReadFile(t.Context(), noopLogger{}, filepath.Join(t.TempDir(), "missing.json"))
+
+	if _, ok := <-rc; ok {
+		t.Error("missing file produced a record")
+	}
+	if err := <-errc; !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("ReadFile error = %v, want %v", err, fs.ErrNotExist)
 	}
 }
