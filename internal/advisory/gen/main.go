@@ -21,9 +21,7 @@ func main() {
 	if code == 1 {
 		slog.Error("Combining advisories", "error", err)
 	}
-	if code != 0 {
-		os.Exit(code)
-	}
+	os.Exit(code)
 }
 
 func run(ctx context.Context, args []string, stderr io.Writer) (int, error) {

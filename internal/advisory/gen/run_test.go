@@ -11,15 +11,17 @@ import (
 func TestRun_Flags(t *testing.T) {
 	t.Parallel()
 
-	for _, args := range [][]string{{"-h"}, {"-unknown"}} {
+	for _, tt := range []struct {
+		arg, diagnostic string
+		code            int
+	}{
+		{"-h", "-data", 0},
+		{"-unknown", "-unknown", 2},
+	} {
 		var stderr bytes.Buffer
-		code, err := run(t.Context(), args, &stderr)
-		if args[0] == "-h" {
-			if code != 0 || err != nil || !strings.Contains(stderr.String(), "-data") {
-				t.Fatalf("help = %d, %v, %s", code, err, stderr.String())
-			}
-		} else if code != 2 || err == nil || !strings.Contains(stderr.String(), "-unknown") {
-			t.Fatalf("invalid flag = %d, %v, %s", code, err, stderr.String())
+		code, err := run(t.Context(), []string{tt.arg}, &stderr)
+		if code != tt.code || (err != nil) != (tt.code != 0) || !strings.Contains(stderr.String(), tt.diagnostic) {
+			t.Fatalf("%s: run = %d, %v, %s", tt.arg, code, err, stderr.String())
 		}
 	}
 }

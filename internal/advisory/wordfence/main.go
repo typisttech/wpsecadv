@@ -27,9 +27,7 @@ func main() {
 	if code == 1 {
 		slog.Error("Syncing Wordfence advisories", "error", err)
 	}
-	if code != 0 {
-		os.Exit(code)
-	}
+	os.Exit(code)
 }
 
 func run(
