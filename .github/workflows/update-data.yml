@@ -42,6 +42,5 @@ jobs:
           title: ":robot: Sync Wordfence and Packagist data"
           labels: go-generate
           add-paths: |
-            **/*_gen.go
-            **/*_gen_test.go
+            internal/packagist/core_gen.go
             data

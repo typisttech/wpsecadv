@@ -20,7 +20,7 @@ import (
 var (
 	//go:embed core.tmpl
 	tmplTxt string
-	tmpl    = template.Must(template.New("assets_gen.go").Parse(tmplTxt)) //nolint:gochecknoglobals
+	tmpl    = template.Must(template.New(dst).Parse(tmplTxt)) //nolint:gochecknoglobals
 )
 
 const (
