@@ -588,6 +588,16 @@ To avoid mismatches and speed up Composer operations, add `only` to the reposito
 
 Adjust the `only` array to suit your situation.
 
+### Package aliases
+
+When a Composer project name differs from the WordPress slug, exclude that package from the main WP Sec Adv repository and add a component-specific repository with `only` set to that package. For example, to map `generoi/polylang-pro` to the plugin `polylang`:
+
+```json
+{"type":"composer","url":"https://repo-wpsecadv.typist.tech/specific/plugin/polylang","only":["generoi/polylang-pro"]}
+```
+
+Use `/specific/theme/<slug>` for themes. Always use `only`: the component-specific repository serves the selected component's advisories for any package name.
+
 ## Continuous Monitoring
 
 > [!IMPORTANT]

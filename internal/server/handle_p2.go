@@ -6,6 +6,8 @@ import (
 	"log/slog"
 	"net/http"
 	"strings"
+
+	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
 type AdvisoriesMarshaler interface {
@@ -24,6 +26,14 @@ func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
 		if !ok || strings.HasSuffix(slug, "~dev") {
 			http.NotFound(w, r)
 			return
+		}
+
+		if r.PathValue("kind") != "" {
+			if !validSpecificComponent(r) || !composer.ValidNameSegment(vendor) || !composer.ValidNameSegment(slug) {
+				http.NotFound(w, r)
+				return
+			}
+			vendor, slug = "wp-"+r.PathValue("kind"), r.PathValue("slug")
 		}
 
 		advisories, err := store.MarshalAdvisoriesFor(vendor, slug)
