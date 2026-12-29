@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"flag"
-	"fmt"
 	"io"
 	"log/slog"
 	"os"
@@ -22,11 +21,8 @@ import (
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 
-	code, err := run(ctx, os.Args[1:], os.Stderr, slog.Default(), os.LookupEnv)
+	code := run(ctx, os.Args[1:], os.Stderr, slog.Default(), os.LookupEnv)
 	stop()
-	if code == 1 {
-		slog.Error("Syncing Wordfence advisories", "error", err)
-	}
 	os.Exit(code)
 }
 
@@ -36,7 +32,7 @@ func run(
 	stderr io.Writer,
 	logger *slog.Logger,
 	lookupEnv func(string) (string, bool),
-) (int, error) {
+) int {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
 
@@ -46,15 +42,16 @@ func run(
 	tmp := flags.String("tmp", ".tmp", "Directory for staging snapshots on the destination filesystem")
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
-			return 0, nil
+			return 0
 		}
-		return 2, fmt.Errorf("parsing flags: %w", err)
+		return 2
 	}
 
 	var feed func(context.Context) (<-chan advisory.Record, <-chan error)
 	if path, ok := lookupEnv("WORDFENCE_FEED_FILE"); ok {
 		if path == "" {
-			return 1, errors.New("WORDFENCE_FEED_FILE is set but empty")
+			logger.Error("Syncing Wordfence advisories", "error", "WORDFENCE_FEED_FILE is set but empty")
+			return 1
 		}
 		feed = func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
 			return wordfence.ReadFile(ctx, logger, path)
@@ -73,7 +70,8 @@ func run(
 	}
 
 	if err := sync(ctx, logger, *data, *tmp, feed); err != nil {
-		return 1, err
+		logger.Error("Syncing Wordfence advisories", "error", err)
+		return 1
 	}
-	return 0, nil
+	return 0
 }

@@ -3,7 +3,6 @@ package main
 import (
 	"bytes"
 	"context"
-	"errors"
 	"io"
 	"log/slog"
 	"net/http"
@@ -17,7 +16,6 @@ import (
 func TestRun_Flags(t *testing.T) {
 	t.Parallel()
 
-	logger := slog.New(slog.DiscardHandler)
 	emptyEnv := func(string) (string, bool) { return "", false }
 	for _, tt := range []struct {
 		arg, diagnostic string
@@ -27,9 +25,9 @@ func TestRun_Flags(t *testing.T) {
 		{"-unknown", "-unknown", 2},
 	} {
 		var stderr bytes.Buffer
-		code, err := run(t.Context(), []string{tt.arg}, &stderr, logger, emptyEnv)
-		if code != tt.code || (err != nil) != (tt.code != 0) || !strings.Contains(stderr.String(), tt.diagnostic) {
-			t.Fatalf("%s: run = %d, %v, %s", tt.arg, code, err, stderr.String())
+		code := run(t.Context(), []string{tt.arg}, &stderr, slog.New(slog.NewTextHandler(&stderr, nil)), emptyEnv)
+		if code != tt.code || !strings.Contains(stderr.String(), tt.diagnostic) {
+			t.Fatalf("%s: run = %d, %s", tt.arg, code, stderr.String())
 		}
 	}
 }
@@ -53,9 +51,8 @@ func TestRun(t *testing.T) {
 		{"WORDFENCE_FEED_URL": srv.URL, "WORDFENCE_INTELLIGENCE_API_KEY": "test-token"},
 	} {
 		root := newDataRoot(t)
-		code, err := runFixture(t, t.Context(), root, env)
-		if code != 0 || err != nil {
-			t.Fatalf("run = %d, %v", code, err)
+		if code := runFixture(t, t.Context(), root, env, io.Discard); code != 0 {
+			t.Fatalf("run = %d", code)
 		}
 		assertSnapshotFiles(t, root, []string{
 			"core/example.json",
@@ -69,11 +66,16 @@ func TestRun(t *testing.T) {
 func TestRun_OperationalFailure(t *testing.T) {
 	t.Parallel()
 
-	for _, path := range []string{"", filepath.Join(t.TempDir(), "missing.json")} {
+	for _, tt := range []struct{ path, diagnostic string }{
+		{"", "WORDFENCE_FEED_FILE is set but empty"},
+		{filepath.Join(t.TempDir(), "missing.json"), "missing.json"},
+	} {
 		root := newDataRoot(t)
-		code, err := runFixture(t, t.Context(), root, map[string]string{"WORDFENCE_FEED_FILE": path})
-		if code != 1 || err == nil {
-			t.Fatalf("run = %d, %v", code, err)
+		var stderr bytes.Buffer
+		code := runFixture(t, t.Context(), root, map[string]string{"WORDFENCE_FEED_FILE": tt.path}, &stderr)
+		if code != 1 || !strings.Contains(stderr.String(), "Syncing Wordfence advisories") ||
+			!strings.Contains(stderr.String(), tt.diagnostic) {
+			t.Fatalf("run = %d, %s", code, stderr.String())
 		}
 		assertSnapshotUnchanged(t, root)
 	}
@@ -85,16 +87,17 @@ func TestRun_Canceled(t *testing.T) {
 	ctx, cancel := context.WithCancel(t.Context())
 	cancel()
 	root := newDataRoot(t)
-	code, err := runFixture(t, ctx, root, nil)
-	if code != 1 || !errors.Is(err, context.Canceled) {
-		t.Fatalf("run = %d, %v", code, err)
+	var stderr bytes.Buffer
+	code := runFixture(t, ctx, root, nil, &stderr)
+	if code != 1 || !strings.Contains(stderr.String(), context.Canceled.Error()) {
+		t.Fatalf("run = %d, %s", code, stderr.String())
 	}
 	assertSnapshotUnchanged(t, root)
 }
 
-func runFixture(t *testing.T, ctx context.Context, root *os.Root, env map[string]string) (int, error) {
+func runFixture(t *testing.T, ctx context.Context, root *os.Root, env map[string]string, stderr io.Writer) int {
 	t.Helper()
 
-	return run(ctx, []string{"-data", root.Name(), "-tmp", t.TempDir()}, io.Discard,
-		slog.New(slog.DiscardHandler), func(key string) (string, bool) { v, ok := env[key]; return v, ok })
+	return run(ctx, []string{"-data", root.Name(), "-tmp", t.TempDir()}, stderr,
+		slog.New(slog.NewTextHandler(stderr, nil)), func(key string) (string, bool) { v, ok := env[key]; return v, ok })
 }

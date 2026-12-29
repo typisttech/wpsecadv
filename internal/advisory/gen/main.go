@@ -4,7 +4,6 @@ import (
 	"context"
 	"errors"
 	"flag"
-	"fmt"
 	"io"
 	"log/slog"
 	"os"
@@ -16,15 +15,12 @@ import (
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 
-	code, err := run(ctx, os.Args[1:], os.Stderr)
+	code := run(ctx, os.Args[1:], os.Stderr, slog.Default())
 	stop()
-	if code == 1 {
-		slog.Error("Combining advisories", "error", err)
-	}
 	os.Exit(code)
 }
 
-func run(ctx context.Context, args []string, stderr io.Writer) (int, error) {
+func run(ctx context.Context, args []string, stderr io.Writer, logger *slog.Logger) int {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
 
@@ -35,13 +31,14 @@ func run(ctx context.Context, args []string, stderr io.Writer) (int, error) {
 	tmp := flags.String("tmp", ".tmp", "Directory for staging snapshots on the destination filesystem")
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
-			return 0, nil
+			return 0
 		}
-		return 2, fmt.Errorf("parsing flags: %w", err)
+		return 2
 	}
 
 	if err := combine(ctx, *data, *out, *tmp); err != nil {
-		return 1, err
+		logger.Error("Combining advisories", "error", err)
+		return 1
 	}
-	return 0, nil
+	return 0
 }
