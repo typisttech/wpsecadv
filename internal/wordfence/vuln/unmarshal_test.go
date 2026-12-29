@@ -421,3 +421,21 @@ func TestCopyrights_UnmarshalJSON(t *testing.T) {
 		})
 	}
 }
+
+func TestCopyrights_UnmarshalJSON_PartialEntries(t *testing.T) {
+	t.Parallel()
+
+	const input = `{"A":{"notice":"A"},"B":{"license":"B-license","license_url":"https://example.test/B"}}`
+	want := Copyrights{
+		"A": {Notice: "A"},
+		"B": {License: "B-license", LicenseURL: "https://example.test/B"},
+	}
+
+	var got Copyrights
+	if err := json.Unmarshal([]byte(input), &got); err != nil {
+		t.Fatal(err)
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Fatalf("copyrights mismatch (-want +got):\n%s", diff)
+	}
+}
