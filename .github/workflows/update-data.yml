@@ -44,4 +44,4 @@ jobs:
           add-paths: |
             **/*_gen.go
             **/*_gen_test.go
-            /data
+            data
