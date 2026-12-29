@@ -102,7 +102,7 @@ func TestE2E(t *testing.T) {
 				t.Fatalf("failed to start scripts container: %v (context: %v)", err, context.Cause(ctx))
 			}
 
-			cmd := []string{"/app/scripts.test", "-test.run", "^(TestScripts|TestReadinessProbe)$"}
+			cmd := []string{"/app/scripts.test", "-test.skip", "^TestServerReady$"}
 			if testing.Verbose() {
 				cmd = append(cmd, "-test.v")
 			}
