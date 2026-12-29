@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -23,7 +24,7 @@ func TestMain(m *testing.M) {
 	if dir := os.Getenv(generatorDirEnv); dir != "" {
 		if err := os.Chdir(dir); err != nil {
 			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
+			os.Exit(2) // Reserve exit code 1 for generator errors.
 		}
 		main()
 		return
@@ -89,9 +90,25 @@ func TestRun_FeedSelection(t *testing.T) {
 	}
 }
 
+func TestGeneratorCommand_MissingWorkingDirectory(t *testing.T) {
+	t.Parallel()
+
+	dir := filepath.Join(t.TempDir(), "missing")
+	cmd := generatorCommand(t, t.Context(), dir, "")
+	cmd.Env = append(cmd.Env, "WORDFENCE_FEED_FILE=")
+	out, err := cmd.CombinedOutput()
+	if cmd.ProcessState.ExitCode() != 2 {
+		t.Fatalf("generator setup exit = %v, want 2; output: %s", err, out)
+	}
+}
+
 func generatorCommand(t *testing.T, ctx context.Context, dir, url string) *exec.Cmd {
 	t.Helper()
 
+	dir, err := filepath.Abs(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
 	exe, err := os.Executable()
 	if err != nil {
 		t.Fatal(err)
