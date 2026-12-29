@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestRun(t *testing.T) {
+func TestRun_Flags(t *testing.T) {
 	t.Parallel()
 
 	for _, args := range [][]string{{"-h"}, {"-unknown"}} {
@@ -22,6 +22,10 @@ func TestRun(t *testing.T) {
 			t.Fatalf("invalid flag = %d, %v, %s", code, err, stderr.String())
 		}
 	}
+}
+
+func TestRun(t *testing.T) {
+	t.Parallel()
 
 	for _, slug := range []string{"first", "second"} {
 		root := fixtureRoot(t)
@@ -37,5 +41,14 @@ func TestRun(t *testing.T) {
 		if err != nil || string(got) != "["+advisory+"]" {
 			t.Fatalf("output = %s, %v", got, err)
 		}
+	}
+}
+
+func TestRun_OperationalFailure(t *testing.T) {
+	t.Parallel()
+
+	code, err := run(t.Context(), []string{"-data", t.TempDir(), "-out", t.TempDir(), "-tmp", t.TempDir()}, io.Discard)
+	if code != 1 || err == nil {
+		t.Fatalf("run = %d, %v", code, err)
 	}
 }

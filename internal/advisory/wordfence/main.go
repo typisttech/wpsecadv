@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"log/slog"
 	"os"
@@ -20,9 +21,9 @@ import (
 
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
 
 	code, err := run(ctx, os.Args[1:], os.Stderr, slog.Default(), os.LookupEnv)
+	stop()
 	if code == 1 {
 		slog.Error("Syncing Wordfence advisories", "error", err)
 	}
@@ -31,7 +32,13 @@ func main() {
 	}
 }
 
-func run(ctx context.Context, args []string, stderr io.Writer, logger *slog.Logger, lookupEnv func(string) (string, bool)) (int, error) {
+func run(
+	ctx context.Context,
+	args []string,
+	stderr io.Writer,
+	logger *slog.Logger,
+	lookupEnv func(string) (string, bool),
+) (int, error) {
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
 
@@ -43,7 +50,7 @@ func run(ctx context.Context, args []string, stderr io.Writer, logger *slog.Logg
 		if errors.Is(err, flag.ErrHelp) {
 			return 0, nil
 		}
-		return 2, err
+		return 2, fmt.Errorf("parsing flags: %w", err)
 	}
 
 	var feed func(context.Context) (<-chan advisory.Record, <-chan error)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"io"
 	"log/slog"
 	"os"
@@ -14,9 +15,9 @@ import (
 
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
 
 	code, err := run(ctx, os.Args[1:], os.Stderr)
+	stop()
 	if code == 1 {
 		slog.Error("Combining advisories", "error", err)
 	}
@@ -38,7 +39,7 @@ func run(ctx context.Context, args []string, stderr io.Writer) (int, error) {
 		if errors.Is(err, flag.ErrHelp) {
 			return 0, nil
 		}
-		return 2, err
+		return 2, fmt.Errorf("parsing flags: %w", err)
 	}
 
 	if err := combine(ctx, *data, *out, *tmp); err != nil {
