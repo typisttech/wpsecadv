@@ -91,7 +91,9 @@ func TestServerReady(t *testing.T) {
 }
 
 func probeReadiness(ctx context.Context, url string) error {
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimRight(url, "/")+"/packages.json", nil)
+	endpoint := strings.TrimRight(url, "/") + "/packages.json"
+	// #nosec G704 -- E2E probes the configured test server.
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, http.NoBody)
 	if err != nil {
 		return fmt.Errorf("build readiness request: %w", err)
 	}
@@ -101,7 +103,7 @@ func probeReadiness(ctx context.Context, url string) error {
 			return http.ErrUseLastResponse
 		},
 	}
-	resp, err := client.Do(req)
+	resp, err := client.Do(req) // #nosec G704 -- E2E probes the configured test server.
 	if err != nil {
 		return fmt.Errorf("perform readiness request: %w", err)
 	}

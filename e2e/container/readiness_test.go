@@ -14,6 +14,7 @@ import (
 
 type exitingServer struct {
 	wait.StrategyTarget
+
 	calls int
 }
 

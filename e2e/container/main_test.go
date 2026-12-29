@@ -46,9 +46,9 @@ func TestE2E(t *testing.T) {
 	scriptsEnvs, proxyOpts := scriptsNetworkConfig()
 
 	srvURL := os.Getenv("WPSECADV_SERVER_URL")
-	var srv testcontainers.Container
-	if srvURL == "" {
-		srv = bootServer(t, ctx, out, nw)
+	localServer := srvURL == ""
+	if localServer {
+		srv := bootServer(t, ctx, out, nw)
 		srvURL = "http://" + e2eServerName + ":8080"
 		ctx = watchServer(t, ctx, srv)
 
@@ -89,15 +89,7 @@ func TestE2E(t *testing.T) {
 				testcontainers.WithEnv(scriptsEnvs),
 				testcontainers.WithEntrypoint("sh", "-c", "echo e2eScriptsReady && sleep infinity"),
 				tcnetwork.WithNetwork(nil, nw),
-				testcontainers.WithWaitStrategy(
-					wait.ForLog("e2eScriptsReady"),
-				),
-			}
-			if srv != nil {
-				customizers = append(customizers, testcontainers.WithAdditionalWaitStrategy(
-					wait.ForExec([]string{"/app/scripts.test", "-test.run", "^TestServerReady$", "-test.timeout", "2s"}).
-						WithStartupTimeout(30*time.Second),
-				))
+				scriptsWaitStrategy(localServer),
 			}
 			scripts, err := testcontainers.Run(ctx, "", append(customizers, proxyOpts...)...)
 			t.Cleanup(func() {
@@ -117,6 +109,17 @@ func TestE2E(t *testing.T) {
 			exec(t, ctx, scripts, cmd)
 		})
 	}
+}
+
+func scriptsWaitStrategy(localServer bool) testcontainers.ContainerCustomizer {
+	strategies := []wait.Strategy{wait.ForLog("e2eScriptsReady")}
+	if localServer {
+		strategies = append(strategies,
+			wait.ForExec([]string{"/app/scripts.test", "-test.run", "^TestServerReady$", "-test.timeout", "2s"}).
+				WithStartupTimeout(30*time.Second),
+		)
+	}
+	return testcontainers.WithWaitStrategy(strategies...)
 }
 
 func scriptsNetworkConfig() (map[string]string, []testcontainers.ContainerCustomizer) {
@@ -142,7 +145,12 @@ func scriptsNetworkConfig() (map[string]string, []testcontainers.ContainerCustom
 	return envs, opts
 }
 
-func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontainers.DockerNetwork) testcontainers.Container {
+func bootServer(
+	t *testing.T,
+	ctx context.Context,
+	out io.Writer,
+	nw *testcontainers.DockerNetwork,
+) testcontainers.Container {
 	t.Helper()
 
 	t.Log("starting server via testcontainers")
@@ -156,7 +164,7 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontai
 			BuildLogWriter: out,
 			KeepImage:      true,
 			BuildOptionsModifier: func(opts *client.ImageBuildOptions) {
-				// Testcontainers automatically publishes EXPOSEd ports.
+				// Testcontainers automatically publishes ports declared by EXPOSE.
 				opts.Target = "runtime"
 			},
 		}),
