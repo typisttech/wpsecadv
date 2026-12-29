@@ -30,16 +30,16 @@ const (
 )
 
 func main() {
-	client := &http.Client{Timeout: 30 * time.Second}
-	if err := run(context.Background(), client, providersURL); err != nil {
+	if err := run(context.Background(), providersURL); err != nil {
 		log.Fatal(err)
 	}
 }
 
-func run(ctx context.Context, client *http.Client, url string) error {
+func run(ctx context.Context, url string) error {
 	log.Println("Generating " + dst)
 
 	log.Printf("Fetching providers URL: %s", url)
+	client := &http.Client{Timeout: 30 * time.Second}
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
 	if err != nil {
 		return fmt.Errorf("fetching packagist providers: %w", err)

@@ -37,7 +37,7 @@ func TestRun(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
-			err := run(t.Context(), srv.Client(), srv.URL)
+			err := run(t.Context(), srv.URL)
 			if (err != nil) != tt.wantErr {
 				t.Fatalf("run error = %v, want error %t", err, tt.wantErr)
 			}
