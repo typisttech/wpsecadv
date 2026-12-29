@@ -33,7 +33,7 @@ func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
 		}
 		if err != nil {
 			slog.ErrorContext(r.Context(), "Reading advisories", "vendor", vendor, "slug", slug, "error", err)
-			w.Header().Set("Cache-Control", "public, max-age=3600")
+			w.Header().Set("Cache-Control", "no-store")
 			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 			return
 		}
