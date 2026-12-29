@@ -7,7 +7,6 @@ import (
 	"encoding/json/v2"
 	"errors"
 	"fmt"
-	"io"
 	"log"
 	"net/http"
 	"os"
@@ -54,19 +53,14 @@ func run(ctx context.Context, url string) error {
 		return fmt.Errorf("fetching packagist providers: HTTP %d", resp.StatusCode)
 	}
 
-	bodyBytes, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return fmt.Errorf("reading packagist response: %w", err)
-	}
-
 	var pr struct {
 		Providers []struct {
 			Name string `json:"name"`
 		} `json:"providers"`
 	}
 
-	if err := json.Unmarshal(bodyBytes, &pr); err != nil {
-		return fmt.Errorf("decoding packagist providers JSON: %w", err)
+	if err := json.UnmarshalRead(resp.Body, &pr); err != nil {
+		return fmt.Errorf("decoding packagist providers: %w", err)
 	}
 	if len(pr.Providers) == 0 {
 		return errors.New("packagist provider index contains no providers")

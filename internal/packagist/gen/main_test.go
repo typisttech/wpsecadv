@@ -19,6 +19,7 @@ func TestRun(t *testing.T) {
 		{name: "unavailable", code: http.StatusServiceUnavailable, wantErr: true},
 		{name: "truncated", body: valid, code: http.StatusOK, truncated: true, wantErr: true},
 		{name: "malformed", body: "{", code: http.StatusOK, wantErr: true},
+		{name: "trailing JSON", body: valid + " {}", code: http.StatusOK, wantErr: true},
 		{name: "empty", body: `{"providers":[]}`, code: http.StatusOK, wantErr: true},
 		{name: "output directory", body: valid, code: http.StatusOK, badOutput: true, wantErr: true},
 	} {
