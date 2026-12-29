@@ -514,7 +514,14 @@ Or, manually edit `composer.json`:
 
 Composer package names consist of `vendor` and `project`, e.g: `my-vendor/my-project` whereas WordPress themes and plugins are identified by `slug` only.
 
-WP Sec Adv matches Composer packages with WordPress themes & plugins by `project` and `slug`. For example:
+WP Sec Adv matches Composer packages with WordPress themes & plugins by `project` and `slug`.
+The `wp-plugin` and `wpackagist-plugin` vendors select plugins only;
+`wp-theme` and `wpackagist-theme` select themes only.
+The `wp-core` vendor and recognized WordPress core implementations select core advisories.
+For other vendors, WP Sec Adv first looks for theme advisories, then falls back to plugin advisories only if no theme advisory file exists.
+If a plugin and theme share a slug, this fallback can be ambiguous; use a canonical vendor when possible.
+
+For example:
 
 | Composer                            | WordPress          |
 | ----------------------------------- | ------------------ |
