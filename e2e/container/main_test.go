@@ -8,13 +8,14 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 	"time"
 
-	"github.com/moby/moby/client"
+	"github.com/moby/moby/api/types/container"
 	"github.com/testcontainers/testcontainers-go"
 	tcnetwork "github.com/testcontainers/testcontainers-go/network"
 	"github.com/testcontainers/testcontainers-go/wait"
@@ -48,8 +49,8 @@ func TestE2E(t *testing.T) {
 	srvURL := os.Getenv("WPSECADV_SERVER_URL")
 	localServer := srvURL == ""
 	if localServer {
-		srv := bootServer(t, ctx, out, nw)
-		srvURL = "http://" + e2eServerName + ":8080"
+		srv, privateURL := bootServer(t, ctx, out, nw)
+		srvURL = privateURL
 		ctx = watchServer(t, ctx, srv)
 
 		if scriptsEnvs["NO_PROXY"] != "" {
@@ -150,11 +151,13 @@ func bootServer(
 	ctx context.Context,
 	out io.Writer,
 	nw *testcontainers.DockerNetwork,
-) testcontainers.Container {
+) (testcontainers.Container, string) {
 	t.Helper()
 
 	t.Log("starting server via testcontainers")
 
+	var hostConfig *container.HostConfig
+	var srvURL string
 	srvCustomizers := []testcontainers.ContainerCustomizer{
 		testcontainers.WithName(e2eServerName),
 		testcontainers.WithDockerfile(testcontainers.FromDockerfile{
@@ -163,14 +166,32 @@ func bootServer(
 			Tag:            "devel",
 			BuildLogWriter: out,
 			KeepImage:      true,
-			BuildOptionsModifier: func(opts *client.ImageBuildOptions) {
-				// Testcontainers automatically publishes ports declared by EXPOSE.
-				opts.Target = "runtime"
-			},
 		}),
 		tcnetwork.WithNetwork([]string{e2eServerName}, nw),
+		testcontainers.WithHostConfigModifier(func(cfg *container.HostConfig) { hostConfig = cfg }),
 		testcontainers.WithAdditionalLifecycleHooks(testcontainers.ContainerLifecycleHooks{
-			PreStarts: []testcontainers.ContainerHook{ensureNoPublishedPorts},
+			PreCreates: []testcontainers.ContainerRequestHook{
+				func(_ context.Context, _ testcontainers.ContainerRequest) error {
+					// User PreCreates run after Testcontainers maps EXPOSE ports.
+					// Clear those bindings before Docker creates the container.
+					if hostConfig == nil {
+						return errors.New("server host configuration is unavailable")
+					}
+					hostConfig.PortBindings = nil
+					hostConfig.PublishAllPorts = false
+					return nil
+				},
+			},
+			PreStarts: []testcontainers.ContainerHook{
+				func(ctx context.Context, c testcontainers.Container) error {
+					inspect, err := c.Inspect(ctx)
+					if err != nil {
+						return fmt.Errorf("inspect server: %w", err)
+					}
+					srvURL, err = privateServerURL(inspect)
+					return err
+				},
+			},
 		}),
 	}
 
@@ -185,7 +206,10 @@ func bootServer(
 		t.Fatalf("failed to start server container: %v", err)
 	}
 
-	return srv
+	if srvURL == "" {
+		t.Fatal("server private URL is unavailable")
+	}
+	return srv, srvURL
 }
 
 func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []string) {
@@ -213,18 +237,21 @@ func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []s
 	t.Log(buf.String())
 }
 
-func ensureNoPublishedPorts(ctx context.Context, c testcontainers.Container) error {
-	inspect, err := c.Inspect(ctx)
-	if err != nil {
-		return fmt.Errorf("inspect server: %w", err)
-	}
-	if inspect.HostConfig == nil {
-		return errors.New("server inspection did not report host configuration")
+func privateServerURL(inspect *container.InspectResponse) (string, error) {
+	if inspect == nil || inspect.HostConfig == nil {
+		return "", errors.New("server inspection did not report host configuration")
 	}
 	if inspect.HostConfig.PublishAllPorts || len(inspect.HostConfig.PortBindings) != 0 {
-		return errors.New("server must not publish host ports")
+		return "", errors.New("server must not publish host ports")
 	}
-	return nil
+	if inspect.Config != nil && len(inspect.Config.ExposedPorts) == 1 {
+		for port := range inspect.Config.ExposedPorts {
+			if port.Proto() == "tcp" {
+				return "http://" + net.JoinHostPort(e2eServerName, port.Port()), nil
+			}
+		}
+	}
+	return "", errors.New("server must declare exactly one TCP port")
 }
 
 func watchServer(t *testing.T, ctx context.Context, srv wait.StrategyTarget) context.Context {

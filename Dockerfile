@@ -13,15 +13,12 @@ RUN CGO_ENABLED=0 go build \
     -ldflags "-s -w -X main.ModTime=${MOD_TIME} -X main.Revision=${REVISION}" \
     -o /app/bin/serve ./cmd/serve
 
-FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5 AS runtime
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 
 ENV ADVISORIES_DIR=/app/assets/advisories
 
 COPY --from=build /app/bin/serve /app/bin/serve
 COPY --from=build /app/assets/advisories /app/assets/advisories
 
-ENTRYPOINT ["/app/bin/serve"]
-
-# Keep port metadata on the published image, not the private E2E build target.
-FROM runtime
 EXPOSE 8080
+ENTRYPOINT ["/app/bin/serve"]
