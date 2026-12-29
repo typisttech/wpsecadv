@@ -19,11 +19,7 @@ import (
 //go:generate go run . -data ../../../data -tmp ../../../.tmp
 
 func main() {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-
-	code := run(ctx, os.Args[1:], os.Stderr, slog.Default(), os.LookupEnv)
-	stop()
-	os.Exit(code)
+	os.Exit(run(context.Background(), os.Args[1:], os.Stderr, slog.Default(), os.LookupEnv))
 }
 
 func run(
@@ -33,6 +29,9 @@ func run(
 	logger *slog.Logger,
 	lookupEnv func(string) (string, bool),
 ) int {
+	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
 
