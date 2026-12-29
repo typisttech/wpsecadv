@@ -80,16 +80,6 @@ func TestScripts(t *testing.T) {
 	})
 }
 
-func TestServerReady(t *testing.T) {
-	url := os.Getenv("WPSECADV_SERVER_URL")
-	if url == "" {
-		t.Fatal("WPSECADV_SERVER_URL environment variable is not set")
-	}
-	if err := probeReadiness(t.Context(), url); err != nil {
-		t.Fatal(err)
-	}
-}
-
 func probeReadiness(ctx context.Context, url string) error {
 	endpoint := strings.TrimRight(url, "/") + "/packages.json"
 	// #nosec G704 -- E2E probes the configured test server.

@@ -7,7 +7,7 @@ COPY go.mod go.sum ./
 RUN go mod download && go mod verify
 
 COPY ./e2e/scripts ./e2e/scripts
-RUN CGO_ENABLED=0 go test -tags=e2escripts -c -o /app/bin/scripts.test ./e2e/scripts
+RUN CGO_ENABLED=0 go test -tags=e2escripts,e2econtainer -c -o /app/bin/scripts.test ./e2e/scripts
 
 FROM ghcr.io/composer/docker:$COMPOSER_VERSION
 ENV TESTSCRIPT_COMPOSER_CACHE_DIR=/tmp/cache
