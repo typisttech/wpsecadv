@@ -5,6 +5,8 @@ package main
 import (
 	"bytes"
 	"context"
+	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -43,8 +45,11 @@ func TestE2E(t *testing.T) {
 	scriptsEnvs, proxyOpts := scriptsNetworkConfig()
 
 	srvURL := os.Getenv("WPSECADV_SERVER_URL")
+	var srv testcontainers.Container
 	if srvURL == "" {
-		srvURL = bootServer(t, ctx, out, nw)
+		srv = bootServer(t, ctx, out, nw)
+		srvURL = "http://" + e2eServerName + ":8080"
+		ctx = watchServer(t, ctx, srv)
 
 		if scriptsEnvs["NO_PROXY"] != "" {
 			scriptsEnvs["NO_PROXY"] += ","
@@ -95,10 +100,18 @@ func TestE2E(t *testing.T) {
 				}
 			})
 			if err != nil {
-				t.Fatalf("failed to start scripts container: %v", err)
+				t.Fatalf("failed to start scripts container: %v (context: %v)", err, context.Cause(ctx))
 			}
 
-			cmd := []string{"/app/scripts.test"}
+			if srv != nil {
+				startupCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
+				defer cancel()
+				if err := waitForServer(startupCtx, srv, scripts); err != nil {
+					t.Fatalf("waiting for server HTTP readiness: %v", err)
+				}
+			}
+
+			cmd := []string{"/app/scripts.test", "-test.run", "^TestScripts$"}
 			if testing.Verbose() {
 				cmd = append(cmd, "-test.v")
 			}
@@ -130,7 +143,7 @@ func scriptsNetworkConfig() (map[string]string, []testcontainers.ContainerCustom
 	return envs, opts
 }
 
-func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontainers.DockerNetwork) string {
+func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontainers.DockerNetwork) testcontainers.Container {
 	t.Helper()
 
 	t.Log("starting server via testcontainers")
@@ -145,9 +158,6 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontai
 			KeepImage:      true,
 		}),
 		tcnetwork.WithNetwork([]string{e2eServerName}, nw),
-		testcontainers.WithWaitStrategy(
-			wait.ForLog("Listening on http://127.0.0.1:8080"),
-		),
 	}
 
 	srv, err := testcontainers.Run(ctx, "", srvCustomizers...)
@@ -161,7 +171,7 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontai
 		t.Fatalf("failed to start server container: %v", err)
 	}
 
-	return "http://" + e2eServerName + ":8080"
+	return srv
 }
 
 func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []string) {
@@ -187,4 +197,81 @@ func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []s
 	}
 
 	t.Log(buf.String())
+}
+
+func waitForServer(ctx context.Context, srv, scripts testcontainers.Container) error {
+	return waitForReadiness(ctx, func(ctx context.Context) (bool, error) {
+		state, err := srv.State(ctx)
+		if err != nil {
+			return false, err
+		}
+		return state.Running, nil
+	}, func(ctx context.Context) error {
+		cmd := []string{"/app/scripts.test", "-test.run", "^TestServerReady$", "-test.timeout", "2s"}
+		code, out, err := scripts.Exec(ctx, cmd)
+		if err != nil {
+			return err
+		}
+		if _, err := io.Copy(io.Discard, out); err != nil {
+			return err
+		}
+		if code != 0 {
+			return fmt.Errorf("HTTP probe exited with status %d", code)
+		}
+		return nil
+	})
+}
+
+// Poll HTTP readiness, not process startup progress.
+func waitForReadiness(ctx context.Context, running func(context.Context) (bool, error), probe func(context.Context) error) error {
+	for {
+		ok, err := running(ctx)
+		if err != nil {
+			return fmt.Errorf("checking server state: %w", err)
+		}
+		if !ok {
+			return errors.New("server exited before becoming HTTP ready")
+		}
+		err = probe(ctx)
+		if err == nil {
+			return nil
+		}
+		timer := time.NewTimer(100 * time.Millisecond)
+		select {
+		case <-ctx.Done():
+			timer.Stop()
+			return errors.Join(ctx.Err(), err)
+		case <-timer.C:
+		}
+	}
+}
+
+func watchServer(t *testing.T, ctx context.Context, srv testcontainers.Container) context.Context {
+	t.Helper()
+
+	ctx, cancel := context.WithCancelCause(ctx)
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		ticker := time.NewTicker(100 * time.Millisecond)
+		defer ticker.Stop()
+		for {
+			state, err := srv.State(ctx)
+			if err != nil {
+				cancel(fmt.Errorf("checking server state: %w", err))
+				return
+			}
+			if !state.Running {
+				cancel(errors.New("server exited"))
+				return
+			}
+			select {
+			case <-ctx.Done():
+				return
+			case <-ticker.C:
+			}
+		}
+	}()
+	t.Cleanup(func() { cancel(nil); <-done })
+	return ctx
 }

@@ -4,10 +4,12 @@ package main
 
 import (
 	"fmt"
+	"net/http"
 	"os"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/rogpeppe/go-internal/testscript"
 	"golang.org/x/mod/semver"
@@ -75,4 +77,29 @@ func TestScripts(t *testing.T) {
 			return semver.Compare(cur, targ) >= 0, nil
 		},
 	})
+}
+
+func TestServerReady(t *testing.T) {
+	url := os.Getenv("WPSECADV_SERVER_URL")
+	if url == "" {
+		t.Fatal("WPSECADV_SERVER_URL environment variable is not set")
+	}
+	req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, strings.TrimRight(url, "/")+"/packages.json", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	client := &http.Client{
+		Timeout: time.Second,
+		CheckRedirect: func(_ *http.Request, _ []*http.Request) error {
+			return http.ErrUseLastResponse
+		},
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("readiness HTTP status = %d, want %d", resp.StatusCode, http.StatusOK)
+	}
 }
