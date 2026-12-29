@@ -5,6 +5,7 @@ import (
 	"context"
 	_ "embed"
 	"encoding/json/v2"
+	"errors"
 	"fmt"
 	"io"
 	"log"
@@ -29,29 +30,33 @@ const (
 )
 
 func main() {
+	client := &http.Client{Timeout: 30 * time.Second}
+	if err := run(context.Background(), client, providersURL); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run(ctx context.Context, client *http.Client, url string) error {
 	log.Println("Generating " + dst)
 
-	log.Printf("Fetching providers URL: %s", providersURL)
-	client := &http.Client{Timeout: 30 * time.Second}
-	req, err := http.NewRequestWithContext(context.Background(), http.MethodGet, providersURL, http.NoBody)
+	log.Printf("Fetching providers URL: %s", url)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, http.NoBody)
 	if err != nil {
-		log.Fatalf("Failed to fetch packagist providers: %v", err)
+		return fmt.Errorf("fetching packagist providers: %w", err)
 	}
 
 	resp, err := client.Do(req)
 	if err != nil {
-		log.Fatalf("Failed to fetch packagist providers: %v", err)
+		return fmt.Errorf("fetching packagist providers: %w", err)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		log.Printf("Failed to fetch packagist providers: HTTP %d", resp.StatusCode)
-		return
+		return fmt.Errorf("fetching packagist providers: HTTP %d", resp.StatusCode)
 	}
 
 	bodyBytes, err := io.ReadAll(resp.Body)
 	if err != nil {
-		log.Printf("Failed to read packagist response: %v", err)
-		return
+		return fmt.Errorf("reading packagist response: %w", err)
 	}
 
 	var pr struct {
@@ -61,12 +66,10 @@ func main() {
 	}
 
 	if err := json.Unmarshal(bodyBytes, &pr); err != nil {
-		log.Printf("Failed to decode packagist providers JSON: %v", err)
-		return
+		return fmt.Errorf("decoding packagist providers JSON: %w", err)
 	}
 	if len(pr.Providers) == 0 {
-		log.Printf("packagist provider index contains no providers")
-		return
+		return errors.New("packagist provider index contains no providers")
 	}
 
 	packages := make([]string, 0, len(pr.Providers)+1)
@@ -128,17 +131,15 @@ func main() {
 
 	f, err := os.Create(dst)
 	if err != nil {
-		log.Printf("Failed to create file: %v", err)
-		return
+		return fmt.Errorf("creating file: %w", err)
 	}
-	defer f.Close()
 
-	if err := tmpl.Execute(f, data); err != nil {
-		log.Printf("Failed to execute template: %v", err)
-		return
+	if err := errors.Join(tmpl.Execute(f, data), f.Close()); err != nil {
+		return fmt.Errorf("writing file: %w", err)
 	}
 
 	cwd, _ := os.Getwd()
 
 	log.Printf("Generated %s\n", filepath.Join(cwd, f.Name()))
+	return nil
 }
