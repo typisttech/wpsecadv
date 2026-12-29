@@ -488,9 +488,9 @@ Learn more at:
 > If you are hiring PHP / Ruby / Go developers,
 > contact me at https://typist.tech/contact/
 
-## Disable Policy Blocking
+## Disable Advisory Blocking
 
-Besides the one-off `--no-blocking` flag, you can persistently disable all policy blocking by:
+If you deliberately want to disable only security advisory blocking for a project, persistently configure:
 
 ```sh
 composer config policy.advisories.block false
@@ -509,6 +509,11 @@ Or, manually edit `composer.json`:
   }
 }
 ```
+
+This setting leaves other policies, including cooldowns, active when configured.
+It does not disable advisory reporting.
+The broader one-off `--no-blocking` flag disables policy blocking for that command;
+use it only if you intend to bypass those other policies as well.
 
 ## Package Resolving
 
