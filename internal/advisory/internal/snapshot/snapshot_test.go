@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func TestReplace_PublishesSnapshot(t *testing.T) {
@@ -77,6 +78,50 @@ func TestWithLock_UsesSiblingFile(t *testing.T) {
 	}
 	if err := WithLock(t.Context(), dir, func(ctx context.Context) error { return ctx.Err() }); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestWithReadLock_BlocksPublication(t *testing.T) {
+	t.Parallel()
+
+	dir := filepath.Join(t.TempDir(), "snapshot")
+	workspace := t.TempDir()
+	publish := func(ctx context.Context, name string) error {
+		return Replace(ctx, dir, workspace, func(_ context.Context, stage *os.Root) error {
+			return stage.WriteFile(name, []byte("[]"), 0o600)
+		})
+	}
+	if err := publish(t.Context(), "old.json"); err != nil {
+		t.Fatal(err)
+	}
+
+	// An existing reader must hold a shared lock for the entire callback,
+	// preventing a concurrent publisher from renaming its snapshot.
+	err := WithReadLock(dir, func() error {
+		ctx, cancel := context.WithTimeout(t.Context(), 50*time.Millisecond)
+		defer cancel()
+		err := publish(ctx, "new.json")
+		if !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatalf("publication while reading = %v, want deadline exceeded", err)
+		}
+		assertEmptyArray(t, dir, "old.json")
+		if _, err := os.Stat(filepath.Join(dir, "new.json")); !errors.Is(err, os.ErrNotExist) {
+			t.Errorf("new snapshot visible before read completed: %v", err)
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
+	if err := publish(ctx, "new.json"); err != nil {
+		t.Fatalf("publication after reader exited: %v", err)
+	}
+	assertEmptyArray(t, dir, "new.json")
+	if _, err := os.Stat(filepath.Join(dir, "old.json")); !errors.Is(err, os.ErrNotExist) {
+		t.Errorf("old snapshot remains after publication: %v", err)
 	}
 }
 
