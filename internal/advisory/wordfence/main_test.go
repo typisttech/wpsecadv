@@ -8,7 +8,6 @@ import (
 	"net/http/httptest"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"slices"
 	"strings"
 	"sync/atomic"
@@ -37,22 +36,22 @@ func TestRun_FeedSelection(t *testing.T) {
 
 	for _, tt := range []struct {
 		name     string
-		local    string
+		env      []string
+		fixture  bool
 		wantHTTP int32
 		wantExit int
 	}{
 		{name: "HTTP when local unset", wantHTTP: 1},
-		{name: "local overrides HTTP", local: "valid"},
-		{name: "empty local path", local: "empty", wantExit: 1},
-		{name: "missing local file", local: "missing", wantExit: 1},
+		{name: "local overrides HTTP", env: []string{"WORDFENCE_FEED_FILE=feed.json"}, fixture: true},
+		{name: "empty local path", env: []string{"WORDFENCE_FEED_FILE="}, wantExit: 1},
+		{name: "missing local file", env: []string{"WORDFENCE_FEED_FILE=feed.json"}, wantExit: 1},
 	} {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
 			root := newDataRoot(t)
-			local := filepath.Join(root.Name(), "feed.json")
-			if tt.local == "valid" {
-				if err := os.WriteFile(local, []byte(fixtureFeed), 0o600); err != nil {
+			if tt.fixture {
+				if err := root.WriteFile("feed.json", []byte(fixtureFeed), 0o600); err != nil {
 					t.Fatal(err)
 				}
 			}
@@ -67,12 +66,7 @@ func TestRun_FeedSelection(t *testing.T) {
 			ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
 			defer cancel()
 			cmd := generatorCommand(t, ctx, root.Name(), server.URL)
-			switch tt.local {
-			case "valid", "missing":
-				cmd.Env = append(cmd.Env, "WORDFENCE_FEED_FILE=feed.json")
-			case "empty":
-				cmd.Env = append(cmd.Env, "WORDFENCE_FEED_FILE=")
-			}
+			cmd.Env = append(cmd.Env, tt.env...)
 			out, err := cmd.CombinedOutput()
 			if cmd.ProcessState.ExitCode() != tt.wantExit {
 				t.Fatalf("generator exit = %v, want %d; output: %s", err, tt.wantExit, out)
