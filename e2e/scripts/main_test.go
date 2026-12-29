@@ -3,6 +3,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"os"
@@ -84,9 +85,15 @@ func TestServerReady(t *testing.T) {
 	if url == "" {
 		t.Fatal("WPSECADV_SERVER_URL environment variable is not set")
 	}
-	req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, strings.TrimRight(url, "/")+"/packages.json", nil)
-	if err != nil {
+	if err := probeReadiness(t.Context(), url); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func probeReadiness(ctx context.Context, url string) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimRight(url, "/")+"/packages.json", nil)
+	if err != nil {
+		return fmt.Errorf("build readiness request: %w", err)
 	}
 	client := &http.Client{
 		Timeout: time.Second,
@@ -96,10 +103,11 @@ func TestServerReady(t *testing.T) {
 	}
 	resp, err := client.Do(req)
 	if err != nil {
-		t.Fatal(err)
+		return fmt.Errorf("perform readiness request: %w", err)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		t.Fatalf("readiness HTTP status = %d, want %d", resp.StatusCode, http.StatusOK)
+		return fmt.Errorf("readiness HTTP status = %d, want %d", resp.StatusCode, http.StatusOK)
 	}
+	return nil
 }

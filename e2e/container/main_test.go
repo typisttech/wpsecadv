@@ -14,6 +14,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/moby/moby/client"
 	"github.com/testcontainers/testcontainers-go"
 	tcnetwork "github.com/testcontainers/testcontainers-go/network"
 	"github.com/testcontainers/testcontainers-go/wait"
@@ -92,6 +93,12 @@ func TestE2E(t *testing.T) {
 					wait.ForLog("e2eScriptsReady"),
 				),
 			}
+			if srv != nil {
+				customizers = append(customizers, testcontainers.WithAdditionalWaitStrategy(
+					wait.ForExec([]string{"/app/scripts.test", "-test.run", "^TestServerReady$", "-test.timeout", "2s"}).
+						WithStartupTimeout(30*time.Second),
+				))
+			}
 			scripts, err := testcontainers.Run(ctx, "", append(customizers, proxyOpts...)...)
 			t.Cleanup(func() {
 				err = testcontainers.TerminateContainer(scripts, testcontainers.StopTimeout(10*time.Second))
@@ -103,15 +110,7 @@ func TestE2E(t *testing.T) {
 				t.Fatalf("failed to start scripts container: %v (context: %v)", err, context.Cause(ctx))
 			}
 
-			if srv != nil {
-				startupCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
-				defer cancel()
-				if err := waitForServer(startupCtx, srv, scripts); err != nil {
-					t.Fatalf("waiting for server HTTP readiness: %v", err)
-				}
-			}
-
-			cmd := []string{"/app/scripts.test", "-test.run", "^TestScripts$"}
+			cmd := []string{"/app/scripts.test", "-test.run", "^(TestScripts|TestReadinessProbe)$"}
 			if testing.Verbose() {
 				cmd = append(cmd, "-test.v")
 			}
@@ -156,8 +155,15 @@ func bootServer(t *testing.T, ctx context.Context, out io.Writer, nw *testcontai
 			Tag:            "devel",
 			BuildLogWriter: out,
 			KeepImage:      true,
+			BuildOptionsModifier: func(opts *client.ImageBuildOptions) {
+				// Testcontainers automatically publishes EXPOSEd ports.
+				opts.Target = "runtime"
+			},
 		}),
 		tcnetwork.WithNetwork([]string{e2eServerName}, nw),
+		testcontainers.WithAdditionalLifecycleHooks(testcontainers.ContainerLifecycleHooks{
+			PreStarts: []testcontainers.ContainerHook{ensureNoPublishedPorts},
+		}),
 	}
 
 	srv, err := testcontainers.Run(ctx, "", srvCustomizers...)
@@ -199,78 +205,32 @@ func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []s
 	t.Log(buf.String())
 }
 
-func waitForServer(ctx context.Context, srv, scripts testcontainers.Container) error {
-	return waitForReadiness(ctx, func(ctx context.Context) (bool, error) {
-		state, err := srv.State(ctx)
-		if err != nil {
-			return false, err
-		}
-		return state.Running, nil
-	}, func(ctx context.Context) error {
-		cmd := []string{"/app/scripts.test", "-test.run", "^TestServerReady$", "-test.timeout", "2s"}
-		code, out, err := scripts.Exec(ctx, cmd)
-		if err != nil {
-			return err
-		}
-		if _, err := io.Copy(io.Discard, out); err != nil {
-			return err
-		}
-		if code != 0 {
-			return fmt.Errorf("HTTP probe exited with status %d", code)
-		}
-		return nil
-	})
-}
-
-// Poll HTTP readiness, not process startup progress.
-func waitForReadiness(ctx context.Context, running func(context.Context) (bool, error), probe func(context.Context) error) error {
-	for {
-		ok, err := running(ctx)
-		if err != nil {
-			return fmt.Errorf("checking server state: %w", err)
-		}
-		if !ok {
-			return errors.New("server exited before becoming HTTP ready")
-		}
-		err = probe(ctx)
-		if err == nil {
-			return nil
-		}
-		timer := time.NewTimer(100 * time.Millisecond)
-		select {
-		case <-ctx.Done():
-			timer.Stop()
-			return errors.Join(ctx.Err(), err)
-		case <-timer.C:
-		}
+func ensureNoPublishedPorts(ctx context.Context, c testcontainers.Container) error {
+	inspect, err := c.Inspect(ctx)
+	if err != nil {
+		return fmt.Errorf("inspect server: %w", err)
 	}
+	if inspect.HostConfig == nil {
+		return errors.New("server inspection did not report host configuration")
+	}
+	if inspect.HostConfig.PublishAllPorts || len(inspect.HostConfig.PortBindings) != 0 {
+		return errors.New("server must not publish host ports")
+	}
+	return nil
 }
 
-func watchServer(t *testing.T, ctx context.Context, srv testcontainers.Container) context.Context {
+func watchServer(t *testing.T, ctx context.Context, srv wait.StrategyTarget) context.Context {
 	t.Helper()
 
 	ctx, cancel := context.WithCancelCause(ctx)
 	done := make(chan struct{})
 	go func() {
 		defer close(done)
-		ticker := time.NewTicker(100 * time.Millisecond)
-		defer ticker.Stop()
-		for {
-			state, err := srv.State(ctx)
-			if err != nil {
-				cancel(fmt.Errorf("checking server state: %w", err))
-				return
-			}
-			if !state.Running {
-				cancel(errors.New("server exited"))
-				return
-			}
-			select {
-			case <-ctx.Done():
-				return
-			case <-ticker.C:
-			}
+		if err := wait.ForExit().WaitUntilReady(ctx, srv); err != nil {
+			cancel(fmt.Errorf("waiting for server exit: %w", err))
+			return
 		}
+		cancel(errors.New("server exited"))
 	}()
 	t.Cleanup(func() { cancel(nil); <-done })
 	return ctx
