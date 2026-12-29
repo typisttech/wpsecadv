@@ -3,14 +3,11 @@
 package main
 
 import (
-	"context"
 	"fmt"
-	"net/http"
 	"os"
 	"slices"
 	"strings"
 	"testing"
-	"time"
 
 	"github.com/rogpeppe/go-internal/testscript"
 	"golang.org/x/mod/semver"
@@ -78,28 +75,4 @@ func TestScripts(t *testing.T) {
 			return semver.Compare(cur, targ) >= 0, nil
 		},
 	})
-}
-
-func probeReadiness(ctx context.Context, url string) error {
-	endpoint := strings.TrimRight(url, "/") + "/packages.json"
-	// #nosec G704 -- E2E probes the configured test server.
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, http.NoBody)
-	if err != nil {
-		return fmt.Errorf("build readiness request: %w", err)
-	}
-	client := &http.Client{
-		Timeout: time.Second,
-		CheckRedirect: func(_ *http.Request, _ []*http.Request) error {
-			return http.ErrUseLastResponse
-		},
-	}
-	resp, err := client.Do(req) // #nosec G704 -- E2E probes the configured test server.
-	if err != nil {
-		return fmt.Errorf("perform readiness request: %w", err)
-	}
-	defer resp.Body.Close()
-	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("readiness HTTP status = %d, want %d", resp.StatusCode, http.StatusOK)
-	}
-	return nil
 }

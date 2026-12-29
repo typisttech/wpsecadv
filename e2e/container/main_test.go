@@ -184,11 +184,8 @@ func bootServer(
 			},
 			PreStarts: []testcontainers.ContainerHook{
 				func(ctx context.Context, c testcontainers.Container) error {
-					inspect, err := c.Inspect(ctx)
-					if err != nil {
-						return fmt.Errorf("inspect server: %w", err)
-					}
-					srvURL, err = privateServerURL(inspect)
+					var err error
+					srvURL, err = privateServerURL(ctx, c)
 					return err
 				},
 			},
@@ -237,7 +234,12 @@ func exec(t *testing.T, ctx context.Context, c testcontainers.Container, cmd []s
 	t.Log(buf.String())
 }
 
-func privateServerURL(inspect *container.InspectResponse) (string, error) {
+func privateServerURL(ctx context.Context, srv testcontainers.Container) (string, error) {
+	inspect, err := srv.Inspect(ctx)
+	if err != nil {
+		return "", fmt.Errorf("inspect server: %w", err)
+	}
+
 	if inspect == nil || inspect.HostConfig == nil {
 		return "", errors.New("server inspection did not report host configuration")
 	}
@@ -254,7 +256,7 @@ func privateServerURL(inspect *container.InspectResponse) (string, error) {
 	return "", errors.New("server must declare exactly one TCP port")
 }
 
-func watchServer(t *testing.T, ctx context.Context, srv wait.StrategyTarget) context.Context {
+func watchServer(t *testing.T, ctx context.Context, srv testcontainers.Container) context.Context {
 	t.Helper()
 
 	ctx, cancel := context.WithCancelCause(ctx)
