@@ -38,10 +38,10 @@ func ReadFile(ctx context.Context, logger logger, path string) (<-chan advisory.
 		return streamRecords(ctx, logger, nil, err)
 	}
 	if !info.Mode().IsRegular() {
-		return streamRecords(ctx, logger, nil, fmt.Errorf("feed fixture %q is not a regular file", path))
+		return streamRecords(ctx, logger, nil, fmt.Errorf("feed fixtures %q is not a regular file", path))
 	}
 
-	f, err := os.Open(path) //nolint:gosec // The generator operator selects the fixture file.
+	f, err := os.Open(path) //nolint:gosec // The generator operator selects the fixtures file.
 	return streamRecords(ctx, logger, f, err)
 }
 

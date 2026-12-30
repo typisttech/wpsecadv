@@ -1,0 +1,67 @@
+remotefeed 429 feed.json
+
+! exec wordfence -data data -tmp staging
+
+requests 1
+
+cmp data/wordfence/core/example.json golden/wordfence/core/example.json.golden
+cmp data/wordfence/core/prior.json golden/wordfence/core/prior.json.golden
+cmp data/wordfence/plugins/another/example.json golden/wordfence/plugins/another/example.json.golden
+cmp data/wordfence/plugins/another/prior.json golden/wordfence/plugins/another/prior.json.golden
+cmp data/wordfence/plugins/prior/prior.json golden/wordfence/plugins/prior/prior.json.golden
+cmp data/wordfence/plugins/shared/example.json golden/wordfence/plugins/shared/example.json.golden
+cmp data/wordfence/plugins/shared/prior.json golden/wordfence/plugins/shared/prior.json.golden
+cmp data/wordfence/themes/prior/prior.json golden/wordfence/themes/prior/prior.json.golden
+cmp data/wordfence/themes/shared/example.json golden/wordfence/themes/shared/example.json.golden
+cmp data/wordfence/themes/shared/prior.json golden/wordfence/themes/shared/prior.json.golden
+
+-- data/wordfence/core/example.json --
+{"prior": true}
+-- data/wordfence/core/prior.json --
+{"prior": true}
+-- data/wordfence/plugins/another/example.json --
+{"prior": true}
+-- data/wordfence/plugins/another/prior.json --
+{"prior": true}
+-- data/wordfence/plugins/prior/prior.json --
+{"prior": true}
+-- data/wordfence/plugins/shared/example.json --
+{"prior": true}
+-- data/wordfence/plugins/shared/prior.json --
+{"prior": true}
+-- data/wordfence/themes/prior/prior.json --
+{"prior": true}
+-- data/wordfence/themes/shared/example.json --
+{"prior": true}
+-- data/wordfence/themes/shared/prior.json --
+{"prior": true}
+-- golden/wordfence/core/example.json.golden --
+{"prior": true}
+-- golden/wordfence/core/prior.json.golden --
+{"prior": true}
+-- golden/wordfence/plugins/another/example.json.golden --
+{"prior": true}
+-- golden/wordfence/plugins/another/prior.json.golden --
+{"prior": true}
+-- golden/wordfence/plugins/prior/prior.json.golden --
+{"prior": true}
+-- golden/wordfence/plugins/shared/example.json.golden --
+{"prior": true}
+-- golden/wordfence/plugins/shared/prior.json.golden --
+{"prior": true}
+-- golden/wordfence/themes/prior/prior.json.golden --
+{"prior": true}
+-- golden/wordfence/themes/shared/example.json.golden --
+{"prior": true}
+-- golden/wordfence/themes/shared/prior.json.golden --
+{"prior": true}
+-- feed.json --
+{
+  "errors": [
+    {
+      "status": 429,
+      "title": "The server encountered an error processing your request.",
+      "detail": "API key limit exceeded, try again later."
+    }
+  ]
+}
