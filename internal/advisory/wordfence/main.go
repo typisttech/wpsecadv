@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"io"
 	"log/slog"
 	"os"
 	"os/signal"
@@ -18,42 +19,58 @@ import (
 //go:generate go run . -data ../../../data -tmp ../../../.tmp
 
 func main() {
-	if err := run(); err != nil {
-		slog.Error("Syncing Wordfence advisories", "error", err)
-		os.Exit(1)
-	}
+	os.Exit(run(context.Background(), os.Args[1:], os.Stderr, slog.Default(), os.LookupEnv))
 }
 
-func run() error {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+func run(
+	ctx context.Context,
+	args []string,
+	stderr io.Writer,
+	logger *slog.Logger,
+	lookupEnv func(string) (string, bool),
+) int {
+	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
+
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
 
-	data := flag.String("data", "data", "Directory containing per-source advisories")
-	tmp := flag.String("tmp", ".tmp", "Directory for staging snapshots on the destination filesystem")
-	flag.Parse()
+	flags := flag.NewFlagSet("wordfence", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	data := flags.String("data", "data", "Directory containing per-source advisories")
+	tmp := flags.String("tmp", ".tmp", "Directory for staging snapshots on the destination filesystem")
+	if err := flags.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0
+		}
+		return 2
+	}
 
-	logger := slog.Default()
 	var feed func(context.Context) (<-chan advisory.Record, <-chan error)
-	if path, ok := os.LookupEnv("WORDFENCE_FEED_FILE"); ok {
+	if path, ok := lookupEnv("WORDFENCE_FEED_FILE"); ok {
 		if path == "" {
-			return errors.New("WORDFENCE_FEED_FILE is set but empty")
+			logger.Error("Syncing Wordfence advisories", "error", "WORDFENCE_FEED_FILE is set but empty")
+			return 1
 		}
 		feed = func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
 			return wordfence.ReadFile(ctx, logger, path)
 		}
 	} else {
-		url := os.Getenv("WORDFENCE_FEED_URL")
+		url, _ := lookupEnv("WORDFENCE_FEED_URL")
 		if url == "" {
 			url = vuln.FeedProduction
 		}
-		token := vuln.Token(os.Getenv("WORDFENCE_INTELLIGENCE_API_KEY"))
+		key, _ := lookupEnv("WORDFENCE_INTELLIGENCE_API_KEY")
+		token := vuln.Token(key)
 
 		feed = func(ctx context.Context) (<-chan advisory.Record, <-chan error) {
 			return wordfence.Fetch(ctx, logger, nil, url, token)
 		}
 	}
 
-	return sync(ctx, logger, *data, *tmp, feed)
+	if err := sync(ctx, logger, *data, *tmp, feed); err != nil {
+		logger.Error("Syncing Wordfence advisories", "error", err)
+		return 1
+	}
+	return 0
 }
