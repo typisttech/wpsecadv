@@ -9,8 +9,8 @@ import (
 //go:embed  static/packages.json static/robots.txt
 var static embed.FS
 
-func addRoutes(mux *http.ServeMux, store AdvisoriesMarshaler) {
-	mux.HandleFunc("GET /p2/{vendor}/{file}", handleP2(store))
+func addRoutes(mux *http.ServeMux, store AdvisoriesMarshaler, closed map[string]bool) {
+	mux.HandleFunc("GET /p2/{vendor}/{file}", handleP2(store, closed))
 
 	sub, err := fs.Sub(static, "static")
 	if err != nil {

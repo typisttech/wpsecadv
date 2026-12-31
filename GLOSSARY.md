@@ -27,3 +27,12 @@ A provider of vulnerability reports, such as Wordfence. Different sources can re
 
 **Vulnerability feed**:
 A collection of **vulnerability** reports published by a **source**. A single report can give rise to an **advisory** for each affected **component**.
+
+**Closed plugin**:
+A plugin that WordPress.org reports as closed, including a disabled plugin. Closure alone establishes neither a **vulnerability** nor the presence of malware.
+
+**Closure candidate**:
+A plugin **slug** to check with WordPress.org. A candidate can be open, closed, or have an unknown status.
+
+**Closure observation**:
+A confirmation from WordPress.org that a plugin is closed. An inconclusive check leaves the last observation in effect until WordPress.org confirms that the plugin has reopened.

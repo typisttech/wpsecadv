@@ -34,5 +34,5 @@ func newTestServerWithData(data map[string][]byte) (http.Handler, time.Time) {
 func newTestServerWithStore(store AdvisoriesMarshaler) (http.Handler, time.Time) {
 	modTime := time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
 
-	return New(store, modTime), modTime
+	return New(store, modTime, nil), modTime
 }

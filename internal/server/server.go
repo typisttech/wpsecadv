@@ -5,9 +5,9 @@ import (
 	"time"
 )
 
-func New(store AdvisoriesMarshaler, modTime time.Time) http.Handler {
+func New(store AdvisoriesMarshaler, modTime time.Time, closed map[string]bool) http.Handler {
 	mux := http.NewServeMux()
-	addRoutes(mux, store)
+	addRoutes(mux, store, closed)
 	var handler http.Handler = mux
 	handler = withLastModified(modTime, handler)
 	handler = withCacheControl(defaultCacheControl, handler)

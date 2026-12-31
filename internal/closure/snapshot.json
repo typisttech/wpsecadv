@@ -1,0 +1,8 @@
+{
+  "inventory": "https://wp-packages.org/api/packages/wp-plugin/closed",
+  "source": "https://api.wordpress.org/plugins/info/1.2/",
+  "candidates": 0,
+  "unknown": 0,
+  "excluded": 0,
+  "closed": {}
+}

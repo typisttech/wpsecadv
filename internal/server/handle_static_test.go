@@ -2,6 +2,7 @@ package server
 
 import (
 	_ "embed"
+	"encoding/json/v2"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -53,5 +54,24 @@ func TestStatic(t *testing.T) {
 			assertCacheControl(t, rec, defaultCacheControl)
 			assertLastModified(t, rec, modTime)
 		})
+	}
+}
+
+func TestStatic_ClosedPolicy(t *testing.T) {
+	t.Parallel()
+	srv, _ := newTestServer()
+	rec := httptest.NewRecorder()
+	srv.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/packages.json", http.NoBody))
+	var repo struct {
+		Filter struct {
+			Metadata bool
+			Lists    map[string]struct{ Enabled bool }
+		}
+	}
+	if err := json.Unmarshal(rec.Body.Bytes(), &repo, json.MatchCaseInsensitiveNames(true)); err != nil {
+		t.Fatal(err)
+	}
+	if !repo.Filter.Metadata || !repo.Filter.Lists["wp-org-closed"].Enabled {
+		t.Fatal("repository does not advertise wp-org-closed metadata")
 	}
 }

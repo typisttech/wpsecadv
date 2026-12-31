@@ -515,6 +515,11 @@ It does not disable advisory reporting.
 The broader one-off `--no-blocking` flag disables policy blocking for that command;
 use it only if you intend to bypass those other policies as well.
 
+## Closed plugins
+
+Composer 2.10 and later can [report or block closed WordPress plugins](docs/closed-plugins.md) after you opt in.
+The initial snapshot is empty pending review of upstream data terms.
+
 ## Package Resolving
 
 Composer package names consist of `vendor` and `project`, e.g: `my-vendor/my-project` whereas WordPress themes and plugins are identified by `slug` only.
@@ -673,6 +678,8 @@ jobs:
 - Check the vulnerability advisory details. Even though it gets patched, the damage might already be done
 
 ## Self-host
+
+See [closure data and deployment](docs/closure-data.md) for the separate plugin closure snapshot.
 
 ### Fly.io
 

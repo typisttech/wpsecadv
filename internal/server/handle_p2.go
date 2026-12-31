@@ -6,6 +6,8 @@ import (
 	"log/slog"
 	"net/http"
 	"strings"
+
+	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
 type AdvisoriesMarshaler interface {
@@ -13,25 +15,34 @@ type AdvisoriesMarshaler interface {
 	MarshalAdvisoriesFor(vendor, slug string) ([]byte, error)
 }
 
-func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
+func handleP2(store AdvisoriesMarshaler, closed map[string]bool) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		vendor := r.PathValue("vendor")
-		vendor = strings.ToLower(vendor)
+		rawVendor := r.PathValue("vendor")
+		vendor := strings.ToLower(rawVendor)
 
-		file := r.PathValue("file")
-		file = strings.ToLower(file)
+		rawFile := r.PathValue("file")
+		file := strings.ToLower(rawFile)
 		slug, ok := strings.CutSuffix(file, ".json")
-		if !ok || strings.HasSuffix(slug, "~dev") {
+		plugin := pluginVendor(vendor)
+		if plugin {
+			// A miss can become a closure, and a closed plugin can reopen.
+			w.Header().Set("Cache-Control", "no-cache")
+		}
+		if !ok || !validPackage(vendor, slug) {
 			http.NotFound(w, r)
 			return
 		}
 
+		// Preserve advisory normalization but require exact Composer names for closures.
+		isClosed := pluginVendor(rawVendor) && rawFile == file && closed[slug]
 		advisories, err := store.MarshalAdvisoriesFor(vendor, slug)
 		if errors.Is(err, fs.ErrNotExist) {
-			http.NotFound(w, r)
-			return
-		}
-		if err != nil {
+			if !isClosed {
+				http.NotFound(w, r)
+				return
+			}
+			advisories = []byte("[]")
+		} else if err != nil {
 			slog.ErrorContext(r.Context(), "Reading advisories", "vendor", vendor, "slug", slug, "error", err)
 			w.Header().Set("Cache-Control", "no-store")
 			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
@@ -44,6 +55,21 @@ func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
 		w.Write([]byte(`{"packages":[],"security-advisories":`))
 		//gosec:disable G705 -- Advisory bytes come from files validated by the combiner
 		w.Write(advisories)
+		if isClosed {
+			//gosec:disable G705 -- ValidNameSegment limits slug to JSON and URL safe ASCII.
+			w.Write(
+				[]byte(`,"filter":{"wp-org-closed":[{"constraint":"*","url":"https://wordpress.org/plugins/` + slug +
+					`/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/CLOSED/` + slug + `"}]}`),
+			)
+		}
 		w.Write([]byte(`}`))
 	}
+}
+
+func validPackage(vendor, slug string) bool {
+	return composer.ValidNameSegment(slug) && composer.ValidNameSegment(vendor)
+}
+
+func pluginVendor(vendor string) bool {
+	return vendor == "wp-plugin" || vendor == "wpackagist-plugin"
 }

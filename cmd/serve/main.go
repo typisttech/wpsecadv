@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/typisttech/wpsecadv/internal/advisory"
+	"github.com/typisttech/wpsecadv/internal/closure"
 	"github.com/typisttech/wpsecadv/internal/server"
 )
 
@@ -89,9 +90,15 @@ func run(ctx context.Context, w io.Writer) error {
 	}
 	logger.Printf(" * %-15s%s", "Advisories:", dir)
 
+	closed, err := closure.Load()
+	if err != nil {
+		return err
+	}
+	logger.Printf(" * %-15s%d", "Closed plugins:", len(closed))
+
 	srv := &http.Server{
 		Addr:        ":" + port,
-		Handler:     server.New(repo, modTime),
+		Handler:     server.New(repo, modTime, closed),
 		ReadTimeout: 5 * time.Second, // TODO: Allow customization.
 	}
 

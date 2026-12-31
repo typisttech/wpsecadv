@@ -30,3 +30,6 @@ _artifacts/
 # Advisory generation workspaces and locks
 /.tmp/
 /data/*.lock
+
+/internal/closure.lock
+/internal/closure/snapshot.json.*.tmp
