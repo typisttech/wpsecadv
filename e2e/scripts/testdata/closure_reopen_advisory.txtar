@@ -13,7 +13,7 @@ exec composer clear-cache
 exec composer config policy.wp-org-closed.audit fail
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/TEST/affected
-stdout WPSECADV/CLOSED/affected
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/affected
 cmp composer.lock original.lock
 
 publish

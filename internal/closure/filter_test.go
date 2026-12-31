@@ -32,7 +32,7 @@ func TestP2_ClosedPlugins(t *testing.T) {
 	t.Parallel()
 	const defaultCache = "public, max-age=43200, stale-while-revalidate=3600"
 	const advisory = `[{"advisoryId":"WPSECADV/1","affectedVersions":"*"}]`
-	const filter = `,"filter":{"wp-org-closed":[{"constraint":"*","url":"https://wordpress.org/plugins/example/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/CLOSED/example"}]}`
+	const filter = `,"filter":{"wp-org-closed":[{"constraint":"*","url":"https://wordpress.org/plugins/example/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/WPORG/CLOSED/PLUGIN/example"}]}`
 	const prefix = `{"packages":[],"security-advisories":`
 	for _, tc := range []struct {
 		path        string

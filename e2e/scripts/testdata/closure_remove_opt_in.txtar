@@ -9,7 +9,7 @@ cp composer.json default.json
 exec composer config policy.wp-org-closed.audit fail
 exec composer config policy.wp-org-closed.block true
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/CLOSED/example
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 
 cp default.json composer.json
 exec composer audit --locked --format=json

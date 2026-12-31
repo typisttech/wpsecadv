@@ -10,7 +10,7 @@ exec composer config policy.wp-org-closed.audit report
 exec composer audit --locked --format=json
 stdout '"listName": "wp-org-closed"'
 stdout '"packageName": "wpackagist-plugin/example"'
-stdout '"id": "WPSECADV/CLOSED/example"'
+stdout '"id": "WPSECADV/WPORG/CLOSED/PLUGIN/example"'
 stdout '"advisories": \[\]'
 rm vendor
 exec composer install

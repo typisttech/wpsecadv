@@ -29,5 +29,5 @@ func (f Filter) MarshalFilterFor(vendor, slug string) []byte {
 	}
 	// ValidNameSegment restricts slugs to JSON and URL safe ASCII.
 	return []byte(`{"` + listName + `":[{"constraint":"*","url":"https://wordpress.org/plugins/` + slug +
-		`/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/CLOSED/` + slug + `"}]}`)
+		`/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/WPORG/CLOSED/PLUGIN/` + slug + `"}]}`)
 }

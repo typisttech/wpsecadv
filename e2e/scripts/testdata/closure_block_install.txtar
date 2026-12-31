@@ -7,7 +7,7 @@ exec composer update --no-blocking --no-audit
 cp composer.lock original.lock
 rm vendor
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/CLOSED/example
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 [composer:2.11] exitcode 2 composer install
 [composer:2.11] stderr wp-org-closed
 [!composer:2.11] exec composer install

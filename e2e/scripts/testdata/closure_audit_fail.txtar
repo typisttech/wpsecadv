@@ -8,7 +8,7 @@ cp composer.lock original.lock
 exec composer config policy.wp-org-closed.block false
 exec composer config policy.wp-org-closed.audit fail
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/CLOSED/example
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 rm vendor
 exec composer install
 cmp composer.lock original.lock

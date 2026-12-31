@@ -14,7 +14,7 @@ exec composer config policy.wp-org-closed.audit fail
 exec composer config policy.wp-org-closed.block true
 [composer:2.11] exec composer config policy.wp-org-closed.block-scope all
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/CLOSED/example
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 rm vendor
 [composer:2.11] exitcode 2 composer install
 [composer:2.11] stderr wp-org-closed

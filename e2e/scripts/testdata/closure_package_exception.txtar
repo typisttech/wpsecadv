@@ -8,7 +8,7 @@ cp composer.lock original.lock
 rm vendor
 exec composer config --json policy.wp-org-closed.ignore '{"wp-plugin/example":{"on-audit":false,"reason":"Reviewed"}}'
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/CLOSED/example
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 exec composer install
 cmp composer.lock original.lock
 rm composer.lock vendor

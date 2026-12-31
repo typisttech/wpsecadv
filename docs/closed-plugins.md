@@ -24,6 +24,8 @@ Check the [coverage and refresh interval](closure-data.md#freshness) before you 
 2. Run `composer audit --locked`. For machine-readable results, run `composer audit --locked --format=json` and inspect `filter` by package name.
 3. Check the linked WordPress.org page before you act. A closure can be temporary. WordPress.org also reports disabled plugins as closed, even when they still receive updates.
 
+Composer reports the same finding ID, `WPSECADV/WPORG/CLOSED/PLUGIN/<slug>`, for both plugin vendors and all versions of the plugin.
+
 Report mode keeps the audit exit code unchanged for closures. A closure alone establishes neither a vulnerability nor malware. Composer reports security advisories separately. ComSARIF v0.4.0 ignores `filter`, so the GitHub code scanning workflow cannot report these findings.
 
 ## Block closed plugins
