@@ -1,11 +1,11 @@
-# Explicitly disabling the policy leaves the locked plugin installable.
+# Explicitly disabling the policy leaves the plugin installable.
 cp $FIXTURES/wpackagist.json composer.json
 publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer config policy.wp-org-closed false
 exec composer update
 ! stderr wp-org-closed
-exec composer audit --locked --format=json
+exec composer audit --format=json
 ! stdout wp-org-closed
 rm vendor
 exec composer install

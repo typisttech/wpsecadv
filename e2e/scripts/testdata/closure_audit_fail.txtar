@@ -2,12 +2,10 @@
 cp $FIXTURES/wpackagist.json composer.json
 publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
-exec composer update
 exec composer config policy.wp-org-closed.block false
 exec composer config policy.wp-org-closed.audit fail
-exitcode 1 composer audit --locked --format=json
+exec composer update --no-audit
+exitcode 1 composer audit --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 rm vendor
 exec composer install
-rm composer.lock vendor
-exec composer update --no-audit

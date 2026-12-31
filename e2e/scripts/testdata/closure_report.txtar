@@ -2,10 +2,10 @@
 cp $FIXTURES/wpackagist.json composer.json
 publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
-exec composer update
 exec composer config policy.wp-org-closed.block false
 exec composer config policy.wp-org-closed.audit report
-exec composer audit --locked --format=json
+exec composer update --no-audit
+exec composer audit --format=json
 stdout '"listName":\s*"wp-org-closed"'
 stdout '"reason":\s*"Roots WP Packages lists this plugin as closed"'
 stdout '"packageName":\s*"wpackagist-plugin/example"'
@@ -13,5 +13,3 @@ stdout '"id":\s*"WPSECADV/WPORG/CLOSED/PLUGIN/example"'
 stdout '"advisories":\s*\[\]'
 rm vendor
 exec composer install
-rm composer.lock vendor
-exec composer update --no-audit

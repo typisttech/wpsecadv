@@ -5,7 +5,7 @@ exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer config policy.unrelated.audit report
 exec composer update
 ! stderr wp-org-closed
-exec composer audit --locked --format=json
+exec composer audit --format=json
 ! stdout wp-org-closed
 rm vendor
 exec composer install

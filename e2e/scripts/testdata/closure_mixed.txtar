@@ -1,4 +1,4 @@
-# A locked package can have both an advisory and a closure finding.
+# A package can have both an advisory and a closure finding.
 mkdir plugins
 cp $FIXTURES/advisory.json plugins/affected.json
 cp $FIXTURES/affected.json composer.json
@@ -6,6 +6,6 @@ publish enabled affected
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
 exec composer config policy.wp-org-closed.audit fail
-exitcode 1 composer audit --locked --format=json
+exitcode 1 composer audit --format=json
 stdout WPSECADV/TEST/affected
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/affected

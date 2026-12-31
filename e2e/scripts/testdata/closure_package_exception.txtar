@@ -2,11 +2,9 @@
 cp $FIXTURES/block-all.json composer.json
 publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
-exec composer update --no-blocking --no-audit
-rm vendor
 exec composer config --json policy.wp-org-closed.ignore '{"wp-plugin/example":{"on-audit":false,"reason":"Reviewed"}}'
-exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
-exec composer install
-rm composer.lock vendor
 exec composer update --no-audit
+exitcode 1 composer audit --format=json
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
+rm vendor
+exec composer install
