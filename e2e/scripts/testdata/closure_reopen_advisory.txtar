@@ -1,0 +1,47 @@
+# Reopening clears only the closure finding for a package with a security advisory.
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+publish -legacy
+exec composer repo --quiet add wpsecadv composer $POLICY_URL
+exec composer update --no-blocking --no-audit
+exitcode 1 composer audit --locked --format=json
+stdout WPSECADV/TEST/affected
+cp stdout before.json
+cp composer.lock original.lock
+
+publish affected
+exec composer clear-cache
+exec composer config policy.wp-org-closed.audit fail
+exitcode 1 composer audit --locked --format=json
+stdout WPSECADV/TEST/affected
+stdout WPSECADV/CLOSED/affected
+cmp composer.lock original.lock
+
+publish
+exitcode 1 composer audit --locked --format=json
+cmp stdout before.json
+cmp composer.lock original.lock
+
+-- legacy.json --
+{
+    "metadata-url": "/p2/%package%.json",
+    "available-package-patterns": ["*/*"],
+    "security-advisories": {"metadata":true}
+}
+-- advisories/plugins/affected.json --
+[{
+    "advisoryId":"WPSECADV/TEST/affected",
+    "title":"Fixture security advisory",
+    "affectedVersions":"*",
+    "reportedAt":"2026-01-01 12:00:00",
+    "sources":[{"name":"Fixture","remoteId":"affected"}]
+}]
+-- composer.json --
+{
+    "name": "test/mixed",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/affected","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {"secure-http":false},
+    "require": {"wp-plugin/affected":"1.0.0"}
+}

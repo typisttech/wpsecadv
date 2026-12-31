@@ -1,0 +1,37 @@
+# Remove opt-in without recreating the lock.
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+mkdir advisories
+publish example
+exec composer repo --quiet add wpsecadv composer $POLICY_URL
+exec composer update
+cp composer.lock original.lock
+cp composer.json default.json
+exec composer config policy.wp-org-closed.audit fail
+exec composer config policy.wp-org-closed.block true
+exitcode 1 composer audit --locked --format=json
+stdout WPSECADV/CLOSED/example
+
+cp default.json composer.json
+exec composer audit --locked --format=json
+! stdout wp-org-closed
+rm vendor
+exec composer install
+cmp composer.lock original.lock
+exec composer require wp-plugin/control:1.0.0
+! stderr wp-org-closed
+exec composer remove wp-plugin/control
+! stderr wp-org-closed
+grep '"name": "wpackagist-plugin/example"' composer.lock
+! grep '"name": "wp-plugin/control"' composer.lock
+
+-- composer.json --
+{
+    "name": "test/opt-in",
+    "repositories": [
+        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wp-plugin/control","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {"secure-http":false},
+    "require": {"wpackagist-plugin/example":"1.0.0"}
+}

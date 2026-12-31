@@ -1,0 +1,31 @@
+# A repository can opt out of a globally enabled policy.
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+mkdir advisories
+publish example
+exec composer repo --quiet add wpsecadv composer $POLICY_URL
+exec composer update --no-blocking --no-audit
+cp composer.lock original.lock
+rm vendor
+exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'$POLICY_URL'","filter":{"wp-org-closed":false}}'
+exec composer audit --locked --format=json
+! stdout wp-org-closed
+exec composer install
+! stderr wp-org-closed
+cmp composer.lock original.lock
+rm composer.lock vendor
+exec composer update
+! stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/scopes",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
+    },
+    "require": {"wp-plugin/example":"1.0.0"}
+}

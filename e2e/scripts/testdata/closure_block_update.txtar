@@ -1,0 +1,28 @@
+# Default strict scope blocks only resolution.
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+mkdir advisories
+publish example
+exec composer repo --quiet add wpsecadv composer $POLICY_URL
+exec composer update
+cp composer.lock original.lock
+exec composer config policy.wp-org-closed.audit fail
+exec composer config policy.wp-org-closed.block true
+exitcode 1 composer audit --locked --format=json
+stdout WPSECADV/CLOSED/example
+rm vendor
+exec composer install
+cmp composer.lock original.lock
+rm composer.lock vendor
+exitcode 2 composer update --no-audit
+stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/opt-in",
+    "repositories": [
+        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {"secure-http":false},
+    "require": {"wpackagist-plugin/example":"1.0.0"}
+}

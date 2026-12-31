@@ -1,0 +1,29 @@
+# A package exception can allow installation while retaining the audit finding.
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+mkdir advisories
+publish example
+exec composer repo --quiet add wpsecadv composer $POLICY_URL
+exec composer update --no-blocking --no-audit
+cp composer.lock original.lock
+rm vendor
+exec composer config --json policy.wp-org-closed.ignore '{"wp-plugin/example":{"on-audit":false,"reason":"Reviewed"}}'
+exitcode 1 composer audit --locked --format=json
+stdout WPSECADV/CLOSED/example
+exec composer install
+cmp composer.lock original.lock
+rm composer.lock vendor
+exec composer update --no-audit
+
+-- composer.json --
+{
+    "name": "test/scopes",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
+    },
+    "require": {"wp-plugin/example":"1.0.0"}
+}
