@@ -12,7 +12,7 @@ The **Update closed plugins** workflow runs daily at 04:19 UTC. It opens a pull 
 
 Self-hosters can build from the committed list offline. To refresh it, run `mise run gen:closures` at the repository root. A failed request, malformed JSON, or a response with no valid slugs leaves the previous file intact.
 
-Run `go test ./internal/closure` to check the compiled list and findings for both supported vendors. Rebuild and redeploy the server to publish changes.
+Run `go test ./internal/closure` to check the compiled list and findings for both supported vendors. Rebuild and redeploy the server to publish changes. Refreshing the slugs leaves the list disabled unless the operator [enables it in the manifest](closed-plugins.md#enable-the-list-on-a-self-hosted-server).
 
 ## Freshness
 

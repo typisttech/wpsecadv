@@ -1,6 +1,6 @@
 # A metadata-only repository leaves package resolution and audits unchanged.
 cp $FIXTURES/wpackagist.json composer.json
-publish example
+publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
 ! stderr wp-org-closed

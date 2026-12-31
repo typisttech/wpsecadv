@@ -1,6 +1,6 @@
 # Explicitly disabling the policy leaves the locked plugin installable.
 cp $FIXTURES/wpackagist.json composer.json
-publish example
+publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer config policy.wp-org-closed false
 exec composer update

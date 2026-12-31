@@ -2,7 +2,7 @@
 mkdir plugins
 cp $FIXTURES/advisory.json plugins/affected.json
 cp $FIXTURES/affected.json composer.json
-publish
+publish legacy
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
 exitcode 1 composer audit --locked --format=json
@@ -15,7 +15,7 @@ rm vendor
 exec composer install
 cmp composer.lock original.lock
 
-publish affected
+publish enabled affected
 exec composer clear-cache
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/TEST/affected

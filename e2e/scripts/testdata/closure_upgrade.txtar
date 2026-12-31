@@ -1,6 +1,6 @@
 # Upgrading the repository preserves a locked project without opt-in.
 cp $FIXTURES/wp-plugin.json composer.json
-publish
+publish legacy
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
 exec composer audit --locked --format=json
@@ -10,7 +10,7 @@ rm vendor
 exec composer install
 cmp composer.lock original.lock
 
-publish example
+publish enabled example
 exec composer clear-cache
 exec composer audit --locked --format=json
 ! stdout wp-org-closed

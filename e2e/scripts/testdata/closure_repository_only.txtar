@@ -1,6 +1,6 @@
 # A repository cannot opt the project in.
 cp $FIXTURES/wpackagist.json composer.json
-publish example
+publish enabled example
 exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'$POLICY_URL'","filter":{"wp-org-closed":true}}'
 exec composer update
 ! stderr wp-org-closed

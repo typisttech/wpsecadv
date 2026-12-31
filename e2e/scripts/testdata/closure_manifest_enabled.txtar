@@ -1,6 +1,6 @@
-# Block both install and update on Composer 2.11 and later.
+# An enabled list and strict project policy block updates and, on Composer 2.11+, installs.
 cp $FIXTURES/block-all.json composer.json
-publish example
+publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
 cp composer.lock original.lock

@@ -17,7 +17,7 @@ import (
 	"github.com/typisttech/wpsecadv/internal/server"
 )
 
-// publish serves the advisory-only repository when no slugs are supplied.
+// publish selects a repository manifest and the closed plugin slugs.
 // Keep the same URL across upgrades so the lockfile remains valid.
 func publish(ts *testscript.TestScript, neg bool, args []string) {
 	ts.Setenv("COMPOSER_NO_BLOCKING", "")
@@ -26,25 +26,28 @@ func publish(ts *testscript.TestScript, neg bool, args []string) {
 	repo, err := advisory.NewRepo(ts.MkAbs("."))
 	ts.Check(err)
 	var active atomic.Pointer[http.Handler]
-	set := func(ts *testscript.TestScript, neg bool, slugs []string) {
-		if neg {
-			ts.Fatalf("usage: publish [slug...]")
+	set := func(ts *testscript.TestScript, neg bool, args []string) {
+		if neg || len(args) == 0 {
+			ts.Fatalf("usage: publish legacy|disabled|enabled [slug...]")
 		}
-		var handler http.Handler
-		if len(slugs) == 0 {
-			// Serve the pre-upgrade manifest until the script publishes closures.
+		closed := make(closure.Filter)
+		for _, slug := range args[1:] {
+			closed[slug] = true
+		}
+		handler := server.New(repo, time.Now(), closed)
+		switch args[0] {
+		case "disabled":
+			// Exercise the shipped manifest unchanged.
+		case "legacy", "enabled":
+			file := "testdata/closure/" + args[0] + "-packages.json"
 			mux := http.NewServeMux()
 			mux.HandleFunc("GET /packages.json", func(w http.ResponseWriter, r *http.Request) {
-				http.ServeFile(w, r, "testdata/closure/pre-upgrade-packages.json")
+				http.ServeFile(w, r, file)
 			})
-			mux.Handle("/", server.New(repo, time.Now(), nil))
+			mux.Handle("/", handler)
 			handler = mux
-		} else {
-			closed := make(closure.Filter, len(slugs))
-			for _, slug := range slugs {
-				closed[slug] = true
-			}
-			handler = server.New(repo, time.Now(), closed)
+		default:
+			ts.Fatalf("unknown manifest %q", args[0])
 		}
 		active.Store(&handler)
 	}

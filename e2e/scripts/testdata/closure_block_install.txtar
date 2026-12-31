@@ -1,5 +1,5 @@
 # Composer 2.10 treats every custom blocking scope as update-only.
-publish example
+publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
 cp composer.lock original.lock

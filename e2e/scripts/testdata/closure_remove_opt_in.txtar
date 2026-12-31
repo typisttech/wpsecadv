@@ -1,6 +1,6 @@
 # Remove opt-in without recreating the lock.
 cp $FIXTURES/wpackagist.json composer.json
-publish example
+publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
 cp composer.lock original.lock

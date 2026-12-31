@@ -1,5 +1,13 @@
 # Check a lockfile for closed WordPress plugins
 
+WP Sec Adv ships with `wp-org-closed` disabled. Composer skips a disabled list even if a project explicitly requests it. These instructions require a repository that has enabled the list.
+
+## Enable the list on a self-hosted server
+
+Set `filter.lists.wp-org-closed.enabled` to `true` in [packages.json](../internal/server/static/packages.json), then rebuild and redeploy the server. Enabling the list makes it available to projects. Each project must still opt in.
+
+## Configure a project
+
 Use Composer 2.10 or later with [WP Sec Adv configured as a repository](../README.md#quick-start). You can audit an existing `composer.lock` without a Composer plugin. The policy covers `wp-plugin/*` and `wpackagist-plugin/*` at every version.
 
 The policy follows the [Roots WP Packages closed list](closure-data.md#sources-and-coverage). Roots may still list a plugin that is available on WordPress.org. Check [how often the list updates](closure-data.md#freshness) before you block installations.
@@ -73,7 +81,7 @@ By default, Composer can continue an update or install when a policy source is u
 
 ## Turn off closure checks
 
-Remove `wp-org-closed` from `config.policy` or set it to `false`. The repository advertises the list, but Composer requires an explicit policy before it reports or blocks a package.
+Remove `wp-org-closed` from `config.policy` or set it to `false`. This leaves other project policies in place.
 
 To exclude only WP Sec Adv as a source, add `"filter": {"wp-org-closed": false}` to its repository entry. Setting that value to `true` alone cannot activate the policy. Leave your advisory, malware, and abandoned package settings in place.
 

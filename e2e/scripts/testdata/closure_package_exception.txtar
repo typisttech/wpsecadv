@@ -1,6 +1,6 @@
 # A package exception can allow installation while retaining the audit finding.
 cp $FIXTURES/block-all.json composer.json
-publish example
+publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
 cp composer.lock original.lock

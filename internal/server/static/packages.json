@@ -10,7 +10,7 @@
     "metadata": true,
     "lists": {
       "wp-org-closed": {
-        "enabled": true
+        "enabled": false
       }
     }
   },

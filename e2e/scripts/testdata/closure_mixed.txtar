@@ -2,7 +2,7 @@
 mkdir plugins
 cp $FIXTURES/advisory.json plugins/affected.json
 cp $FIXTURES/affected.json composer.json
-publish affected
+publish enabled affected
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
 cp composer.lock original.lock

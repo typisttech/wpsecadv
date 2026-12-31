@@ -1,6 +1,6 @@
 # A failing audit alone must still allow install and update.
 cp $FIXTURES/wpackagist.json composer.json
-publish example
+publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
 cp composer.lock original.lock

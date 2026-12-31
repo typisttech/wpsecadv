@@ -8,7 +8,9 @@ The generator follows the `internal/packagist` layout. It publishes only [the so
 
 ## What Composer sees
 
-Closure is a separate, opt-in Composer filter. The static [repository manifest](../../internal/server/static/packages.json) advertises `wp-org-closed` in every build. The HTTP server asks the filter only for package findings and whether a response needs revalidation. A cached miss for a supported vendor needs revalidation because a later refresh can list that plugin.
+Closure is a separate, opt-in Composer filter. The static [repository manifest](../../internal/server/static/packages.json) sets `wp-org-closed.enabled` to `false` at the maintainer’s request. Composer 2.10.3 and 2.11.4 skip a disabled list even when the project enables both the repository filter and its policy. Operators must enable the list before a project can use it. This setting controls Composer discovery. Package metadata still includes closure findings.
+
+The HTTP server asks the filter only for package findings and whether a response needs revalidation. A cached miss for a supported vendor needs revalidation because a later refresh can list that plugin.
 
 Only `wp-plugin` and `wpackagist-plugin` have verified slug mappings. The advisory fallback for custom vendors could block unrelated packages if used for closures. Both supported vendors share the ID `WPSECADV/WPORG/CLOSED/PLUGIN/<slug>` across versions and closure periods.
 
@@ -16,4 +18,4 @@ Only `wp-plugin` and `wpackagist-plugin` have verified slug mappings. The adviso
 
 Go tests check the compiled list and the metadata consumers receive. Each Composer scenario runs in its own `e2e/scripts/testdata/closure_*.txtar` file in the existing end-to-end job. The scripts share local package fixtures and control which plugins are listed. No test depends on a particular real plugin staying closed.
 
-Upgrade cases serve the previous manifest first, then switch to the current manifest and package findings at the same URL. This lets Composer use its existing lockfile. We check audit results, exit codes, installation, dependency resolution, and whether the lockfile changed.
+The disabled case uses the shipped manifest. The enabled fixture changes only `enabled` to `true`. Both cases use a strict project policy. Upgrade cases serve the previous manifest first, then switch to the enabled manifest and package findings at the same URL. This lets Composer use its existing lockfile. We check audit results, exit codes, installation, dependency resolution, and whether the lockfile changed.

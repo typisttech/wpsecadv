@@ -1,6 +1,6 @@
 # An unrelated custom policy leaves closures alone.
 cp $FIXTURES/wpackagist.json composer.json
-publish example
+publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer config policy.unrelated.audit report
 exec composer update

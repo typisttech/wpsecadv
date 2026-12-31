@@ -517,7 +517,7 @@ use it only if you intend to bypass those other policies as well.
 
 ## Closed plugins
 
-Composer 2.10 and later can [report or block closed WordPress plugins](docs/closed-plugins.md) after you opt in.
+The repository ships with `wp-org-closed` disabled. Self-hosters can [enable the list](docs/closed-plugins.md) so Composer 2.10 and later can report or block closed plugins for projects that opt in.
 The [daily refresh](docs/closure-data.md) uses the closed plugin list from Roots WP Packages.
 
 ## Package Resolving
