@@ -23,19 +23,22 @@ func handleP2(store AdvisoriesMarshaler, filter Filter) http.HandlerFunc {
 		rawFile := r.PathValue("file")
 		file := strings.ToLower(rawFile)
 		slug, ok := strings.CutSuffix(file, ".json")
-		// List membership may change even for a cached miss.
-		if filter != nil && filter.CoversVendor(vendor) {
-			w.Header().Set("Cache-Control", "no-cache")
+		var metadata []byte
+		if filter != nil {
+			var revalidate bool
+			metadata, revalidate = filter.MarshalFilterFor(vendor, slug)
+			if revalidate {
+				w.Header().Set("Cache-Control", "no-cache")
+			}
 		}
 		if !ok || !validPackage(vendor, slug) {
 			http.NotFound(w, r)
 			return
 		}
 
-		var metadata []byte
 		// Advisories accept mixed case. Filters match exact Composer names.
-		if filter != nil && rawVendor == vendor && rawFile == file {
-			metadata = filter.MarshalFilterFor(vendor, slug)
+		if rawVendor != vendor || rawFile != file {
+			metadata = nil
 		}
 		servePackage(w, r, store, vendor, slug, metadata)
 	}

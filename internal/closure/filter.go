@@ -19,15 +19,15 @@ func (Filter) MarshalFilter() []byte {
 	return []byte(`{"metadata":true,"lists":{"` + listName + `":{"enabled":true}}}`)
 }
 
-func (Filter) CoversVendor(vendor string) bool {
-	return vendor == "wp-plugin" || vendor == "wpackagist-plugin"
-}
-
-func (f Filter) MarshalFilterFor(vendor, slug string) []byte {
-	if !f.CoversVendor(vendor) || !f[slug] || !composer.ValidNameSegment(slug) {
-		return nil
+func (f Filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
+	if vendor != "wp-plugin" && vendor != "wpackagist-plugin" {
+		return nil, false
+	}
+	if !f[slug] || !composer.ValidNameSegment(slug) {
+		// A later snapshot can list a previously absent plugin.
+		return nil, true
 	}
 	// ValidNameSegment restricts slugs to JSON and URL safe ASCII.
 	return []byte(`{"` + listName + `":[{"constraint":"*","url":"https://wordpress.org/plugins/` + slug +
-		`/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/WPORG/CLOSED/PLUGIN/` + slug + `"}]}`)
+		`/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/WPORG/CLOSED/PLUGIN/` + slug + `"}]}`), true
 }

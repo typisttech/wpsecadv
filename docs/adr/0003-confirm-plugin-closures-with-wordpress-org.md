@@ -12,7 +12,7 @@ Each Composer policy case has its own file in `e2e/scripts/testdata/*.txtar` and
 
 ## Serving Composer filters
 
-The HTTP server accepts a Composer filter. The filter supplies the repository and package JSON and identifies the vendors whose responses need revalidation. This keeps the list name, vendor mappings, and finding format in `internal/closure`. The server revalidates even a cached miss because a later snapshot can add a package to the list. Without a filter, the repository serves advisory metadata alone.
+The HTTP server accepts a Composer filter. The filter supplies the repository JSON. Each package lookup returns the filter JSON and a revalidation decision together. This keeps the list name, vendor mappings, and finding format in `internal/closure`. The server revalidates even a cached miss because a later snapshot can add a package to the list. Without a filter, the repository serves advisory metadata alone.
 
 ## Consequences
 

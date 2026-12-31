@@ -43,11 +43,12 @@ func (testFilter) MarshalFilter() []byte {
 	return []byte(`{"metadata":true,"lists":{"example-list":{"enabled":true}}}`)
 }
 
-func (testFilter) CoversVendor(vendor string) bool { return vendor == "example" }
-
-func (testFilter) MarshalFilterFor(vendor, slug string) []byte {
-	if vendor != "example" || slug != "listed" {
-		return nil
+func (testFilter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
+	if vendor != "example" {
+		return nil, false
 	}
-	return []byte(`{"example-list":[{"constraint":"*","id":"example/1"}]}`)
+	if slug != "listed" {
+		return nil, true
+	}
+	return []byte(`{"example-list":[{"constraint":"*","id":"example/1"}]}`), true
 }

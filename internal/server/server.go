@@ -9,10 +9,9 @@ import (
 type Filter interface {
 	// MarshalFilter returns the filter object for packages.json.
 	MarshalFilter() []byte
-	// CoversVendor includes packages that may join the list in a later snapshot.
-	CoversVendor(vendor string) bool
-	// MarshalFilterFor returns the package filter object, or nil on a miss.
-	MarshalFilterFor(vendor, slug string) []byte
+	// MarshalFilterFor returns the package filter object and whether clients
+	// must revalidate the response, including when the object is nil.
+	MarshalFilterFor(vendor, slug string) (metadata []byte, revalidate bool)
 }
 
 func New(store AdvisoriesMarshaler, modTime time.Time, filter Filter) http.Handler {
