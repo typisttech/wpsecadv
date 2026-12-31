@@ -1,6 +1,5 @@
 # A strict project policy cannot enable a list disabled in packages.json.
-cp $FIXTURES/block-all.json composer.json
-publish disabled example
+publish disabled
 exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'$POLICY_URL'","filter":{"wp-org-closed":true}}'
 exec composer update --no-install
 ! stderr wp-org-closed
@@ -8,3 +7,19 @@ exec composer audit --locked --format=json
 ! stdout wp-org-closed
 exec composer install
 ! stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/scopes",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
+    },
+    "require": {"wp-plugin/example":"1.0.0"}
+}
+-- disabled/closed-plugins.txt --
+example

@@ -1,5 +1,4 @@
 # Upgrading the repository preserves a locked project without opt-in.
-cp $FIXTURES/wp-plugin.json composer.json
 publish legacy
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-install
@@ -7,7 +6,7 @@ exec composer audit --locked --format=json
 ! stdout wp-org-closed
 exec composer install
 
-publish enabled example
+publish enabled
 exec composer clear-cache
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
@@ -15,3 +14,30 @@ rm vendor
 exec composer install
 exec composer update --no-install
 ! stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/upgrade",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {"secure-http":false},
+    "require": {"wp-plugin/example":"1.0.0"}
+}
+-- legacy/closed-plugins.txt --
+-- legacy/packages.json --
+{
+    "metadata-url": "/p2/%package%.json",
+    "available-package-patterns": ["*/*"],
+    "security-advisories": {"metadata":true}
+}
+-- enabled/closed-plugins.txt --
+example
+-- enabled/packages.json --
+{
+    "metadata-url": "/p2/%package%.json",
+    "available-package-patterns": ["*/*"],
+    "security-advisories": {"metadata":true},
+    "filter": {"metadata":true,"lists":{"wp-org-closed":{"enabled":true}}}
+}

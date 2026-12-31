@@ -1,6 +1,5 @@
 # A repository cannot opt the project in.
-cp $FIXTURES/wpackagist.json composer.json
-publish enabled example
+publish enabled
 exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'$POLICY_URL'","filter":{"wp-org-closed":true}}'
 exec composer update --no-install
 ! stderr wp-org-closed
@@ -8,3 +7,23 @@ exec composer audit --locked --format=json
 ! stdout wp-org-closed
 exec composer install
 ! stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/opt-in",
+    "repositories": [
+        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {"secure-http":false},
+    "require": {"wpackagist-plugin/example":"1.0.0"}
+}
+-- enabled/closed-plugins.txt --
+example
+-- enabled/packages.json --
+{
+    "metadata-url": "/p2/%package%.json",
+    "available-package-patterns": ["*/*"],
+    "security-advisories": {"metadata":true},
+    "filter": {"metadata":true,"lists":{"wp-org-closed":{"enabled":true}}}
+}

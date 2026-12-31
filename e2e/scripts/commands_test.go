@@ -6,10 +6,9 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
-	"os"
 	"os/exec"
+	"path/filepath"
 	"strconv"
-	"strings"
 	"sync/atomic"
 	"time"
 
@@ -28,26 +27,18 @@ func publish(ts *testscript.TestScript, neg bool, args []string) {
 	ts.Check(err)
 	var active atomic.Pointer[http.Handler]
 	set := func(ts *testscript.TestScript, neg bool, args []string) {
-		if neg || len(args) == 0 {
-			ts.Fatalf("usage: publish legacy|disabled|enabled [slug...]")
+		if neg || len(args) != 1 {
+			ts.Fatalf("usage: publish legacy|disabled|enabled")
 		}
-		closed := ts.MkAbs("closed-plugins.txt")
-		ts.Check(os.WriteFile(closed, []byte(strings.Join(args[1:], "\n")), 0o600))
-		handler, err := server.New(repo, time.Now(), closed)
+		dir := ts.MkAbs(args[0])
+		handler, err := server.New(repo, time.Now(), filepath.Join(dir, "closed-plugins.txt"))
 		ts.Check(err)
-		switch args[0] {
-		case "disabled":
-			// Exercise the shipped manifest unchanged.
-		case "legacy", "enabled":
-			file := "testdata/closure/" + args[0] + "-packages.json"
+		if args[0] != "disabled" {
+			// The disabled case uses the shipped manifest.
 			mux := http.NewServeMux()
-			mux.HandleFunc("GET /packages.json", func(w http.ResponseWriter, r *http.Request) {
-				http.ServeFile(w, r, file)
-			})
+			mux.Handle("GET /packages.json", http.FileServer(http.Dir(dir)))
 			mux.Handle("/", handler)
 			handler = mux
-		default:
-			ts.Fatalf("unknown manifest %q", args[0])
 		}
 		active.Store(&handler)
 	}

@@ -1,7 +1,0 @@
-[{
-    "advisoryId":"WPSECADV/TEST/affected",
-    "title":"Fixture security advisory",
-    "affectedVersions":"*",
-    "reportedAt":"2026-01-01 12:00:00",
-    "sources":[{"name":"Fixture","remoteId":"affected"}]
-}]
