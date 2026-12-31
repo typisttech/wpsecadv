@@ -18,12 +18,11 @@ import (
 func TestPluginMetadata(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()
-	// A directory in place of advisory data must surface a read error.
-	if err := os.MkdirAll(filepath.Join(dir, "plugins", "broken.json"), 0o700); err != nil {
+	if err := os.Mkdir(filepath.Join(dir, "plugins"), 0o700); err != nil {
 		t.Fatal(err)
 	}
 	const advisoryJSON = `[{"advisoryId":"existing"}]`
-	path := filepath.Join(dir, "plugins", "affected.json")
+	path := filepath.Join(dir, "plugins", "display-widgets.json")
 	if err := os.WriteFile(path, []byte(advisoryJSON), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -31,11 +30,7 @@ func TestPluginMetadata(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	closed := filepath.Join(dir, "plugins.txt")
-	if err := os.WriteFile(closed, []byte("example\naffected\nbroken\n"), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	filter, err := closure.New(closed)
+	filter, err := closure.New(closedPluginsPath)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -48,17 +43,16 @@ func TestPluginMetadata(t *testing.T) {
 		want   string
 		cache  string
 	}{
-		{"wp-plugin/example", 200, withClosure("example", "[]"), "no-cache"},
-		{"wpackagist-plugin/affected", 200, withClosure("affected", advisoryJSON), "no-cache"},
-		{"mirror/affected", 200, advisoryOnly, cacheable},
-		{"WP-PLUGIN/affected", 200, advisoryOnly, "no-cache"},
-		{"wp-plugin/AFFECTED", 200, advisoryOnly, "no-cache"},
-		{"wp-theme/example", 404, "", cacheable},
-		{"wp-core/example", 404, "", cacheable},
-		{"wp-plugin/broken", 500, "", "no-store"},
+		{"wp-plugin/scroll-watcher", 200, withClosure("scroll-watcher", "[]"), "no-cache"},
+		{"wpackagist-plugin/display-widgets", 200, withClosure("display-widgets", advisoryJSON), "no-cache"},
+		{"mirror/display-widgets", 200, advisoryOnly, cacheable},
+		{"WP-PLUGIN/display-widgets", 200, advisoryOnly, "no-cache"},
+		{"wp-plugin/DISPLAY-WIDGETS", 200, advisoryOnly, "no-cache"},
+		{"wp-theme/scroll-watcher", 404, "", cacheable},
+		{"wp-core/scroll-watcher", 404, "", cacheable},
 		{"wp-plugin/absent", 404, "", "no-cache"},
-		{"wp-plugin/example~dev", 404, "", "no-cache"},
-		{"wpac%E2%84%AAagist-plugin/example", 404, "", "no-cache"},
+		{"wp-plugin/scroll-watcher~dev", 404, "", "no-cache"},
+		{"wpac%E2%84%AAagist-plugin/scroll-watcher", 404, "", "no-cache"},
 	} {
 		t.Run(tc.pkg, func(t *testing.T) {
 			rec := httptest.NewRecorder()

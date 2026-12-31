@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
 	"net/http"
@@ -15,6 +16,18 @@ import (
 
 	"github.com/rogpeppe/go-internal/testscript"
 )
+
+type repositoryManifest struct {
+	MetadataURL string `json:"metadata-url"`
+	Filter      struct {
+		Lists map[string]*struct {
+			Enabled *bool          `json:"enabled,omitzero"`
+			Other   jsontext.Value `json:",embed"`
+		} `json:"lists"`
+		Other jsontext.Value `json:",embed"`
+	} `json:"filter"`
+	Other jsontext.Value `json:",embed"`
+}
 
 // Keep the repository URL stable when enabling the list during an upgrade.
 func manifest(ts *testscript.TestScript, neg bool, args []string) {
@@ -32,20 +45,17 @@ func manifest(ts *testscript.TestScript, neg bool, args []string) {
 	if resp.StatusCode != http.StatusOK {
 		ts.Fatalf("packages.json: %s", resp.Status)
 	}
-	var manifest map[string]any
-	ts.Check(json.UnmarshalRead(resp.Body, &manifest))
-	filter, _ := manifest["filter"].(map[string]any)
-	lists, _ := filter["lists"].(map[string]any)
-	list, _ := lists["wp-org-closed"].(map[string]any)
-	metadata, _ := manifest["metadata-url"].(string)
-	if list == nil || !strings.HasPrefix(metadata, "/") {
+	var repo repositoryManifest
+	ts.Check(json.UnmarshalRead(resp.Body, &repo))
+	list := repo.Filter.Lists["wp-org-closed"]
+	if list == nil || !strings.HasPrefix(repo.MetadataURL, "/") {
 		ts.Fatalf("expected wp-org-closed and a metadata path in packages.json")
 	}
 	if len(args) == 1 {
-		list["enabled"] = true
+		list.Enabled = new(true)
 	}
-	manifest["metadata-url"] = base + metadata
-	data, err := json.Marshal(manifest)
+	repo.MetadataURL = base + repo.MetadataURL
+	data, err := json.Marshal(repo)
 	ts.Check(err)
 	ts.Check(os.WriteFile(ts.MkAbs("packages.json"), data, 0o600))
 }

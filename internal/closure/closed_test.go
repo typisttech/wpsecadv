@@ -8,14 +8,15 @@ import (
 	"github.com/typisttech/wpsecadv/internal/closure"
 )
 
+const closedPluginsPath = "../../data/roots/closed/plugins.txt"
+
 func TestClosedPlugins(t *testing.T) {
 	t.Parallel()
-	const path = "../../data/roots/closed/plugins.txt"
-	plugins, err := closure.New(path)
+	plugins, err := closure.New(closedPluginsPath)
 	if err != nil {
 		t.Fatal(err)
 	}
-	data, err := os.ReadFile(path)
+	data, err := os.ReadFile(closedPluginsPath)
 	if err != nil {
 		t.Fatal(err)
 	}

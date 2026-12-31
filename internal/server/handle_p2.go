@@ -17,22 +17,14 @@ type AdvisoriesMarshaler interface {
 
 func handleP2(store AdvisoriesMarshaler, filter filterMarshaler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		rawVendor := r.PathValue("vendor")
-		vendor := strings.ToLower(rawVendor)
-
-		rawFile := r.PathValue("file")
-		file := strings.ToLower(rawFile)
-		slug, ok := strings.CutSuffix(file, ".json")
-		metadata := packageFilter(w, filter, vendor, slug)
+		vendor := strings.ToLower(r.PathValue("vendor"))
+		slug, ok := strings.CutSuffix(strings.ToLower(r.PathValue("file")), ".json")
+		metadata := packageFilter(w, r, filter, vendor, slug)
 		if !ok || !composer.ValidNameSegment(vendor) || !composer.ValidNameSegment(slug) {
 			http.NotFound(w, r)
 			return
 		}
 
-		// Advisories accept mixed case. Filters match exact Composer names.
-		if rawVendor != vendor || rawFile != file {
-			metadata = nil
-		}
 		advisories, err := store.MarshalAdvisoriesFor(vendor, slug)
 		if errors.Is(err, fs.ErrNotExist) {
 			if len(metadata) == 0 {
@@ -51,13 +43,17 @@ func handleP2(store AdvisoriesMarshaler, filter filterMarshaler) http.HandlerFun
 	}
 }
 
-func packageFilter(w http.ResponseWriter, filter filterMarshaler, vendor, slug string) []byte {
+func packageFilter(w http.ResponseWriter, r *http.Request, filter filterMarshaler, vendor, slug string) []byte {
 	if filter == nil {
 		return nil
 	}
 	metadata, revalidate := filter.MarshalFilterFor(vendor, slug)
 	if revalidate {
 		w.Header().Set("Cache-Control", "no-cache")
+	}
+	// Advisories accept mixed case. Filters match exact Composer names.
+	if r.PathValue("vendor") != vendor || r.PathValue("file") != slug+".json" {
+		return nil
 	}
 	return metadata
 }
