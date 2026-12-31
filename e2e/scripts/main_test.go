@@ -3,9 +3,12 @@
 package main
 
 import (
+	"errors"
 	"fmt"
+	"io/fs"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -86,18 +89,40 @@ func serverURL(t *testing.T) string {
 		return url
 	}
 
-	dir := os.Getenv("ADVISORIES_DIR")
-	if dir == "" {
-		dir = "assets/advisories"
-	}
-	if !filepath.IsAbs(dir) {
-		dir = filepath.Join("..", "..", dir)
-	}
-	repo, err := advisory.NewRepo(dir)
-	if err != nil {
-		t.Fatal(err)
-	}
+	repo := localAdvisoryRepo(t, filepath.Join("..", ".."), os.Getenv("ADVISORIES_DIR"))
 	srv := httptest.NewServer(server.New(repo, time.Now().UTC()))
 	t.Cleanup(srv.Close)
 	return srv.URL
+}
+
+func localAdvisoryRepo(t *testing.T, root, dir string) *advisory.Repo {
+	t.Helper()
+
+	useDefault := dir == ""
+	if useDefault {
+		dir = filepath.Join("assets", "advisories")
+	}
+	if !filepath.IsAbs(dir) {
+		dir = filepath.Join(root, dir)
+	}
+
+	repo, err := advisory.NewRepo(dir)
+	if useDefault && errors.Is(err, fs.ErrNotExist) {
+		workspace := t.TempDir()
+		out := filepath.Join(workspace, "advisories")
+		//nolint:gosec // The command is fixed and the arguments are local fixture paths.
+		cmd := exec.CommandContext(t.Context(), "go", "run", "../../internal/advisory/gen",
+			"-data", filepath.Join(root, "data"),
+			"-out", out,
+			"-tmp", filepath.Join(workspace, "stage"),
+		)
+		if output, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("generating advisory snapshot: %v\n%s", err, output)
+		}
+		repo, err = advisory.NewRepo(out)
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	return repo
 }
