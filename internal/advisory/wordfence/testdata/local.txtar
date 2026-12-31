@@ -6,12 +6,7 @@ exec wordfence -data data -tmp staging
 
 requests 0
 
-! exists wordfence/core/prior.json
-! exists wordfence/plugins/another/prior.json
-! exists wordfence/plugins/prior/prior.json
-! exists wordfence/plugins/shared/prior.json
-! exists wordfence/themes/prior/prior.json
-! exists wordfence/themes/shared/prior.json
+cmpfiles data/wordfence golden/wordfence
 
 cmp data/wordfence/core/example.json golden/wordfence/core/example.json.golden
 cmp data/wordfence/plugins/another/example.json golden/wordfence/plugins/another/example.json.golden

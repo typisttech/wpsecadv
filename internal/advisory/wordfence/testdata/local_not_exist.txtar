@@ -1,5 +1,7 @@
 env WORDFENCE_FEED_FILE=not_exist.json
 
+remotefeed 500
+
 ! exec wordfence -data data -tmp staging
 
 requests 0

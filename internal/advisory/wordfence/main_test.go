@@ -2,13 +2,17 @@ package main
 
 import (
 	"io"
+	"io/fs"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strconv"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
 	"github.com/rogpeppe/go-internal/testscript"
 )
 
@@ -23,6 +27,7 @@ func TestScripts(t *testing.T) {
 		Dir:   "testdata",
 		Setup: setup,
 		Cmds: map[string]func(*testscript.TestScript, bool, []string){
+			"cmpfiles":   compareFiles,
 			"requests":   requests,
 			"remotefeed": remoteFeed,
 		},
@@ -79,4 +84,34 @@ func requests(ts *testscript.TestScript, neg bool, args []string) {
 	if got := count.Load(); strconv.Itoa(int(got)) != args[0] {
 		ts.Fatalf("HTTP requests = %d, want %s", got, args[0])
 	}
+}
+
+func compareFiles(ts *testscript.TestScript, neg bool, args []string) {
+	if neg || len(args) != 2 {
+		ts.Fatalf("usage: cmpfiles snapshot golden")
+	}
+
+	got := snapshotFiles(ts, args[0], "")
+	want := snapshotFiles(ts, args[1], ".golden")
+	if diff := cmp.Diff(want, got); diff != "" {
+		ts.Fatalf("snapshot files (-want +got):\n%s", diff)
+	}
+}
+
+func snapshotFiles(ts *testscript.TestScript, dir, suffix string) []string {
+	root, err := os.OpenRoot(ts.MkAbs(dir))
+	ts.Check(err)
+	defer root.Close()
+
+	var files []string
+	ts.Check(fs.WalkDir(root.FS(), ".", func(path string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if !entry.IsDir() {
+			files = append(files, strings.TrimSuffix(path, suffix))
+		}
+		return nil
+	}))
+	return files
 }
