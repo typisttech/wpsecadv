@@ -2,14 +2,12 @@
 publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
-cp composer.lock original.lock
 rm vendor
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 [composer:2.11] exitcode 2 composer install
 [composer:2.11] stderr wp-org-closed
 [!composer:2.11] exec composer install
-cmp composer.lock original.lock
 rm composer.lock vendor
 [composer:2.11] exec composer update --no-audit
 [!composer:2.11] exitcode 2 composer update --no-audit

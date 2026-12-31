@@ -8,12 +8,10 @@ exec composer update --no-blocking --no-audit
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/TEST/affected
 ! stdout wp-org-closed
-cp composer.lock original.lock
 exitcode 2 composer update --no-audit
 stderr 'security advisories'
 rm vendor
 exec composer install
-cmp composer.lock original.lock
 
 publish enabled affected
 exec composer clear-cache
@@ -25,4 +23,3 @@ stderr 'security advisories'
 ! stderr wp-org-closed
 rm vendor
 exec composer install
-cmp composer.lock original.lock

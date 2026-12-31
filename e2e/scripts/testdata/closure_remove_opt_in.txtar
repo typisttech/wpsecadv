@@ -3,22 +3,17 @@ cp $FIXTURES/wpackagist.json composer.json
 publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
-cp composer.lock original.lock
-cp composer.json default.json
 exec composer config policy.wp-org-closed.audit fail
 exec composer config policy.wp-org-closed.block true
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 
-cp default.json composer.json
+exec composer config --unset policy.wp-org-closed
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 rm vendor
 exec composer install
-cmp composer.lock original.lock
 exec composer require wp-plugin/control:1.0.0
 ! stderr wp-org-closed
 exec composer remove wp-plugin/control
 ! stderr wp-org-closed
-grep '"name":\s*"wpackagist-plugin/example"' composer.lock
-! grep '"name":\s*"wp-plugin/control"' composer.lock

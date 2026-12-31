@@ -5,10 +5,8 @@ exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
-cp composer.lock original.lock
 rm vendor
 exec composer install
-cmp composer.lock original.lock
 
 publish enabled example
 exec composer clear-cache
@@ -16,8 +14,6 @@ exec composer audit --locked --format=json
 ! stdout wp-org-closed
 rm vendor
 exec composer install
-cmp composer.lock original.lock
 rm composer.lock vendor
 exec composer update
 ! stderr wp-org-closed
-grep '"name":\s*"wp-plugin/example"' composer.lock

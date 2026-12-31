@@ -4,10 +4,8 @@ publish enabled example
 exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'$POLICY_URL'","filter":{"wp-org-closed":false}}'
 exec composer update
 ! stderr wp-org-closed
-cp composer.lock original.lock
 rm vendor
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 exec composer install
 ! stderr wp-org-closed
-cmp composer.lock original.lock

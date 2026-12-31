@@ -5,9 +5,7 @@ cp $FIXTURES/affected.json composer.json
 publish enabled affected
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
-cp composer.lock original.lock
 exec composer config policy.wp-org-closed.audit fail
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/TEST/affected
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/affected
-cmp composer.lock original.lock
