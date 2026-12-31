@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 )
 
 var (
@@ -57,9 +58,9 @@ func TestStatic(t *testing.T) {
 	}
 }
 
-func TestStatic_ClosedPolicy(t *testing.T) {
+func TestRepositoryFilter(t *testing.T) {
 	t.Parallel()
-	srv, _ := newTestServer()
+	srv := New(&stubStore{}, time.Time{}, testFilter{})
 	rec := httptest.NewRecorder()
 	srv.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/packages.json", http.NoBody))
 	var repo struct {
@@ -71,7 +72,7 @@ func TestStatic_ClosedPolicy(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &repo, json.MatchCaseInsensitiveNames(true)); err != nil {
 		t.Fatal(err)
 	}
-	if !repo.Filter.Metadata || !repo.Filter.Lists["wp-org-closed"].Enabled {
-		t.Fatal("repository does not advertise wp-org-closed metadata")
+	if !repo.Filter.Metadata || !repo.Filter.Lists["example-list"].Enabled {
+		t.Fatal("repository does not advertise example-list metadata")
 	}
 }

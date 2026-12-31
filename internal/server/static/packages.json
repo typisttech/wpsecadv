@@ -6,12 +6,6 @@
   "security-advisories": {
     "metadata": true
   },
-  "filter": {
-    "metadata": true,
-    "lists": {
-      "wp-org-closed": { "enabled": true }
-    }
-  },
   "infos": [
     {
       "versions": "*",

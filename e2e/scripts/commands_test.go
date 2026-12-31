@@ -13,6 +13,7 @@ import (
 
 	"github.com/rogpeppe/go-internal/testscript"
 	"github.com/typisttech/wpsecadv/internal/advisory"
+	"github.com/typisttech/wpsecadv/internal/closure"
 	"github.com/typisttech/wpsecadv/internal/server"
 )
 
@@ -35,7 +36,7 @@ func publish(ts *testscript.TestScript, neg bool, args []string) {
 				w.Write(manifest)
 			})
 		}
-		closed := make(map[string]bool)
+		closed := make(closure.Filter)
 		for _, slug := range slugs {
 			closed[slug] = true
 		}

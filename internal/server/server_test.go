@@ -36,3 +36,18 @@ func newTestServerWithStore(store AdvisoriesMarshaler) (http.Handler, time.Time)
 
 	return New(store, modTime, nil), modTime
 }
+
+type testFilter struct{}
+
+func (testFilter) MarshalFilter() []byte {
+	return []byte(`{"metadata":true,"lists":{"example-list":{"enabled":true}}}`)
+}
+
+func (testFilter) CoversVendor(vendor string) bool { return vendor == "example" }
+
+func (testFilter) MarshalFilterFor(vendor, slug string) []byte {
+	if vendor != "example" || slug != "listed" {
+		return nil
+	}
+	return []byte(`{"example-list":[{"constraint":"*","id":"example/1"}]}`)
+}

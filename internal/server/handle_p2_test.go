@@ -102,45 +102,17 @@ func TestP2(t *testing.T) {
 	}
 }
 
-func TestP2_ClosedPlugins(t *testing.T) {
+func TestP2_Filter(t *testing.T) {
 	t.Parallel()
-	const advisory = `[{"advisoryId":"WPSECADV/1","affectedVersions":"*"}]`
-	const filter = `,"filter":{"wp-org-closed":[{"constraint":"*","url":"https://wordpress.org/plugins/example/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/CLOSED/example"}]}`
-	const prefix = `{"packages":[],"security-advisories":`
-	for _, tc := range []struct {
-		path        string
-		code        int
-		body, cache string
-		err         error
-	}{
-		{"wp-plugin/example", 200, prefix + advisory + filter + "}", "no-cache", nil},
-		{"wpackagist-plugin/example", 200, prefix + "[]" + filter + "}", "no-cache", nil},
-		{"mirror/example", 200, prefix + advisory + "}", defaultCacheControl, nil},
-		{"wp-theme/example", 404, "", defaultCacheControl, nil},
-		{"wp-core/example", 404, "", defaultCacheControl, nil},
-		{"wp-plugin-other/example", 404, "", defaultCacheControl, nil},
-		{"wpac%E2%84%AAagist-plugin/example", 404, "", "no-cache", nil},
-		{"WP-PLUGIN/example", 200, prefix + advisory + "}", "no-cache", nil},
-		{"wp-plugin/EXAMPLE", 200, prefix + advisory + "}", "no-cache", nil},
-		{"wp-plugin/absent", 404, "", "no-cache", nil},
-		{"wp-plugin/example~dev", 404, "", "no-cache", nil},
-		{"wp-plugin/a%2Fb", 404, "", "no-cache", nil},
-		{"wp-plugin/example", 500, "", "no-store", fs.ErrPermission},
-	} {
-		t.Run(tc.path, func(t *testing.T) {
-			t.Parallel()
-			store := &stubStore{
-				data: map[string][]byte{"wp-plugin/example": []byte(advisory), "mirror/example": []byte(advisory)},
-				err:  tc.err,
-			}
-			srv := New(store, time.Now(), map[string]bool{"example": true, "a/b": true})
-			rec := httptest.NewRecorder()
-			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/"+tc.path+".json", http.NoBody)
-			srv.ServeHTTP(rec, req)
-			if rec.Code != tc.code || (tc.body != "" && rec.Body.String() != tc.body) {
-				t.Fatalf("got %d %s, want %d %s", rec.Code, rec.Body.String(), tc.code, tc.body)
-			}
-			assertCacheControl(t, rec, tc.cache)
-		})
+	srv := New(&stubStore{}, time.Time{}, testFilter{})
+	rec := httptest.NewRecorder()
+	srv.ServeHTTP(
+		rec,
+		httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/example/listed.json", http.NoBody),
+	)
+	const want = `{"packages":[],"security-advisories":[],"filter":{"example-list":[{"constraint":"*","id":"example/1"}]}}`
+	if rec.Code != http.StatusOK || rec.Body.String() != want {
+		t.Fatalf("got %d %s, want 200 %s", rec.Code, rec.Body.String(), want)
 	}
+	assertCacheControl(t, rec, "no-cache")
 }

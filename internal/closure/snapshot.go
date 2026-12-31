@@ -37,12 +37,12 @@ type Observation struct {
 }
 
 // Load validates the snapshot embedded at build time.
-func Load() (map[string]bool, error) {
+func Load() (Filter, error) {
 	s, err := Parse(embedded)
 	if err != nil {
 		return nil, err
 	}
-	closed := make(map[string]bool, len(s.Closed))
+	closed := make(Filter, len(s.Closed))
 	for slug := range s.Closed {
 		closed[slug] = true
 	}
