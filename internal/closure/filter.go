@@ -14,9 +14,7 @@ type filter struct {
 }
 
 // New loads one plugin slug per line from path.
-//
-//revive:disable-next-line:unexported-return Callers only need MarshalFilterFor.
-func New(path string) (*filter, error) {
+func New(path string) (*filter, error) { //nolint:revive // Callers only need MarshalFilterFor.
 	root, err := os.OpenRoot(filepath.Dir(path))
 	if err != nil {
 		return nil, fmt.Errorf("open directory: %w", err)
