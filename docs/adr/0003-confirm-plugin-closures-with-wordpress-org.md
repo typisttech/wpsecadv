@@ -2,6 +2,14 @@
 
 Roots includes inactive plugins that WordPress.org cannot find. We use Roots for discovery and require a matching WordPress.org closure response before listing a plugin. Only a matching open response retires the entry, even if Roots drops the slug.
 
+The project maintainer approved use of the public Roots and WordPress.org APIs for [issue #770](https://github.com/typisttech/wpsecadv/issues/770). We publish the confirmed facts and credit both sources. We do not redistribute the raw inventory or claim a separate license grant from either provider.
+
+## Generation and testing
+
+We follow the `internal/packagist` layout. The `internal/closure` package owns its generator under `gen`. A single JSON snapshot keeps the observations and coverage counts together during publication.
+
+Composer policy cases belong in `e2e/scripts/testdata/*.txtar` and run in the existing end-to-end job. They check what Composer reports, installs, and blocks, including the effect on an existing lockfile.
+
 ## Consequences
 
 A temporary outage can prolong a block after a plugin reopens. We keep the last verification time so operators can identify stale entries. Expiring entries on a timer would also lift blocks on plugins that remain closed.

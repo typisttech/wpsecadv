@@ -1,8 +1,8 @@
 # Check a lockfile for closed WordPress plugins
 
-The initial snapshot is empty. The public repository cannot report closures until the maintainers confirm the upstream terms and publish the first snapshot. Check the [snapshot and refresh rules](closure-data.md) before you rely on this policy.
-
 Use Composer 2.10 or later with [WP Sec Adv configured as a repository](../README.md#quick-start). You can audit an existing `composer.lock` without a Composer plugin. The policy covers `wp-plugin/*` and `wpackagist-plugin/*` at every version.
+
+Check the [coverage and refresh interval](closure-data.md#freshness) before you block installations. A reopened plugin can remain on the list until the next successful check and deployment.
 
 ## Report closures
 

@@ -518,7 +518,7 @@ use it only if you intend to bypass those other policies as well.
 ## Closed plugins
 
 Composer 2.10 and later can [report or block closed WordPress plugins](docs/closed-plugins.md) after you opt in.
-The initial snapshot is empty pending review of upstream data terms.
+The [daily refresh](docs/closure-data.md) checks plugin status with WordPress.org.
 
 ## Package Resolving
 

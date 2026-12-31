@@ -1,4 +1,3 @@
-// Package closure stores WordPress.org plugin closure observations.
 package closure
 
 import (

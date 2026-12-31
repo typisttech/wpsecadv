@@ -70,46 +70,11 @@ jobs:
     with:
       url: '' # Leave blank to boot a local server for testing
 
-  composer-policy:
-    name: Composer policy (${{ matrix.version }})
-    permissions:
-      contents: read
-    runs-on: ubuntu-26.04
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - version: '2.9.8'
-            sha256: 59b2c50e10cafa0d8efc19ede9a326d782f096c674a26baf98cf042ce23de890
-          - version: '2.10.3'
-            sha256: 7a2d379d5b8ffdaa028580ef26494c36d2feef4b178d3dd1473a4dbc5e17c8d6
-          - version: '2.11.4'
-            sha256: 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: 'go.mod'
-      - run: |
-          composer_path="${RUNNER_TEMP}/composer-policy"
-          curl --fail --silent --show-error --location --output "${composer_path}" \
-            "https://getcomposer.org/download/${COMPOSER_VERSION}/composer.phar"
-          printf '%s  %s\n' "${COMPOSER_SHA256}" "${composer_path}" | sha256sum --check
-          chmod +x "${composer_path}"
-          echo "TEST_COMPOSER=${composer_path}" >> "${GITHUB_ENV}"
-        env:
-          COMPOSER_VERSION: ${{ matrix.version }}
-          COMPOSER_SHA256: ${{ matrix.sha256 }}
-      - run: go test -tags=e2epolicy -count=1 -shuffle=on ./e2e/policy/...
-
   build-and-push:
     if: github.event_name == 'push' && github.ref_name == 'main'
     needs:
       - test
       - e2e
-      - composer-policy
     permissions:
       contents: read
       # For docker/build-push-action

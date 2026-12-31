@@ -6,7 +6,7 @@ The [snapshot](../internal/closure/snapshot.json) records the inventory URL, the
 
 [Roots WP Packages](https://wp-packages.org/docs#api-closed-packages) supplies inactive plugin slugs. Its inventory can omit historical, deleted, or undiscovered plugins. We also check every previously confirmed slug. We discard duplicate names and exclude names that Composer cannot use.
 
-The [WordPress.org Plugins API v1.2](https://api.wordpress.org/plugins/info/1.2/) supplies the status. We verified the bulk response on 31 December 2026. A request for 100 slugs returned a map with 99 closed plugins and one generic missing result.
+The [WordPress.org Plugins API v1.2](https://api.wordpress.org/plugins/info/1.2/) supplies the status. Its bulk endpoint returns results by slug. We publish verified closure observations and aggregate counts. We do not republish the Roots inventory or the full WordPress.org responses.
 
 | Result for the requested slug | Effect |
 | --- | --- |
@@ -18,9 +18,9 @@ The snapshot counts distinct candidates, unknown results, and excluded inventory
 
 ## Refresh and deployment
 
-The upstream documentation does not establish redistribution rights for the inventory or API data. Before public rollout, confirm permitted request volume, redistribution, and attribution with both providers. The repository variable `WP_ORG_CLOSURES_APPROVED=true` enables the **Update closed plugins** workflow after that review. This control governs publication. Each consumer still chooses whether to [enable the policy](closed-plugins.md).
+The **Update closed plugins** workflow runs daily at 04:19 UTC. It opens a pull request for the new snapshot. Each consumer chooses whether to [enable the policy](closed-plugins.md).
 
-The workflow runs daily at 04:19 UTC and opens a separate snapshot pull request. Self-hosters can run `go run ./cmd/closures` at the repository root after they confirm the terms. The command requests one inventory and checks up to 100 slugs per request, one batch at a time. It waits one second between batches. Requests time out after 30 seconds. Transport failures, HTTP 429, and server errors allow two retries with exponential backoff and jitter. The client respects `Retry-After`.
+Self-hosters can use the committed snapshot or run `mise run gen:closures` at the repository root. The command requests one inventory and checks up to 100 slugs per request, one batch at a time. It waits one second between batches. Requests time out after 30 seconds. Transport failures, HTTP 429, and server errors allow two retries with exponential backoff and jitter. The client respects `Retry-After`.
 
 An empty inventory, a failed batch request, malformed batch JSON, or a run with no conclusive answers leaves the previous file intact. The generator validates the replacement before an atomic rename. See [why we retain observations](adr/0003-confirm-plugin-closures-with-wordpress-org.md).
 

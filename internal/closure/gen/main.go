@@ -1,4 +1,4 @@
-// Command closures refreshes the closure snapshot for the next build.
+// Command gen refreshes the closure snapshot for the next build.
 package main
 
 import (
@@ -25,36 +25,26 @@ import (
 const filename = "snapshot.json"
 
 func main() {
-	if err := run(); err != nil {
+	client := &http.Client{Timeout: 30 * time.Second}
+	if err := run(context.Background(), client, closure.Inventory, closure.Source); err != nil {
 		log.Fatalf("refresh closures: %q", err)
 	}
 }
 
-func run() error {
-	const dir = "internal/closure"
-	unlock, err := lockedfile.MutexAt(dir + ".lock").Lock()
+func run(ctx context.Context, client *http.Client, inventory, source string) error {
+	unlock, err := lockedfile.MutexAt("../closure.lock").Lock()
 	if err != nil {
 		return fmt.Errorf("lock closures: %w", err)
 	}
 	defer unlock()
-	root, err := os.OpenRoot(dir)
+	root, err := os.OpenRoot(".")
 	if err != nil {
 		return fmt.Errorf("open closures: %w", err)
 	}
 	defer root.Close()
-	ctx, cancel := context.WithTimeout(context.Background(), time.Hour)
+	ctx, cancel := context.WithTimeout(ctx, time.Hour)
 	defer cancel()
-	return refresh(
-		ctx,
-		root,
-		&http.Client{Timeout: 30 * time.Second},
-		closure.Inventory,
-		closure.Source,
-		time.Now().UTC().Truncate(time.Second),
-	)
-}
-
-func refresh(ctx context.Context, root *os.Root, client *http.Client, inventory, source string, now time.Time) error {
+	now := time.Now().UTC().Truncate(time.Second)
 	data, err := root.ReadFile(filename)
 	if err != nil {
 		return fmt.Errorf("read previous snapshot: %w", err)
