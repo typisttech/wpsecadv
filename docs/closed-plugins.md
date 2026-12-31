@@ -1,6 +1,6 @@
 # Check a lockfile for closed WordPress plugins
 
-WP Sec Adv advertises the `wp-org-closed` list by default. Composer reports or blocks closed plugins only when your project opts in through `config.policy.wp-org-closed`. Adding the repository alone leaves your existing checks unchanged.
+WP Sec Adv advertises the `wp-org-closed` list by default. Composer reports or blocks closed plugins only when your project opts in through `config.policy.wp-org-closed`.
 
 ## Configure a project
 
