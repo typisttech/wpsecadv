@@ -31,7 +31,7 @@ func TestPluginMetadata(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := server.New(repo, time.Now(), closure.NewFilter([]string{"example", "affected", "broken"}))
+	handler := server.New(repo, time.Now(), closure.Filter{"example": true, "affected": true, "broken": true})
 	const cacheable = "public, max-age=43200, stale-while-revalidate=3600"
 	const advisoryOnly = `{"packages":[],"security-advisories":` + advisoryJSON + `}`
 	for _, tc := range []struct {

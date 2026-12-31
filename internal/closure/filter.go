@@ -6,20 +6,16 @@ import (
 	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
-// Filter lists closed plugin slugs from Roots WP Packages.
+// Filter maps closed plugin slugs to true.
 type Filter map[string]bool
 
 // ClosedPlugins returns the Roots list compiled into this build.
 func ClosedPlugins() Filter {
-	return NewFilter(strings.Fields(closedSlugs))
-}
-
-func NewFilter(slugs []string) Filter {
-	filter := make(Filter, len(slugs))
-	for _, slug := range slugs {
-		filter[slug] = true
+	f := make(Filter)
+	for slug := range strings.FieldsSeq(closedSlugs) {
+		f[slug] = true
 	}
-	return filter
+	return f
 }
 
 const listName = "wp-org-closed"

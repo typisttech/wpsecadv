@@ -32,7 +32,11 @@ func publish(ts *testscript.TestScript, neg bool, args []string) {
 		}
 		var filter server.Filter
 		if len(slugs) > 0 {
-			filter = closure.NewFilter(slugs)
+			closed := make(closure.Filter, len(slugs))
+			for _, slug := range slugs {
+				closed[slug] = true
+			}
+			filter = closed
 		}
 		handler := server.New(repo, time.Now(), filter)
 		active.Store(&handler)

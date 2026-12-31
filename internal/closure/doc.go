@@ -1,4 +1,4 @@
-// Package closure lists plugins Roots WP Packages lists as closed.
+// Package closure exposes the Roots WP Packages closed list to Composer.
 package closure
 
 //go:generate go run ./gen
