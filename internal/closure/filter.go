@@ -9,13 +9,14 @@ import (
 	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
-// Filter holds the closed plugin slugs loaded at startup.
-type Filter struct {
+type filter struct {
 	closed map[string]bool
 }
 
 // New loads one plugin slug per line from path.
-func New(path string) (*Filter, error) {
+//
+//revive:disable-next-line:unexported-return Callers only need MarshalFilterFor.
+func New(path string) (*filter, error) {
 	root, err := os.OpenRoot(filepath.Dir(path))
 	if err != nil {
 		return nil, fmt.Errorf("open directory: %w", err)
@@ -33,10 +34,10 @@ func New(path string) (*Filter, error) {
 		}
 		closed[slug] = true
 	}
-	return &Filter{closed: closed}, nil
+	return &filter{closed: closed}, nil
 }
 
-func (f *Filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
+func (f *filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
 	if vendor != "wp-plugin" && vendor != "wpackagist-plugin" {
 		return nil, false
 	}
