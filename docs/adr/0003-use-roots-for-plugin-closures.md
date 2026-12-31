@@ -1,14 +1,10 @@
-# Confirm plugin closures with WordPress.org
+# Use Roots WP Packages for plugin closures
 
-Roots lists inactive plugins that WordPress.org sometimes cannot find. Blocking every slug from Roots would therefore block packages whose status we cannot confirm.
+For [issue #770](https://github.com/typisttech/wpsecadv/issues/770), the maintainer chose [Roots WP Packages](../closure-data.md#sources-and-coverage) as the sole source of closed plugins. One request supplies the entire list. We do not query WordPress.org or reconcile the response with earlier runs.
 
-## Which plugins to list
+We accept that Roots can list a plugin that WordPress.org still serves or cannot find. A missing slug also drops out on the next successful refresh, even if Roots omitted it by mistake. Composer names Roots in the finding and links to the plugin page for users to investigate.
 
-We use the public [Roots and WordPress.org APIs](../closure-data.md#sources-and-coverage) with the maintainer’s approval for [issue #770](https://github.com/typisttech/wpsecadv/issues/770). Roots supplies candidates. Only a matching WordPress.org response can add or remove a plugin.
-
-We recheck listed plugins even if Roots drops them. Inconclusive replies leave the list unchanged. This can prolong a block after a plugin reopens, but a temporary outage cannot lift a block.
-
-The generator follows the `internal/packagist` layout. It publishes only [the sorted slugs](../../internal/closure/closed_gen.go) in one rename. We chose a single Go constant to keep the lookup and the input to the next refresh together. We omit per-plugin history, closure reasons, and the raw upstream responses. Operators must check WordPress.org for a plugin’s current status.
+The generator follows the `internal/packagist` layout. It publishes only [the sorted slugs](../../internal/closure/closed_gen.go) as a Go constant. We keep no per-plugin history or raw responses.
 
 ## What Composer sees
 

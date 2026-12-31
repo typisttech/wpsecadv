@@ -2,7 +2,7 @@
 
 Use Composer 2.10 or later with [WP Sec Adv configured as a repository](../README.md#quick-start). You can audit an existing `composer.lock` without a Composer plugin. The policy covers `wp-plugin/*` and `wpackagist-plugin/*` at every version.
 
-Check the [coverage and refresh interval](closure-data.md#freshness) before you block installations. A reopened plugin can remain on the list until the next successful check and deployment.
+The policy follows the [Roots WP Packages closed list](closure-data.md#sources-and-coverage). Roots may still list a plugin that is available on WordPress.org. Check [how often the list updates](closure-data.md#freshness) before you block installations.
 
 ## Report closures
 
@@ -22,7 +22,7 @@ Check the [coverage and refresh interval](closure-data.md#freshness) before you 
 	```
 
 2. Run `composer audit --locked`. For machine-readable results, run `composer audit --locked --format=json` and inspect `filter` by package name.
-3. Check the linked WordPress.org page before you act. A closure can be temporary. WordPress.org also reports disabled plugins as closed, even when they still receive updates.
+3. Check the linked WordPress.org page before you act. If the page is unavailable, check with the maintainer.
 
 Composer reports the same finding ID, `WPSECADV/WPORG/CLOSED/PLUGIN/<slug>`, for both plugin vendors and all versions of the plugin.
 

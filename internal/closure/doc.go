@@ -1,4 +1,4 @@
-// Package closure lists plugins WordPress.org reports as closed.
+// Package closure lists plugins Roots WP Packages lists as closed.
 package closure
 
 //go:generate go run ./gen

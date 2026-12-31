@@ -91,7 +91,7 @@ func withClosure(slug, advisories string) string {
 			"id": "WPSECADV/WPORG/CLOSED/PLUGIN/` + slug + `",
 			"constraint": "*",
 			"url": "https://wordpress.org/plugins/` + slug + `/",
-			"reason": "WordPress.org reports this plugin closed"
+			"reason": "Roots WP Packages lists this plugin as closed"
 		}]}
 	}`
 }

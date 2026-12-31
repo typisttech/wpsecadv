@@ -6,10 +6,10 @@ import (
 	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
-// Filter lists confirmed closures by WordPress.org plugin slug.
+// Filter lists closed plugin slugs from Roots WP Packages.
 type Filter map[string]bool
 
-// ClosedPlugins returns the verified list compiled into this build.
+// ClosedPlugins returns the Roots list compiled into this build.
 func ClosedPlugins() Filter {
 	return NewFilter(strings.Fields(closedSlugs))
 }
@@ -38,5 +38,5 @@ func (f Filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
 	}
 	// ValidNameSegment restricts slugs to JSON and URL safe ASCII.
 	return []byte(`{"` + listName + `":[{"constraint":"*","url":"https://wordpress.org/plugins/` + slug +
-		`/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/WPORG/CLOSED/PLUGIN/` + slug + `"}]}`), true
+		`/","reason":"Roots WP Packages lists this plugin as closed","id":"WPSECADV/WPORG/CLOSED/PLUGIN/` + slug + `"}]}`), true
 }

@@ -15,7 +15,7 @@ cache-mode: none
 
 jobs:
   update-closures:
-    timeout-minutes: 70
+    timeout-minutes: 10
     permissions:
       contents: read
     cache-mode: none
@@ -36,6 +36,6 @@ jobs:
           client-id: ${{ vars.TASTENDRUCK_CLIENT_ID }}
           private-key: ${{ secrets.TASTENDRUCK_PRIVATE_KEY }}
           branch: "tastendruck/github_actions/closures/${{ github.ref_name }}"
-          title: ":robot: Sync WordPress.org plugin closures"
+          title: ":robot: Sync closed plugins from Roots WP Packages"
           labels: go-generate
           add-paths: internal/closure/closed_gen.go

@@ -6,8 +6,18 @@ advisories. From the repository root, exclude both directories by default.
 ```sh
 git status --short -- . ':!data' ':!assets'
 git diff --stat -- . ':!data' ':!assets'
-rg -g '!/data/**' -g '!/assets/**' 'pattern'
+rg -g '!/data/**' -g '!/assets/**' -g '!/internal/closure/closed_gen.go' 'pattern'
 ```
+
+## Closed plugin list
+
+Keep the large generated slug list out of agent context. Do not open, print,
+or manually edit `internal/closure/closed_gen.go`. Exclude it from searches
+and patch output. Use `git diff --stat`, checksums, and test results for review.
+
+Run `go generate ./internal/closure` to refresh the list from Roots WP Packages
+and `go test ./internal/closure` to check the result. Do not query WordPress.org
+to verify the list. See [closure data](docs/closure-data.md).
 
 ## Advisory generation
 

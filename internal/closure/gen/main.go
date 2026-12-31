@@ -10,24 +10,18 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"maps"
 	"net/http"
-	"net/url"
 	"os"
 	"slices"
-	"strings"
 	"text/template"
 	"time"
 
-	"github.com/rogpeppe/go-internal/lockedfile"
 	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
 const (
 	dst          = "closed_gen.go"
-	batchSize    = 100
 	inventoryURL = "https://wp-packages.org/api/packages/wp-plugin/closed"
-	pluginsURL   = "https://api.wordpress.org/plugins/info/1.2/"
 )
 
 //go:embed closed.tmpl
@@ -39,113 +33,49 @@ func main() {
 	if len(os.Args) != 1 {
 		log.Fatal("usage: go run ./gen")
 	}
+	if err := run(context.Background()); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run(ctx context.Context) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, inventoryURL, http.NoBody)
+	if err != nil {
+		return fmt.Errorf("prepare Roots request: %w", err)
+	}
 	client := &http.Client{Timeout: 30 * time.Second}
-	if err := run(context.Background(), client); err != nil {
-		log.Fatalf("refresh closures: %q", err)
+	resp, err := client.Do(req)
+	if err != nil {
+		return fmt.Errorf("fetch Roots closed plugins: %w", err)
 	}
-}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return fmt.Errorf("fetch Roots closed plugins: HTTP %d", resp.StatusCode)
+	}
 
-func run(ctx context.Context, client *http.Client) error {
-	unlock, err := lockedfile.MutexAt("../closure.lock").Lock()
-	if err != nil {
-		return fmt.Errorf("lock closures: %w", err)
-	}
-	defer unlock()
-	root, err := os.OpenRoot(".")
-	if err != nil {
-		return fmt.Errorf("open closures: %w", err)
-	}
-	defer root.Close()
-	ctx, cancel := context.WithTimeout(ctx, time.Hour)
-	defer cancel()
-	closed, err := previousList(root)
-	if err != nil {
-		return err
-	}
-	slugs, err := candidates(ctx, client, closed)
-	if err != nil {
-		return err
-	}
-	unknown := 0
-	for batch := range slices.Chunk(slugs, batchSize) {
-		if batch[0] != slugs[0] {
-			if err := wait(ctx, time.Second); err != nil {
-				return err
-			}
-		}
-		query := url.Values{
-			"action":                    {"plugin_information"},
-			"request[slugs]":            {strings.Join(batch, ",")},
-			"request[fields][sections]": {"0"},
-		}
-		body, status, err := fetch(ctx, client, pluginsURL+"?"+query.Encode(), true)
-		if err != nil {
-			return err
-		}
-		n, err := observe(closed, batch, body, status)
-		if err != nil {
-			return err
-		}
-		unknown += n
-	}
-	if unknown == len(slugs) {
-		return errors.New("no conclusive WordPress.org responses")
-	}
-	if err := ctx.Err(); err != nil {
-		return fmt.Errorf("before publication: %w", err)
-	}
-	log.Printf("%d candidates, %d closed, %d unknown", len(slugs), len(closed), unknown)
-	return publish(root, closed)
-}
-
-// Read the latest list after acquiring the refresh lock.
-func previousList(root *os.Root) (map[string]bool, error) {
-	data, err := root.ReadFile(dst)
-	if err != nil {
-		return nil, fmt.Errorf("read %s: %w", dst, err)
-	}
-	parts := strings.Split(string(data), "`")
-	if len(parts) != 3 {
-		return nil, fmt.Errorf("invalid slug list in %s", dst)
-	}
-	closed := make(map[string]bool)
-	for slug := range strings.FieldsSeq(parts[1]) {
-		if !composer.ValidNameSegment(slug) {
-			return nil, fmt.Errorf("invalid slug %q in %s", slug, dst)
-		}
-		closed[slug] = true
-	}
-	return closed, nil
-}
-
-func candidates(ctx context.Context, client *http.Client, closed map[string]bool) ([]string, error) {
-	data, _, err := fetch(ctx, client, inventoryURL, false)
-	if err != nil {
-		return nil, err
-	}
 	var slugs []string
-	if err := json.Unmarshal(data, &slugs); err != nil {
-		return nil, fmt.Errorf("decode inventory: %w", err)
+	if err := json.UnmarshalRead(resp.Body, &slugs); err != nil {
+		return fmt.Errorf("decode Roots closed plugins: %w", err)
 	}
-	unique := make(map[string]bool, len(slugs))
-	for _, slug := range slugs {
-		if !composer.ValidNameSegment(slug) {
-			continue
-		}
-		unique[slug] = true
+	slugs = slices.DeleteFunc(slugs, func(slug string) bool {
+		return !composer.ValidNameSegment(slug)
+	})
+	if len(slugs) == 0 {
+		return errors.New("Roots returned no valid plugin slugs")
 	}
-	if len(unique) == 0 {
-		return nil, errors.New("empty or invalid inventory")
-	}
-	maps.Copy(unique, closed)
-	return slices.Sorted(maps.Keys(unique)), nil
-}
+	slices.Sort(slugs)
+	slugs = slices.Compact(slugs)
+	log.Printf("Generating %s with %d closed plugins", dst, len(slugs))
 
-func publish(root *os.Root, closed map[string]bool) error {
 	var buf bytes.Buffer
-	if err := tmpl.Execute(&buf, slices.Sorted(maps.Keys(closed))); err != nil {
+	if err := tmpl.Execute(&buf, slugs); err != nil {
 		return fmt.Errorf("generate %s: %w", dst, err)
 	}
+	root, err := os.OpenRoot(".")
+	if err != nil {
+		return fmt.Errorf("open closure directory: %w", err)
+	}
+	defer root.Close()
 	stage := dst + "." + rand.Text() + ".tmp"
 	defer root.Remove(stage)
 	if err := root.WriteFile(stage, buf.Bytes(), 0o600); err != nil {
