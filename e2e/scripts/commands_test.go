@@ -35,7 +35,7 @@ func publish(ts *testscript.TestScript, neg bool, args []string) {
 			// Serve the pre-upgrade manifest until the script publishes closures.
 			mux := http.NewServeMux()
 			mux.HandleFunc("GET /packages.json", func(w http.ResponseWriter, r *http.Request) {
-				http.ServeFile(w, r, "testdata/closure/packages.json")
+				http.ServeFile(w, r, "testdata/closure/pre-upgrade-packages.json")
 			})
 			mux.Handle("/", server.New(repo, time.Now(), nil))
 			handler = mux

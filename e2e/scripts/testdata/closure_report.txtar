@@ -8,6 +8,7 @@ exec composer config policy.wp-org-closed.block false
 exec composer config policy.wp-org-closed.audit report
 exec composer audit --locked --format=json
 stdout '"listName":\s*"wp-org-closed"'
+stdout '"reason":\s*"Roots WP Packages lists this plugin as closed"'
 stdout '"packageName":\s*"wpackagist-plugin/example"'
 stdout '"id":\s*"WPSECADV/WPORG/CLOSED/PLUGIN/example"'
 stdout '"advisories":\s*\[\]'
