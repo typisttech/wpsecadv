@@ -13,8 +13,7 @@ cmp composer.lock original.lock
 
 cd affected
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
-[composer:2.10] exec composer update --no-blocking --no-audit
-[!composer:2.10] exec composer update --no-security-blocking --no-audit
+exec composer update --no-blocking --no-audit
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/TEST/affected
 cp stdout before.json
@@ -49,7 +48,6 @@ stderr 'security advisories'
 rm vendor
 exec composer install
 cmp composer.lock original.lock
-[!composer:2.10] stop
 
 # The same locked package can have independent advisory and closure findings.
 exec composer config policy.wp-org-closed.audit fail

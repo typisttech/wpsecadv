@@ -58,12 +58,9 @@ func TestE2E(t *testing.T) {
 	tests := []struct {
 		name            string
 		composerVersion string
-		filter          string
 	}{
-		{"composer_2.11", "2.11", ""},
-		{"composer_2.10", "2.10", ""},
-		// Only the upgrade case supports clients without custom policies.
-		{"composer_2.9", "2.9", "^TestScripts$/^closure_upgrade$"},
+		{"composer_2.11", "2.11"},
+		{"composer_2.10", "2.10"},
 	}
 
 	for _, tt := range tests {
@@ -101,7 +98,7 @@ func TestE2E(t *testing.T) {
 				t.Fatalf("failed to start scripts container: %v", err)
 			}
 
-			cmd := []string{"/app/scripts.test", "-test.run=" + tt.filter}
+			cmd := []string{"/app/scripts.test"}
 			if testing.Verbose() {
 				cmd = append(cmd, "-test.v")
 			}

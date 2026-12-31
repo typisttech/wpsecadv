@@ -1,4 +1,3 @@
-[!composer:2.10] skip 'Custom policies require Composer 2.10'
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
 mkdir advisories
 publish example
