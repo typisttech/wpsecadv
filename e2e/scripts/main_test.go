@@ -4,20 +4,22 @@ package main
 
 import (
 	"fmt"
+	"net/http/httptest"
 	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/rogpeppe/go-internal/testscript"
+	"github.com/typisttech/wpsecadv/internal/advisory"
+	"github.com/typisttech/wpsecadv/internal/server"
 	"golang.org/x/mod/semver"
 )
 
 func TestScripts(t *testing.T) {
-	srvURL := os.Getenv("WPSECADV_SERVER_URL")
-	if srvURL == "" {
-		t.Fatal("WPSECADV_SERVER_URL environment variable is not set")
-	}
+	srvURL := serverURL(t)
 	t.Logf("server URL: %q", srvURL)
 
 	var us bool
@@ -75,4 +77,27 @@ func TestScripts(t *testing.T) {
 			return semver.Compare(cur, targ) >= 0, nil
 		},
 	})
+}
+
+func serverURL(t *testing.T) string {
+	t.Helper()
+
+	if url := os.Getenv("WPSECADV_SERVER_URL"); url != "" {
+		return url
+	}
+
+	dir := os.Getenv("ADVISORIES_DIR")
+	if dir == "" {
+		dir = "assets/advisories"
+	}
+	if !filepath.IsAbs(dir) {
+		dir = filepath.Join("..", "..", dir)
+	}
+	repo, err := advisory.NewRepo(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(server.New(repo, time.Now().UTC()))
+	t.Cleanup(srv.Close)
+	return srv.URL
 }
