@@ -1,6 +1,6 @@
 # A package exception can allow installation while retaining the audit finding.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-enable-closures
+manifest --enable-closures
 exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer config --json policy.wp-org-closed.ignore '{"wp-plugin/scroll-watcher":{"on-audit":false,"reason":"Reviewed"}}'
 exec composer update --no-install --no-audit

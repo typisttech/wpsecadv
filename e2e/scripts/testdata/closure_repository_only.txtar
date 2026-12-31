@@ -1,6 +1,6 @@
 # A repository cannot opt the project in.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-enable-closures
+manifest --enable-closures
 exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'file://$WORK'","filter":{"wp-org-closed":true}}'
 exec composer update --no-install
 ! stderr wp-org-closed

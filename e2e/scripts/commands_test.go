@@ -16,10 +16,10 @@ import (
 	"github.com/rogpeppe/go-internal/testscript"
 )
 
-// Enable discovery locally and fetch package metadata from the real server.
-func enableClosures(ts *testscript.TestScript, neg bool, args []string) {
-	if neg || len(args) != 0 {
-		ts.Fatalf("usage: enable-closures")
+// Keep the repository URL stable when enabling the list during an upgrade.
+func manifest(ts *testscript.TestScript, neg bool, args []string) {
+	if neg || len(args) > 1 || (len(args) == 1 && args[0] != "--enable-closures") {
+		ts.Fatalf("usage: manifest [--enable-closures]")
 	}
 	base := strings.TrimRight(ts.Getenv("WPSECADV_SERVER_URL"), "/")
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
@@ -41,7 +41,9 @@ func enableClosures(ts *testscript.TestScript, neg bool, args []string) {
 	if list == nil || !strings.HasPrefix(metadata, "/") {
 		ts.Fatalf("expected wp-org-closed and a metadata path in packages.json")
 	}
-	list["enabled"] = true
+	if len(args) == 1 {
+		list["enabled"] = true
+	}
 	manifest["metadata-url"] = base + metadata
 	data, err := json.Marshal(manifest)
 	ts.Check(err)

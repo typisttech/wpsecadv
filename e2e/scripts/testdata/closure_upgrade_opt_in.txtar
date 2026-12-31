@@ -1,10 +1,11 @@
 # Opting in after a repository upgrade reports the locked plugin.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
+manifest
+exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer update --no-install
 
-enable-closures
-exec composer repo --quiet add wpsecadv composer file://$WORK
+manifest --enable-closures
+exec composer clear-cache
 exec composer config policy.wp-org-closed.audit fail
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher

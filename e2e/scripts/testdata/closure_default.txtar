@@ -1,6 +1,6 @@
 # A metadata-only repository leaves package resolution and audits unchanged.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-enable-closures
+manifest --enable-closures
 exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer update --no-install
 ! stderr wp-org-closed

@@ -31,8 +31,8 @@ func TestScripts(t *testing.T) {
 	testscript.Run(t, testscript.Params{
 		Dir: "testdata",
 		Cmds: map[string]func(*testscript.TestScript, bool, []string){
-			"enable-closures": enableClosures,
-			"exitcode":        exitCode,
+			"manifest": manifest,
+			"exitcode": exitCode,
 		},
 		UpdateScripts: us,
 		Setup: func(e *testscript.Env) error {

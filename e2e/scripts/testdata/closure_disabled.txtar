@@ -1,6 +1,6 @@
 # Explicitly disabling the policy leaves the plugin installable.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-enable-closures
+manifest --enable-closures
 exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer config policy.wp-org-closed false
 exec composer update --no-install

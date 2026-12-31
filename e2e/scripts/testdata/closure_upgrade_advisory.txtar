@@ -1,6 +1,7 @@
 # Upgrading the repository preserves advisory findings and blocking.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
+manifest
+exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer update --no-install --no-blocking --no-audit
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
@@ -9,8 +10,8 @@ exitcode 2 composer update --no-audit
 stderr 'security advisories'
 exec composer install
 
-enable-closures
-exec composer repo --quiet add wpsecadv composer file://$WORK
+manifest --enable-closures
+exec composer clear-cache
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
 ! stdout wp-org-closed
@@ -19,6 +20,7 @@ stderr 'security advisories'
 ! stderr wp-org-closed
 rm vendor
 exec composer install
+! stderr 'lock file is not up to date'
 
 -- composer.json --
 {

@@ -1,6 +1,6 @@
 # An enabled list and strict project policy block updates and, on Composer 2.11+, installs.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-enable-closures
+manifest --enable-closures
 exec composer repo --quiet add wpsecadv composer file://$WORK
 exitcode 2 composer update --no-audit
 stderr wp-org-closed

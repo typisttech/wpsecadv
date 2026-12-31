@@ -1,6 +1,6 @@
 # Removing opt-in stops closure reports and blocking.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-enable-closures
+manifest --enable-closures
 exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer update --no-install
 exec composer config policy.wp-org-closed.audit fail

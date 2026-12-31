@@ -1,17 +1,19 @@
 # Upgrading the repository preserves a locked project without opt-in.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
+manifest
+exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer update --no-install
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 exec composer install
 
-enable-closures
-exec composer repo --quiet add wpsecadv composer file://$WORK
+manifest --enable-closures
+exec composer clear-cache
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 rm vendor
 exec composer install
+! stderr 'lock file is not up to date'
 exec composer update --no-install
 ! stderr wp-org-closed
 
