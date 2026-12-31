@@ -177,7 +177,7 @@ run = 'go generate ./internal/closure'
 [tasks."gen:assets"]
 run = [
   'go generate ./internal/advisory',
-  'cp data/roots/closed/plugins.txt assets/closed-plugins.txt',
+  'install -m 0644 data/roots/closed/plugins.txt assets/closed-plugins.txt',
 ]
 
 [tasks.clean]
