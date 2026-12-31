@@ -5,6 +5,14 @@ import "github.com/typisttech/wpsecadv/internal/composer"
 // Filter lists confirmed closures by WordPress.org plugin slug.
 type Filter map[string]bool
 
+func NewFilter(slugs []string) Filter {
+	filter := make(Filter, len(slugs))
+	for _, slug := range slugs {
+		filter[slug] = true
+	}
+	return filter
+}
+
 const listName = "wp-org-closed"
 
 func (Filter) MarshalFilter() []byte {

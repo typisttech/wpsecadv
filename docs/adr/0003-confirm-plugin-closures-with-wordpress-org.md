@@ -6,7 +6,7 @@ The project maintainer approved use of the public Roots and WordPress.org APIs f
 
 ## Generation and testing
 
-We follow the `internal/packagist` layout. The `internal/closure` package owns its generator under `gen`. A single JSON snapshot keeps the observations and coverage counts together during publication.
+We follow the `internal/packagist` layout. The `internal/closure` package owns its generator under `gen`. The generator keeps observations and coverage counts in `snapshot.json` for subsequent refreshes. It renders the sorted, verified slugs into `closed_gen.go` from a Go template. The server uses this lookup directly, so it can start without decoding verification history. A single multiline string keeps the Go compiler and linters from processing tens of thousands of individual literals.
 
 Each Composer policy case has its own file in `e2e/scripts/testdata/*.txtar` and runs in the existing end-to-end job. The scripts check what Composer reports, installs, and blocks, including the effect on an existing lockfile. Each script controls which plugins the local repository lists as closed. A real plugin can then reopen without blocking deployment of the corrected snapshot.
 

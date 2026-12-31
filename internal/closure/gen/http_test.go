@@ -38,7 +38,7 @@ func TestRun_Unavailable(t *testing.T) {
 						return response(tc.status, `{"example":{"slug":"example","closed":true,"error":"closed"}}`), nil
 					}),
 				}
-				err := run(t.Context(), client, "https://example.org/inventory", "https://example.org/plugins")
+				err := run(t.Context(), client, "https://example.org/inventory", "https://example.org/plugins", false)
 				checkUnchanged(t, err)
 			})
 		})
@@ -74,7 +74,13 @@ func TestRun_RecoverInterruptedBatch(t *testing.T) {
 			}
 			return response(404, `{"example":{"slug":"example","closed":true,"error":"closed"}}`), nil
 		})}
-		if err := run(t.Context(), client, "https://example.org/inventory", "https://example.org/plugins"); err != nil {
+		if err := run(
+			t.Context(),
+			client,
+			"https://example.org/inventory",
+			"https://example.org/plugins",
+			false,
+		); err != nil {
 			t.Fatal(err)
 		}
 		if _, ok := readSnapshot(t).Closed["example"]; !ok {

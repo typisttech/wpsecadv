@@ -2,11 +2,14 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
+	_ "embed"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
+	"flag"
 	"fmt"
 	"log"
 	"maps"
@@ -15,23 +18,33 @@ import (
 	"os"
 	"slices"
 	"strings"
+	"text/template"
 	"time"
 
 	"github.com/rogpeppe/go-internal/lockedfile"
-	"github.com/typisttech/wpsecadv/internal/closure"
 	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
-const filename = "snapshot.json"
+const (
+	filename = "snapshot.json"
+	dst      = "closed_gen.go"
+)
+
+//go:embed closed.tmpl
+var templateText string
+
+var tmpl = template.Must(template.New(dst).Parse(templateText)) //nolint:gochecknoglobals
 
 func main() {
+	offline := flag.Bool("offline", false, "generate Go from the existing snapshot without refreshing it")
+	flag.Parse()
 	client := &http.Client{Timeout: 30 * time.Second}
-	if err := run(context.Background(), client, closure.Inventory, closure.Source); err != nil {
+	if err := run(context.Background(), client, Inventory, Source, *offline); err != nil {
 		log.Fatalf("refresh closures: %q", err)
 	}
 }
 
-func run(ctx context.Context, client *http.Client, inventory, source string) error {
+func run(ctx context.Context, client *http.Client, inventory, source string, offline bool) error {
 	unlock, err := lockedfile.MutexAt("../closure.lock").Lock()
 	if err != nil {
 		return fmt.Errorf("lock closures: %w", err)
@@ -49,9 +62,12 @@ func run(ctx context.Context, client *http.Client, inventory, source string) err
 	if err != nil {
 		return fmt.Errorf("read previous snapshot: %w", err)
 	}
-	s, err := closure.Parse(data)
+	s, err := Parse(data)
 	if err != nil {
 		return fmt.Errorf("previous snapshot: %w", err)
+	}
+	if offline {
+		return generate(root, s)
 	}
 	slugs, err := candidates(ctx, client, inventory, &s)
 	if err != nil {
@@ -88,7 +104,7 @@ func run(ctx context.Context, client *http.Client, inventory, source string) err
 	return publish(root, s)
 }
 
-func candidates(ctx context.Context, client *http.Client, inventory string, s *closure.Snapshot) ([]string, error) {
+func candidates(ctx context.Context, client *http.Client, inventory string, s *Snapshot) ([]string, error) {
 	data, _, err := fetch(ctx, client, inventory, false)
 	if err != nil {
 		return nil, err
@@ -115,27 +131,57 @@ func candidates(ctx context.Context, client *http.Client, inventory string, s *c
 	return slices.Sorted(maps.Keys(unique)), nil
 }
 
-func publish(root *os.Root, s closure.Snapshot) error {
+func publish(root *os.Root, s Snapshot) error {
 	data, err := json.Marshal(s, json.Deterministic(true), jsontext.WithIndent("  "))
 	if err != nil {
 		return fmt.Errorf("encode closures: %w", err)
 	}
-	if _, err := closure.Parse(data); err != nil {
+	if _, err := Parse(data); err != nil {
 		return fmt.Errorf("new snapshot: %w", err)
 	}
+	// Keep the previous snapshot until its corresponding Go lookup is replaced.
+	backup := filename + "." + rand.Text() + ".tmp"
+	if err := root.Link(filename, backup); err != nil {
+		return fmt.Errorf("back up closures: %w", err)
+	}
+	if err := replace(root, filename, append(data, '\n')); err != nil {
+		return errors.Join(err, root.Remove(backup))
+	}
+	if err := generate(root, s); err != nil {
+		if rollback := root.Rename(backup, filename); rollback != nil {
+			return errors.Join(err, fmt.Errorf("restore closures from %s: %w", backup, rollback))
+		}
+		return err
+	}
+	if err := root.Remove(backup); err != nil {
+		log.Printf("remove old snapshot: %v", err)
+	}
+	log.Printf("%d candidates, %d closed, %d unknown, %d excluded", s.Candidates, len(s.Closed), s.Unknown, s.Excluded)
+	return nil
+}
+
+// Snapshot validation limits slugs to ASCII without spaces or backticks.
+func generate(root *os.Root, s Snapshot) error {
+	var buf bytes.Buffer
+	if err := tmpl.Execute(&buf, slices.Sorted(maps.Keys(s.Closed))); err != nil {
+		return fmt.Errorf("generate %s: %w", dst, err)
+	}
+	return replace(root, dst, buf.Bytes())
+}
+
+func replace(root *os.Root, filename string, data []byte) error {
 	stage := filename + "." + rand.Text() + ".tmp"
 	f, err := root.OpenFile(stage, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0o600)
 	if err != nil {
 		return fmt.Errorf("create staging file: %w", err)
 	}
 	defer root.Remove(stage)
-	_, err = f.Write(append(data, '\n'))
+	_, err = f.Write(data)
 	if err := errors.Join(err, f.Close()); err != nil {
 		return fmt.Errorf("stage closures: %w", err)
 	}
 	if err := root.Rename(stage, filename); err != nil {
 		return fmt.Errorf("publish closures: %w", err)
 	}
-	log.Printf("%d candidates, %d closed, %d unknown, %d excluded", s.Candidates, len(s.Closed), s.Unknown, s.Excluded)
 	return nil
 }

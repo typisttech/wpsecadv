@@ -36,11 +36,7 @@ func publish(ts *testscript.TestScript, neg bool, args []string) {
 				w.Write(manifest)
 			})
 		}
-		closed := make(closure.Filter)
-		for _, slug := range slugs {
-			closed[slug] = true
-		}
-		mux.Handle("/", server.New(repo, time.Now(), closed))
+		mux.Handle("/", server.New(repo, time.Now(), closure.NewFilter(slugs)))
 		active.Store(mux)
 	}
 	set(ts, neg, args)

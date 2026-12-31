@@ -90,10 +90,7 @@ func run(ctx context.Context, w io.Writer) error {
 	}
 	logger.Printf(" * %-15s%s", "Advisories:", dir)
 
-	closed, err := closure.Load()
-	if err != nil {
-		return err
-	}
+	closed := closure.ClosedPlugins()
 	logger.Printf(" * %-15s%d", "Closed plugins:", len(closed))
 
 	srv := &http.Server{

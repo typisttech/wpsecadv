@@ -1,7 +1,6 @@
-package closure
+package main
 
 import (
-	_ "embed"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -14,9 +13,6 @@ const (
 	Inventory = "https://wp-packages.org/api/packages/wp-plugin/closed"
 	Source    = "https://api.wordpress.org/plugins/info/1.2/"
 )
-
-//go:embed snapshot.json
-var embedded []byte
 
 type Snapshot struct {
 	Inventory  string                 `json:"inventory"`
@@ -34,19 +30,6 @@ type Observation struct {
 	Date       string    `json:"closedDate,omitempty"`
 	Reason     string    `json:"reason,omitempty"`
 	ReasonText string    `json:"reasonText,omitempty"`
-}
-
-// Load validates the snapshot embedded at build time.
-func Load() (Filter, error) {
-	s, err := Parse(embedded)
-	if err != nil {
-		return nil, err
-	}
-	closed := make(Filter, len(s.Closed))
-	for slug := range s.Closed {
-		closed[slug] = true
-	}
-	return closed, nil
 }
 
 func Parse(data []byte) (Snapshot, error) {

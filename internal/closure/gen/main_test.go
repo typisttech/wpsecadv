@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/google/go-cmp/cmp"
-	"github.com/typisttech/wpsecadv/internal/closure"
 )
 
 const previous = `{
@@ -55,20 +54,21 @@ func TestRun(t *testing.T) {
 		}
 	}))
 	defer srv.Close()
-	if err := run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL); err != nil {
+	if err := run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL, false); err != nil {
 		t.Fatal(err)
 	}
+	checkOfflineGeneration(t)
 	got := readSnapshot(t)
 	first := time.Date(1999, 11, 1, 0, 0, 0, 0, time.UTC)
 	last := time.Date(1999, 12, 1, 0, 0, 0, 0, time.UTC)
-	want := closure.Snapshot{
-		Inventory:  closure.Inventory,
-		Source:     closure.Source,
+	want := Snapshot{
+		Inventory:  Inventory,
+		Source:     Source,
 		Checked:    got.Checked,
 		Candidates: 6,
 		Unknown:    3,
 		Excluded:   1,
-		Closed: map[string]closure.Observation{
+		Closed: map[string]Observation{
 			"existing": {First: first, Last: got.Checked, Reason: "future-code", ReasonText: "Future reason"},
 			"new":      {First: got.Checked, Last: got.Checked, Date: "1999-12-10"},
 			"missing":  {First: first, Last: last},
@@ -104,7 +104,7 @@ func TestRun_KeepPreviousSnapshot(t *testing.T) {
 				w.Write([]byte(tc.body))
 			}))
 			defer srv.Close()
-			err := run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL)
+			err := run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL, false)
 			checkUnchanged(t, err)
 		})
 	}
@@ -118,13 +118,13 @@ func seed(t *testing.T) {
 	}
 }
 
-func readSnapshot(t *testing.T) closure.Snapshot {
+func readSnapshot(t *testing.T) Snapshot {
 	t.Helper()
 	data, err := os.ReadFile("snapshot.json")
 	if err != nil {
 		t.Fatal(err)
 	}
-	var snapshot closure.Snapshot
+	var snapshot Snapshot
 	if err := json.Unmarshal(data, &snapshot); err != nil {
 		t.Fatal(err)
 	}
@@ -142,5 +142,42 @@ func checkUnchanged(t *testing.T, err error) {
 	}
 	if !bytes.Equal(got, []byte(previous)) {
 		t.Fatal("failed refresh replaced the previous snapshot")
+	}
+}
+
+func TestRun_UnwritableGoFile(t *testing.T) {
+	seed(t)
+	if err := os.Mkdir("closed_gen.go", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/inventory" {
+			w.Write([]byte(`["new"]`))
+			return
+		}
+		w.Write([]byte(`{"new":{"slug":"new","error":"closed","closed":true}}`))
+	}))
+	defer srv.Close()
+	checkUnchanged(t, run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL, false))
+}
+
+func checkOfflineGeneration(t *testing.T) {
+	t.Helper()
+	generated, err := os.ReadFile("closed_gen.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove("closed_gen.go"); err != nil {
+		t.Fatal(err)
+	}
+	if err := run(t.Context(), nil, "", "", true); err != nil {
+		t.Fatal(err)
+	}
+	rebuilt, err := os.ReadFile("closed_gen.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(generated) == 0 || !bytes.Equal(generated, rebuilt) {
+		t.Fatal("offline generation did not reproduce the published Go file")
 	}
 }

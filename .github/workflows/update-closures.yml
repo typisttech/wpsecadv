@@ -38,4 +38,6 @@ jobs:
           branch: "tastendruck/github_actions/closures/${{ github.ref_name }}"
           title: ":robot: Sync WordPress.org plugin closures"
           labels: go-generate
-          add-paths: internal/closure/snapshot.json
+          add-paths: |
+            internal/closure/snapshot.json
+            internal/closure/closed_gen.go

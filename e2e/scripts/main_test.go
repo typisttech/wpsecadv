@@ -102,10 +102,7 @@ func serverURL(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	closed, err := closure.Load()
-	if err != nil {
-		t.Fatal(err)
-	}
+	closed := closure.ClosedPlugins()
 	srv := httptest.NewServer(server.New(repo, time.Now().UTC(), closed))
 	t.Cleanup(srv.Close)
 	return srv.URL

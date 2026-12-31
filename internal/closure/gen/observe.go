@@ -8,8 +8,6 @@ import (
 	"net/http"
 	"strings"
 	"time"
-
-	"github.com/typisttech/wpsecadv/internal/closure"
 )
 
 type plugin struct {
@@ -31,7 +29,7 @@ func optional(value jsontext.Value) string {
 	return s
 }
 
-func observe(s *closure.Snapshot, batch []string, body []byte, status int) error {
+func observe(s *Snapshot, batch []string, body []byte, status int) error {
 	var results map[string]jsontext.Value
 	if err := json.Unmarshal(body, &results); err != nil {
 		return fmt.Errorf("decode WordPress.org batch: %w", err)
@@ -61,7 +59,7 @@ func (p plugin) open() bool {
 	return p.Error == nil && p.Closed == nil && strings.TrimSpace(p.Version) != ""
 }
 
-func (p plugin) observation(previous closure.Observation, now time.Time) closure.Observation {
+func (p plugin) observation(previous Observation, now time.Time) Observation {
 	first := previous.First
 	if first.IsZero() {
 		first = now
@@ -70,7 +68,7 @@ func (p plugin) observation(previous closure.Observation, now time.Time) closure
 	if _, err := time.Parse(time.DateOnly, date); err != nil {
 		date = ""
 	}
-	return closure.Observation{
+	return Observation{
 		First:      first,
 		Last:       now,
 		Date:       date,
