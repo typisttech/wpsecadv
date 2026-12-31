@@ -30,7 +30,7 @@ func TestPluginMetadata(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	filter, err := closure.New(closedPluginsPath)
+	filter, err := closure.New("testdata/plugins.txt")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,6 +44,8 @@ func TestPluginMetadata(t *testing.T) {
 		cache  string
 	}{
 		{"wp-plugin/scroll-watcher", 200, withClosure("scroll-watcher", "[]"), "no-cache"},
+		{"wpackagist-plugin/scroll-watcher", 200, withClosure("scroll-watcher", "[]"), "no-cache"},
+		{"wp-plugin/display-widgets", 200, withClosure("display-widgets", advisoryJSON), "no-cache"},
 		{"wpackagist-plugin/display-widgets", 200, withClosure("display-widgets", advisoryJSON), "no-cache"},
 		{"mirror/display-widgets", 200, advisoryOnly, cacheable},
 		{"WP-PLUGIN/display-widgets", 200, advisoryOnly, "no-cache"},
