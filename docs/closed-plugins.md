@@ -73,7 +73,9 @@ To allow one plugin while keeping audit reports, add an exception inside `wp-org
 
 The exception applies to future closures of the same slug. Review it after the plugin reopens.
 
-By default, Composer can continue an update or install when a policy source is unreachable. Audits fail by default in that case. Set `config.policy.ignore-unreachable` to `false` to require reachable sources for all operations.
+By default, when Composer reports a policy source as unreachable, audits fail but updates and installs can continue. Set `config.policy.ignore-unreachable` to `false` to make updates and installs fail on those errors too.
+
+Even with `false`, Composer can warn and fall back to stale cached package metadata. An audit can then exit successfully and miss a recent closure.
 
 ## Turn off closure checks
 
