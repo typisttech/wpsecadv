@@ -1,10 +1,9 @@
 # An enabled list and strict project policy block updates and, on Composer 2.11+, installs.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
-exec composer repo --quiet add wpsecadv composer file://$WORK
-exitcode 2 composer update --no-audit
+exitcode 2 composer update
 stderr wp-org-closed
-exec composer update --no-install --no-blocking --no-audit
+exec composer update --no-install --no-blocking
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 [composer:2.11] exitcode 2 composer install
@@ -15,6 +14,7 @@ stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 {
     "name": "test/scopes",
     "repositories": [
+        {"type":"composer","url":"."},
         {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],

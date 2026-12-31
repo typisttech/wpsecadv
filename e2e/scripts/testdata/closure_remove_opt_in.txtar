@@ -1,10 +1,7 @@
 # Removing opt-in stops closure reports and blocking.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
-exec composer repo --quiet add wpsecadv composer file://$WORK
-exec composer update --no-install
-exec composer config policy.wp-org-closed.audit fail
-exec composer config policy.wp-org-closed.block true
+exec composer update --no-install --no-blocking
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 
@@ -21,10 +18,14 @@ exec composer remove wp-plugin/scroll-watcher
 {
     "name": "test/opt-in",
     "repositories": [
+        {"type":"composer","url":"."},
         {"type":"package","package":{"name":"wpackagist-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
-    "config": {"secure-http":false},
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"block":true,"audit":"fail"}}
+    },
     "require": {"wpackagist-plugin/scroll-watcher":"1.0.0"}
 }

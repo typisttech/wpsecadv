@@ -1,6 +1,6 @@
 # A strict project policy cannot enable a list disabled in packages.json.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'${WPSECADV_SERVER_URL}'","filter":{"wp-org-closed":true}}'
+env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
+exec composer repo add wpsecadv '{"type":"composer","url":"'${WPSECADV_SERVER_URL}'","filter":{"wp-org-closed":true}}'
 exec composer update --no-install
 ! stderr wp-org-closed
 exec composer audit --locked --format=json

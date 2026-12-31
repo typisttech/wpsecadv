@@ -1,21 +1,19 @@
 # Upgrading the repository preserves advisory findings and blocking.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest
-exec composer repo --quiet add wpsecadv composer file://$WORK
-exec composer update --no-install --no-blocking --no-audit
+exec composer update --no-install --no-blocking
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
 ! stdout wp-org-closed
-exitcode 2 composer update --no-audit
+exitcode 2 composer update
 stderr 'security advisories'
 exec composer install
 
 manifest --enable-closures
-exec composer clear-cache
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
 ! stdout wp-org-closed
-exitcode 2 composer update --no-audit
+exitcode 2 composer update
 stderr 'security advisories'
 ! stderr wp-org-closed
 rm vendor
@@ -26,6 +24,7 @@ exec composer install
 {
     "name": "test/mixed",
     "repositories": [
+        {"type":"composer","url":"."},
         {"type":"package","package":{"name":"wp-plugin/display-widgets","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],

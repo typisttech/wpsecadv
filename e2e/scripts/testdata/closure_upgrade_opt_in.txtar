@@ -1,15 +1,12 @@
 # The same project policy starts reporting when the server enables the list.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest
-exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer update --no-install
 
-exec composer config policy.wp-org-closed.audit fail
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 
 manifest --enable-closures
-exec composer clear-cache
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 
@@ -17,9 +14,13 @@ stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 {
     "name": "test/upgrade",
     "repositories": [
+        {"type":"composer","url":"."},
         {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
-    "config": {"secure-http":false},
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"audit":"fail"}}
+    },
     "require": {"wp-plugin/scroll-watcher":"1.0.0"}
 }

@@ -1,14 +1,12 @@
 # Upgrading the repository preserves a locked project without opt-in.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest
-exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer update --no-install
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 exec composer install
 
 manifest --enable-closures
-exec composer clear-cache
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 rm vendor
@@ -21,6 +19,7 @@ exec composer update --no-install
 {
     "name": "test/upgrade",
     "repositories": [
+        {"type":"composer","url":"."},
         {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
