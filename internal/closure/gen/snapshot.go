@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -30,6 +31,17 @@ type Observation struct {
 	Date       string    `json:"closedDate,omitempty"`
 	Reason     string    `json:"reason,omitempty"`
 	ReasonText string    `json:"reasonText,omitempty"`
+}
+
+func (s Snapshot) marshal() ([]byte, error) {
+	if err := s.validate(); err != nil {
+		return nil, err
+	}
+	data, err := json.Marshal(s, json.Deterministic(true), jsontext.WithIndent("  "))
+	if err != nil {
+		return nil, fmt.Errorf("encode closures: %w", err)
+	}
+	return append(data, '\n'), nil
 }
 
 func Parse(data []byte) (Snapshot, error) {

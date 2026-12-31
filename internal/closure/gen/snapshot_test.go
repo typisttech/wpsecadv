@@ -1,6 +1,7 @@
 package main
 
 import (
+	"os"
 	"testing"
 
 	"github.com/typisttech/wpsecadv/internal/closure"
@@ -8,7 +9,11 @@ import (
 
 func TestClosedPlugins(t *testing.T) {
 	t.Parallel()
-	snapshot, err := Parse([]byte(closure.SnapshotJSON))
+	data, err := os.ReadFile("../snapshot.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	snapshot, err := Parse(data)
 	if err != nil {
 		t.Fatal(err)
 	}

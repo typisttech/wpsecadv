@@ -6,7 +6,9 @@ The project maintainer approved use of the public Roots and WordPress.org APIs f
 
 ## Generation and testing
 
-We follow the `internal/packagist` layout. The `internal/closure` package owns its generator under `gen`. A Go template writes the sorted, verified slugs and the verification history to `closed_gen.go`. A single atomic rename keeps the lookup and its evidence together even if the refresh stops unexpectedly. The next refresh reads `SnapshotJSON` from that file after taking the publication lock. The server uses this lookup directly, so it can start without decoding verification history. A single multiline string keeps the Go compiler and linters from processing tens of thousands of individual literals.
+We follow the `internal/packagist` layout. The `internal/closure` package owns its generator under `gen`. The [generated Go file](../../internal/closure/closed_gen.go) contains only a package constant with the sorted slugs. A multiline string keeps the compiler and linters from processing tens of thousands of individual literals. The handwritten filter builds its lookup from that constant and supplies Composer JSON.
+
+The generator reads and writes verification history in [snapshot.json](../../internal/closure/snapshot.json). Keeping upstream reason text out of Go source removes the need to escape it for two different formats. During a refresh the generator takes the old slug list out of the build before replacing the history. An interruption can leave the list missing. The [offline rebuild](../closure-data.md#refresh-and-deployment) restores it from the last complete JSON snapshot.
 
 Each Composer policy case has its own file in `e2e/scripts/testdata/*.txtar` and runs in the existing end-to-end job. The scripts check what Composer reports, installs, and blocks, including the effect on an existing lockfile. Each script controls which plugins the local repository lists as closed. A real plugin can then reopen without blocking deployment of the corrected snapshot.
 

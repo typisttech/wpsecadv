@@ -2,7 +2,7 @@
 
 ## Sources and coverage
 
-The [generated Go file](../internal/closure/closed_gen.go) contains the sorted list of closed slugs and a `SnapshotJSON` constant. The constant records the inventory URL, the status source, and the UTC start time of the last published check. An absent `checked` field means that no refresh has run.
+The [generated Go file](../internal/closure/closed_gen.go) contains the sorted list of closed slugs. The [JSON snapshot](../internal/closure/snapshot.json) records the inventory URL, the status source, and the UTC start time of the last published check. An absent `checked` field means that no refresh has run.
 
 [Roots WP Packages](https://wp-packages.org/docs#api-closed-packages) supplies inactive plugin slugs. Its inventory can omit historical, deleted, or undiscovered plugins. We also check every previously confirmed slug. We discard duplicate names and exclude names that Composer cannot use.
 
@@ -18,11 +18,13 @@ The snapshot counts distinct candidates, unknown results, and excluded inventory
 
 ## Refresh and deployment
 
-The **Update closed plugins** workflow runs daily at 04:19 UTC. It opens a pull request with the updated `closed_gen.go`. Each consumer chooses whether to [enable the policy](closed-plugins.md).
+The **Update closed plugins** workflow runs daily at 04:19 UTC. It opens a pull request with the updated snapshot and any changes to the slug list. Each consumer chooses whether to [enable the policy](closed-plugins.md).
 
 Self-hosters can use the committed snapshot or run `mise run gen:closures` at the repository root. The command requests one inventory and checks up to 100 slugs per request, one batch at a time. It waits one second between batches. Requests time out after 30 seconds. Transport failures, HTTP 429, and server errors allow two retries with exponential backoff and jitter. The client respects `Retry-After`.
 
-An empty inventory, a failed batch request, malformed batch JSON, or a run with no conclusive answers leaves the previous file intact. The generator validates the replacement before an atomic rename. See [why we retain observations](adr/0003-confirm-plugin-closures-with-wordpress-org.md).
+An empty inventory, a failed batch request, malformed batch JSON, or a run with no conclusive answers leaves both files intact. The generator validates and stages both files before replacing them. See [why we retain observations](adr/0003-confirm-plugin-closures-with-wordpress-org.md).
+
+If a refresh stops while replacing the files, `closed_gen.go` may be missing. Run `go run ./gen -offline` from `internal/closure` to rebuild it from `snapshot.json` without contacting either API.
 
 Run `go test ./internal/closure/...` from the repository root to validate the snapshot and check that the compiled lookup matches it.
 

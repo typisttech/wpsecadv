@@ -1,9 +1,18 @@
 package closure
 
-import "github.com/typisttech/wpsecadv/internal/composer"
+import (
+	"strings"
+
+	"github.com/typisttech/wpsecadv/internal/composer"
+)
 
 // Filter lists confirmed closures by WordPress.org plugin slug.
 type Filter map[string]bool
+
+// ClosedPlugins returns the verified list compiled into this build.
+func ClosedPlugins() Filter {
+	return NewFilter(strings.Fields(closedSlugs))
+}
 
 func NewFilter(slugs []string) Filter {
 	filter := make(Filter, len(slugs))

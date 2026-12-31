@@ -16,7 +16,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 )
 
-const previous = "package closure\nconst SnapshotJSON = `" + `{
+const previous = `{
  "inventory":"https://wp-packages.org/api/packages/wp-plugin/closed",
  "source":"https://api.wordpress.org/plugins/info/1.2/",
  "checked":"1999-12-01T00:00:00Z",
@@ -28,7 +28,7 @@ const previous = "package closure\nconst SnapshotJSON = `" + `{
   "missing":{"firstVerified":"1999-11-01T00:00:00Z","lastVerified":"1999-12-01T00:00:00Z"},
   "reopened":{"firstVerified":"1999-11-01T00:00:00Z","lastVerified":"1999-12-01T00:00:00Z"}
  }
-}` + "`\n"
+}`
 
 func TestRun(t *testing.T) {
 	seed(t)
@@ -114,7 +114,10 @@ func TestRun_KeepPreviousSnapshot(t *testing.T) {
 func seed(t *testing.T) {
 	t.Helper()
 	t.Chdir(t.TempDir())
-	if err := os.WriteFile("closed_gen.go", []byte(previous), 0o600); err != nil {
+	if err := os.WriteFile("closed_gen.go", []byte("package closure"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile("snapshot.json", []byte(previous), 0o600); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -128,7 +131,11 @@ func publishedSnapshot(t *testing.T) Snapshot {
 	if _, err := parser.ParseFile(token.NewFileSet(), "closed_gen.go", data, 0); err != nil {
 		t.Fatalf("invalid generated Go: %v", err)
 	}
-	snapshot, err := readSnapshot(data)
+	data, err = os.ReadFile("snapshot.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	snapshot, err := Parse(data)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -144,7 +151,32 @@ func checkUnchanged(t *testing.T, err error) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	if string(got) != "package closure" {
+		t.Fatal("failed refresh replaced the previous Go file")
+	}
+	got, err = os.ReadFile("snapshot.json")
+	if err != nil {
+		t.Fatal(err)
+	}
 	if !bytes.Equal(got, []byte(previous)) {
 		t.Fatal("failed refresh replaced the previous snapshot")
+	}
+}
+
+func TestRebuildMissingLookup(t *testing.T) {
+	seed(t)
+	if err := os.Remove("closed_gen.go"); err != nil {
+		t.Fatal(err)
+	}
+	if err := run(t.Context(), nil, "", ""); err != nil {
+		t.Fatal(err)
+	}
+	got := publishedSnapshot(t)
+	want, err := Parse([]byte(previous))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Fatalf("offline generation changed observations (-want +got):\n%s", diff)
 	}
 }
