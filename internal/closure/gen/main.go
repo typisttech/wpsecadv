@@ -141,8 +141,9 @@ func publish(root *os.Root, s Snapshot) error {
 	if err != nil {
 		return fmt.Errorf("encode closures: %w", err)
 	}
-	// Escape backticks in upstream text before placing JSON in a Go raw string.
+	// Backticks end raw strings. Go rejects a byte order mark inside source.
 	data = bytes.ReplaceAll(data, []byte("`"), []byte(`\u0060`))
+	data = bytes.ReplaceAll(data, []byte("\uFEFF"), []byte(`\uFEFF`))
 	var buf bytes.Buffer
 	if err := tmpl.Execute(&buf, struct {
 		Slugs []string

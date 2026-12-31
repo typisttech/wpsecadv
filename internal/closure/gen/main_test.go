@@ -4,6 +4,8 @@ import (
 	"bytes"
 	"encoding/json/jsontext"
 	"encoding/json/v2"
+	"go/parser"
+	"go/token"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -37,7 +39,7 @@ func TestRun(t *testing.T) {
 		}
 		// Only answer for requested slugs, including those dropped by Roots.
 		results := map[string]string{
-			"existing": `{"slug":"existing","error":"closed","closed":true,"reason":"future-code","reason_text":"Future \u0060reason"}`,
+			"existing": `{"slug":"existing","error":"closed","closed":true,"reason":"future-code","reason_text":"Future \u0060reason\ufeff"}`,
 			"new":      `{"slug":"new","error":"closed","closed":true,"reason":false,"closed_date":"1999-12-10"}`,
 			"reopened": `{"slug":"reopened","version":"1.1"}`,
 			"wrong":    `{"slug":"different","error":"closed","closed":true}`,
@@ -68,7 +70,7 @@ func TestRun(t *testing.T) {
 		Unknown:    3,
 		Excluded:   1,
 		Closed: map[string]Observation{
-			"existing": {First: first, Last: got.Checked, Reason: "future-code", ReasonText: "Future `reason"},
+			"existing": {First: first, Last: got.Checked, Reason: "future-code", ReasonText: "Future `reason\ufeff"},
 			"new":      {First: got.Checked, Last: got.Checked, Date: "1999-12-10"},
 			"missing":  {First: first, Last: last},
 		},
@@ -122,6 +124,9 @@ func publishedSnapshot(t *testing.T) Snapshot {
 	data, err := os.ReadFile("closed_gen.go")
 	if err != nil {
 		t.Fatal(err)
+	}
+	if _, err := parser.ParseFile(token.NewFileSet(), "closed_gen.go", data, 0); err != nil {
+		t.Fatalf("invalid generated Go: %v", err)
 	}
 	snapshot, err := readSnapshot(data)
 	if err != nil {
