@@ -43,7 +43,10 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("prepare Roots request: %w", err)
 	}
-	client := &http.Client{Timeout: 30 * time.Second}
+	client := &http.Client{
+		Timeout:       30 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
 	resp, err := client.Do(req)
 	if err != nil {
 		return fmt.Errorf("fetch Roots closed plugins: %w", err)
@@ -61,7 +64,7 @@ func run(ctx context.Context) error {
 		return !composer.ValidNameSegment(slug)
 	})
 	if len(slugs) == 0 {
-		return errors.New("Roots returned no valid plugin slugs")
+		return errors.New("no valid plugin slugs in Roots response")
 	}
 	slices.Sort(slugs)
 	slugs = slices.Compact(slugs)
