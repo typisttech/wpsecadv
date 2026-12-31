@@ -1,11 +1,11 @@
-# Opting in after a repository upgrade reports the installed plugin.
+# Opting in after a repository upgrade reports the locked plugin.
 cp $FIXTURES/wp-plugin.json composer.json
 publish legacy
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
-exec composer update
+exec composer update --no-install
 
 publish enabled example
 exec composer clear-cache
 exec composer config policy.wp-org-closed.audit fail
-exitcode 1 composer audit --format=json
+exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/example

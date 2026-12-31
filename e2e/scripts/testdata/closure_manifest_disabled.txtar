@@ -2,10 +2,9 @@
 cp $FIXTURES/block-all.json composer.json
 publish disabled example
 exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'$POLICY_URL'","filter":{"wp-org-closed":true}}'
-exec composer update
+exec composer update --no-install
 ! stderr wp-org-closed
-exec composer audit --format=json
+exec composer audit --locked --format=json
 ! stdout wp-org-closed
-rm vendor
 exec composer install
 ! stderr wp-org-closed

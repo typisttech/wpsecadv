@@ -3,10 +3,9 @@ cp $FIXTURES/wpackagist.json composer.json
 publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer config policy.unrelated.audit report
-exec composer update
+exec composer update --no-install
 ! stderr wp-org-closed
-exec composer audit --format=json
+exec composer audit --locked --format=json
 ! stdout wp-org-closed
-rm vendor
 exec composer install
 ! stderr wp-org-closed

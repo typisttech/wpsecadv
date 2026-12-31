@@ -2,16 +2,15 @@
 cp $FIXTURES/wpackagist.json composer.json
 publish enabled example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
-exec composer update
+exec composer update --no-install
 exec composer config policy.wp-org-closed.audit fail
 exec composer config policy.wp-org-closed.block true
-exitcode 1 composer audit --format=json
+exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 
 exec composer config --unset policy.wp-org-closed
-exec composer audit --format=json
+exec composer audit --locked --format=json
 ! stdout wp-org-closed
-rm vendor
 exec composer install
 exec composer require wp-plugin/control:1.0.0
 ! stderr wp-org-closed
