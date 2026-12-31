@@ -91,14 +91,14 @@ func compareFileList(ts *testscript.TestScript, neg bool, args []string) {
 		ts.Fatalf("usage: cmpfilelist snapshot golden")
 	}
 
-	got := snapshotFiles(ts, args[0], "")
-	want := snapshotFiles(ts, args[1], ".golden")
+	got := fileList(ts, args[0], ".json")
+	want := fileList(ts, args[1], ".json.golden")
 	if diff := cmp.Diff(want, got); diff != "" {
 		ts.Fatalf("snapshot files (-want +got):\n%s", diff)
 	}
 }
 
-func snapshotFiles(ts *testscript.TestScript, dir, suffix string) []string {
+func fileList(ts *testscript.TestScript, dir, suffix string) []string {
 	root, err := os.OpenRoot(ts.MkAbs(dir))
 	ts.Check(err)
 	defer root.Close()
@@ -108,9 +108,14 @@ func snapshotFiles(ts *testscript.TestScript, dir, suffix string) []string {
 		if err != nil {
 			return err
 		}
-		if !entry.IsDir() {
-			files = append(files, strings.TrimSuffix(path, suffix))
+		if entry.IsDir() {
+			return nil
 		}
+		name, ok := strings.CutSuffix(path, suffix)
+		if !ok {
+			ts.Fatalf("unexpected file %s/%s: want suffix %q", dir, path, suffix)
+		}
+		files = append(files, name)
 		return nil
 	}))
 	return files

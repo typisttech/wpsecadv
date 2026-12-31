@@ -6,6 +6,8 @@ remotefeed 500
 
 requests 0
 
+cmpfilelist data/wordfence golden/wordfence
+
 cmp data/wordfence/core/example.json golden/wordfence/core/example.json.golden
 cmp data/wordfence/core/prior.json golden/wordfence/core/prior.json.golden
 cmp data/wordfence/plugins/another/example.json golden/wordfence/plugins/another/example.json.golden
