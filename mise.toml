@@ -21,10 +21,16 @@ run = '''
 #!/usr/bin/env bash
 set -e
 
-port="$(go run ./cmd/freeport)"
+container_id="$("${DOCKER}" create -p 127.0.0.1::8080 wpsecadv-dev)"
+trap '"${DOCKER}" rm -f "$container_id" >/dev/null' EXIT
+trap 'exit 130' INT
 
-echo "==> Starting container at http://127.0.0.1:${port}"
-"${DOCKER}" run --rm -p "${port}:8080" wpsecadv-dev
+"${DOCKER}" start "$container_id" >/dev/null
+address="$("${DOCKER}" port "$container_id" 8080/tcp)"
+echo "==> Starting container at http://${address}"
+"${DOCKER}" logs -f "$container_id"
+status="$("${DOCKER}" wait "$container_id")"
+exit "$status"
 '''
 
 [tasks."image:build"]
