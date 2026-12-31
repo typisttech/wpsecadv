@@ -21,15 +21,39 @@ run = '''
 #!/usr/bin/env bash
 set -e
 
-container_id="$("${DOCKER}" create -p 127.0.0.1::8080 wpsecadv-dev)"
-trap '"${DOCKER}" rm -f "$container_id" >/dev/null' EXIT
+container="wpsecadv-dev-$$-$RANDOM-$RANDOM-$RANDOM"
+owner="wpsecadv.run=$RANDOM-$RANDOM-$RANDOM"
+
+# Called indirectly by the EXIT trap.
+# shellcheck disable=SC2317
+cleanup() {
+  local id
+  id="$("${DOCKER}" ps -aq --no-trunc --filter "name=^/${container}$" --filter "label=$owner")" || return
+  if [[ -n "$id" ]]; then
+    "${DOCKER}" rm -f "$id" >/dev/null
+  fi
+}
+trap 'cleanup || true' EXIT
 trap 'exit 130' INT
 
-"${DOCKER}" start "$container_id" >/dev/null
-address="$("${DOCKER}" port "$container_id" 8080/tcp)"
-echo "==> Starting container at http://${address}"
-"${DOCKER}" logs -f "$container_id"
-status="$("${DOCKER}" wait "$container_id")"
+# Let Docker finish creating the container before Bash handles a pending Ctrl-C.
+(
+  trap "" INT
+  "${DOCKER}" create --name "$container" --label "$owner" -p 127.0.0.1::8080 wpsecadv-dev >/dev/null
+)
+"${DOCKER}" start "$container" >/dev/null
+if address="$("${DOCKER}" port "$container" 8080/tcp)"; then
+  echo "==> Starting container at http://${address}"
+else
+  # An early exit removes the port binding. Still show logs and return its status.
+  port_status=$?
+  running="$("${DOCKER}" ps -q --filter "name=^/${container}$")"
+  if [[ -n "$running" ]]; then
+    exit "$port_status"
+  fi
+fi
+"${DOCKER}" logs -f "$container"
+status="$("${DOCKER}" wait "$container")"
 exit "$status"
 '''
 
