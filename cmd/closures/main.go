@@ -26,7 +26,7 @@ const filename = "snapshot.json"
 
 func main() {
 	if err := run(); err != nil {
-		log.Fatal(err)
+		log.Fatalf("refresh closures: %q", err)
 	}
 }
 
