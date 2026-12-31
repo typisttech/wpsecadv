@@ -18,6 +18,8 @@ Only `wp-plugin` and `wpackagist-plugin` have verified slug mappings. The adviso
 
 ## What we test
 
-Go tests check the committed list and the metadata consumers receive. Each Composer scenario runs in its own `e2e/scripts/testdata/closure_*.txtar` file in the existing end-to-end job. Each script includes its own Composer project, plugin list, and any advisory or manifest fixtures it needs. No test depends on a particular real plugin staying closed.
+Each Composer scenario runs in its own `e2e/scripts/testdata/closure_*.txtar` file. The scripts define the consumer’s Composer project. All package metadata comes from `WPSECADV_SERVER_URL`. Local runs use the assets built from committed data.
 
-The disabled case uses the shipped manifest. The enabled cases use a minimal manifest with `wp-org-closed.enabled` set to `true`. Both cases use a strict project policy. Upgrade cases serve a manifest without the list first, then switch to the enabled manifest and package findings at the same URL. The scripts use `composer update --no-install` to resolve dependencies and `composer audit --locked` to audit them before installation. The scripts check Composer’s exit codes, standard output, and standard error.
+The disabled case uses the server manifest directly. For enabled cases, `enable-closures` reads that manifest, enables the list in the script’s working directory and points `metadata-url` back to the same server. Upgrade cases switch from the shipped manifest to this local manifest after resolving dependencies. The scripts check Composer’s exit codes, standard output and standard error.
+
+The closure cases use `scroll-watcher`. The mixed cases use `display-widgets` and its advisory for CVE-2015-9438. If the underlying data changes, check the server response and update the affected cases.

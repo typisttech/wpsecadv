@@ -1,6 +1,7 @@
 # An unrelated custom policy leaves closures alone.
-publish enabled
-exec composer repo --quiet add wpsecadv composer $POLICY_URL
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+enable-closures
+exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer config policy.unrelated.audit report
 exec composer update --no-install
 ! stderr wp-org-closed
@@ -13,18 +14,9 @@ exec composer install
 {
     "name": "test/opt-in",
     "repositories": [
-        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wpackagist-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
     "config": {"secure-http":false},
-    "require": {"wpackagist-plugin/example":"1.0.0"}
-}
--- enabled/closed-plugins.txt --
-example
--- enabled/packages.json --
-{
-    "metadata-url": "/p2/%package%.json",
-    "available-package-patterns": ["*/*"],
-    "security-advisories": {"metadata":true},
-    "filter": {"metadata":true,"lists":{"wp-org-closed":{"enabled":true}}}
+    "require": {"wpackagist-plugin/scroll-watcher":"1.0.0"}
 }

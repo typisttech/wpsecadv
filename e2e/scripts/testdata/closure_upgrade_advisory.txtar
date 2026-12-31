@@ -1,18 +1,18 @@
 # Upgrading the repository preserves advisory findings and blocking.
-publish legacy
-exec composer repo --quiet add wpsecadv composer $POLICY_URL
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
 exec composer update --no-install --no-blocking --no-audit
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/TEST/affected
+stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
 ! stdout wp-org-closed
 exitcode 2 composer update --no-audit
 stderr 'security advisories'
 exec composer install
 
-publish enabled
-exec composer clear-cache
+enable-closures
+exec composer repo --quiet add wpsecadv composer file://$WORK
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/TEST/affected
+stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
 ! stdout wp-org-closed
 exitcode 2 composer update --no-audit
 stderr 'security advisories'
@@ -24,33 +24,9 @@ exec composer install
 {
     "name": "test/mixed",
     "repositories": [
-        {"type":"package","package":{"name":"wp-plugin/affected","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wp-plugin/display-widgets","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
     "config": {"secure-http":false},
-    "require": {"wp-plugin/affected":"1.0.0"}
-}
--- plugins/affected.json --
-[{
-    "advisoryId":"WPSECADV/TEST/affected",
-    "title":"Fixture security advisory",
-    "affectedVersions":"*",
-    "reportedAt":"2026-01-01 12:00:00",
-    "sources":[{"name":"Fixture","remoteId":"affected"}]
-}]
--- legacy/closed-plugins.txt --
--- legacy/packages.json --
-{
-    "metadata-url": "/p2/%package%.json",
-    "available-package-patterns": ["*/*"],
-    "security-advisories": {"metadata":true}
-}
--- enabled/closed-plugins.txt --
-affected
--- enabled/packages.json --
-{
-    "metadata-url": "/p2/%package%.json",
-    "available-package-patterns": ["*/*"],
-    "security-advisories": {"metadata":true},
-    "filter": {"metadata":true,"lists":{"wp-org-closed":{"enabled":true}}}
+    "require": {"wp-plugin/display-widgets":"1.0.0"}
 }

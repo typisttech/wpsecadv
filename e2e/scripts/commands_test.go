@@ -3,52 +3,49 @@
 package main
 
 import (
+	"context"
+	"encoding/json/v2"
 	"errors"
 	"net/http"
-	"net/http/httptest"
+	"os"
 	"os/exec"
-	"path/filepath"
 	"strconv"
-	"sync/atomic"
+	"strings"
 	"time"
 
 	"github.com/rogpeppe/go-internal/testscript"
-	"github.com/typisttech/wpsecadv/internal/advisory"
-	"github.com/typisttech/wpsecadv/internal/server"
 )
 
-// publish selects a repository manifest and the closed plugin slugs.
-// Keep the same URL across upgrades so the lockfile remains valid.
-func publish(ts *testscript.TestScript, neg bool, args []string) {
-	ts.Setenv("COMPOSER_NO_BLOCKING", "")
-	ts.Setenv("COMPOSER_NO_AUDIT", "")
-	ts.Setenv("COMPOSER_CACHE_DIR", ts.MkAbs("cache"))
-	repo, err := advisory.NewRepo(ts.MkAbs("."))
-	ts.Check(err)
-	var active atomic.Pointer[http.Handler]
-	set := func(ts *testscript.TestScript, neg bool, args []string) {
-		if neg || len(args) != 1 {
-			ts.Fatalf("usage: publish legacy|disabled|enabled")
-		}
-		dir := ts.MkAbs(args[0])
-		handler, err := server.New(repo, time.Now(), filepath.Join(dir, "closed-plugins.txt"))
-		ts.Check(err)
-		if args[0] != "disabled" {
-			// The disabled case uses the shipped manifest.
-			mux := http.NewServeMux()
-			mux.Handle("GET /packages.json", http.FileServer(http.Dir(dir)))
-			mux.Handle("/", handler)
-			handler = mux
-		}
-		active.Store(&handler)
+// Enable discovery locally and fetch package metadata from the real server.
+func enableClosures(ts *testscript.TestScript, neg bool, args []string) {
+	if neg || len(args) != 0 {
+		ts.Fatalf("usage: enable-closures")
 	}
-	set(ts, neg, args)
-	ts.SetCmd("publish", set)
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		(*active.Load()).ServeHTTP(w, r)
-	}))
-	ts.Defer(srv.Close)
-	ts.Setenv("POLICY_URL", srv.URL)
+	base := strings.TrimRight(ts.Getenv("WPSECADV_SERVER_URL"), "/")
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+"/packages.json", http.NoBody)
+	ts.Check(err)
+	resp, err := http.DefaultClient.Do(req)
+	ts.Check(err)
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		ts.Fatalf("packages.json: %s", resp.Status)
+	}
+	var manifest map[string]any
+	ts.Check(json.UnmarshalRead(resp.Body, &manifest))
+	filter, _ := manifest["filter"].(map[string]any)
+	lists, _ := filter["lists"].(map[string]any)
+	list, _ := lists["wp-org-closed"].(map[string]any)
+	metadata, _ := manifest["metadata-url"].(string)
+	if list == nil || !strings.HasPrefix(metadata, "/") {
+		ts.Fatalf("expected wp-org-closed and a metadata path in packages.json")
+	}
+	list["enabled"] = true
+	manifest["metadata-url"] = base + metadata
+	data, err := json.Marshal(manifest)
+	ts.Check(err)
+	ts.Check(os.WriteFile(ts.MkAbs("packages.json"), data, 0o600))
 }
 
 // exitcode checks a failing command and keeps its output for assertions.

@@ -1,37 +1,21 @@
 # Opting in after a repository upgrade reports the locked plugin.
-publish legacy
-exec composer repo --quiet add wpsecadv composer $POLICY_URL
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
 exec composer update --no-install
 
-publish enabled
-exec composer clear-cache
+enable-closures
+exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer config policy.wp-org-closed.audit fail
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 
 -- composer.json --
 {
     "name": "test/upgrade",
     "repositories": [
-        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
     "config": {"secure-http":false},
-    "require": {"wp-plugin/example":"1.0.0"}
-}
--- legacy/closed-plugins.txt --
--- legacy/packages.json --
-{
-    "metadata-url": "/p2/%package%.json",
-    "available-package-patterns": ["*/*"],
-    "security-advisories": {"metadata":true}
-}
--- enabled/closed-plugins.txt --
-example
--- enabled/packages.json --
-{
-    "metadata-url": "/p2/%package%.json",
-    "available-package-patterns": ["*/*"],
-    "security-advisories": {"metadata":true},
-    "filter": {"metadata":true,"lists":{"wp-org-closed":{"enabled":true}}}
+    "require": {"wp-plugin/scroll-watcher":"1.0.0"}
 }

@@ -1,11 +1,12 @@
 # An enabled list and strict project policy block updates and, on Composer 2.11+, installs.
-publish enabled
-exec composer repo --quiet add wpsecadv composer $POLICY_URL
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+enable-closures
+exec composer repo --quiet add wpsecadv composer file://$WORK
 exitcode 2 composer update --no-audit
 stderr wp-org-closed
 exec composer update --no-install --no-blocking --no-audit
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 [composer:2.11] exitcode 2 composer install
 [composer:2.11] stderr wp-org-closed
 [!composer:2.11] exec composer install
@@ -14,21 +15,12 @@ stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
 {
     "name": "test/scopes",
     "repositories": [
-        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
     "config": {
         "secure-http":false,
         "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
     },
-    "require": {"wp-plugin/example":"1.0.0"}
-}
--- enabled/closed-plugins.txt --
-example
--- enabled/packages.json --
-{
-    "metadata-url": "/p2/%package%.json",
-    "available-package-patterns": ["*/*"],
-    "security-advisories": {"metadata":true},
-    "filter": {"metadata":true,"lists":{"wp-org-closed":{"enabled":true}}}
+    "require": {"wp-plugin/scroll-watcher":"1.0.0"}
 }

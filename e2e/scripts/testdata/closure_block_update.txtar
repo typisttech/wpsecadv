@@ -1,31 +1,23 @@
 # Default strict scope blocks only resolution.
-publish enabled
-exec composer repo --quiet add wpsecadv composer $POLICY_URL
+env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
+enable-closures
+exec composer repo --quiet add wpsecadv composer file://$WORK
 exec composer config policy.wp-org-closed.audit fail
 exec composer config policy.wp-org-closed.block true
 exitcode 2 composer update --no-audit
 stderr wp-org-closed
 exec composer update --no-install --no-blocking --no-audit
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/WPORG/CLOSED/PLUGIN/example
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 exec composer install
 
 -- composer.json --
 {
     "name": "test/opt-in",
     "repositories": [
-        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wpackagist-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
     "config": {"secure-http":false},
-    "require": {"wpackagist-plugin/example":"1.0.0"}
-}
--- enabled/closed-plugins.txt --
-example
--- enabled/packages.json --
-{
-    "metadata-url": "/p2/%package%.json",
-    "available-package-patterns": ["*/*"],
-    "security-advisories": {"metadata":true},
-    "filter": {"metadata":true,"lists":{"wp-org-closed":{"enabled":true}}}
+    "require": {"wpackagist-plugin/scroll-watcher":"1.0.0"}
 }
