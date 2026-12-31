@@ -35,6 +35,9 @@ var templateText string
 var tmpl = template.Must(template.New(dst).Parse(templateText)) //nolint:gochecknoglobals
 
 func main() {
+	if len(os.Args) != 1 {
+		log.Fatal("usage: go run ./gen")
+	}
 	client := &http.Client{Timeout: 30 * time.Second}
 	if err := run(context.Background(), client); err != nil {
 		log.Fatalf("refresh closures: %q", err)
