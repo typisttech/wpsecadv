@@ -1,8 +1,6 @@
-package closure_test
+package main
 
 import (
-	"encoding/json/v2"
-	"os"
 	"testing"
 
 	"github.com/typisttech/wpsecadv/internal/closure"
@@ -10,14 +8,8 @@ import (
 
 func TestClosedPlugins(t *testing.T) {
 	t.Parallel()
-	data, err := os.ReadFile("snapshot.json")
+	snapshot, err := Parse([]byte(closure.SnapshotJSON))
 	if err != nil {
-		t.Fatal(err)
-	}
-	var snapshot struct {
-		Closed map[string]struct{} `json:"closed"`
-	}
-	if err := json.Unmarshal(data, &snapshot); err != nil {
 		t.Fatal(err)
 	}
 	got := closure.ClosedPlugins()

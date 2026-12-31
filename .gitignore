@@ -32,5 +32,4 @@ _artifacts/
 /data/*.lock
 
 /internal/closure.lock
-/internal/closure/snapshot.json.*.tmp
 /internal/closure/closed_gen.go.*.tmp

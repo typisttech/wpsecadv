@@ -9,8 +9,13 @@ import "strings"
 //nolint:misspell // Slugs must match the WordPress.org directory exactly.
 func ClosedPlugins() Filter {
 	return NewFilter(strings.Fields(`
-{{- range .}}
+{{- range .Slugs}}
 {{.}}
 {{- end}}
 `))
 }
+
+// SnapshotJSON preserves the evidence for the next refresh.
+//
+//nolint:misspell // Preserve upstream names and reasons.
+const SnapshotJSON = `{{.JSON}}`

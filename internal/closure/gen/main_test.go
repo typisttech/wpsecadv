@@ -14,7 +14,7 @@ import (
 	"github.com/google/go-cmp/cmp"
 )
 
-const previous = `{
+const previous = "package closure\nconst SnapshotJSON = `" + `{
  "inventory":"https://wp-packages.org/api/packages/wp-plugin/closed",
  "source":"https://api.wordpress.org/plugins/info/1.2/",
  "checked":"1999-12-01T00:00:00Z",
@@ -26,7 +26,7 @@ const previous = `{
   "missing":{"firstVerified":"1999-11-01T00:00:00Z","lastVerified":"1999-12-01T00:00:00Z"},
   "reopened":{"firstVerified":"1999-11-01T00:00:00Z","lastVerified":"1999-12-01T00:00:00Z"}
  }
-}`
+}` + "`\n"
 
 func TestRun(t *testing.T) {
 	seed(t)
@@ -37,7 +37,7 @@ func TestRun(t *testing.T) {
 		}
 		// Only answer for requested slugs, including those dropped by Roots.
 		results := map[string]string{
-			"existing": `{"slug":"existing","error":"closed","closed":true,"reason":"future-code","reason_text":"Future reason"}`,
+			"existing": `{"slug":"existing","error":"closed","closed":true,"reason":"future-code","reason_text":"Future \u0060reason"}`,
 			"new":      `{"slug":"new","error":"closed","closed":true,"reason":false,"closed_date":"1999-12-10"}`,
 			"reopened": `{"slug":"reopened","version":"1.1"}`,
 			"wrong":    `{"slug":"different","error":"closed","closed":true}`,
@@ -54,11 +54,10 @@ func TestRun(t *testing.T) {
 		}
 	}))
 	defer srv.Close()
-	if err := run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL, false); err != nil {
+	if err := run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL); err != nil {
 		t.Fatal(err)
 	}
-	checkOfflineGeneration(t)
-	got := readSnapshot(t)
+	got := publishedSnapshot(t)
 	first := time.Date(1999, 11, 1, 0, 0, 0, 0, time.UTC)
 	last := time.Date(1999, 12, 1, 0, 0, 0, 0, time.UTC)
 	want := Snapshot{
@@ -69,7 +68,7 @@ func TestRun(t *testing.T) {
 		Unknown:    3,
 		Excluded:   1,
 		Closed: map[string]Observation{
-			"existing": {First: first, Last: got.Checked, Reason: "future-code", ReasonText: "Future reason"},
+			"existing": {First: first, Last: got.Checked, Reason: "future-code", ReasonText: "Future `reason"},
 			"new":      {First: got.Checked, Last: got.Checked, Date: "1999-12-10"},
 			"missing":  {First: first, Last: last},
 		},
@@ -104,7 +103,7 @@ func TestRun_KeepPreviousSnapshot(t *testing.T) {
 				w.Write([]byte(tc.body))
 			}))
 			defer srv.Close()
-			err := run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL, false)
+			err := run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL)
 			checkUnchanged(t, err)
 		})
 	}
@@ -113,19 +112,19 @@ func TestRun_KeepPreviousSnapshot(t *testing.T) {
 func seed(t *testing.T) {
 	t.Helper()
 	t.Chdir(t.TempDir())
-	if err := os.WriteFile("snapshot.json", []byte(previous), 0o600); err != nil {
+	if err := os.WriteFile("closed_gen.go", []byte(previous), 0o600); err != nil {
 		t.Fatal(err)
 	}
 }
 
-func readSnapshot(t *testing.T) Snapshot {
+func publishedSnapshot(t *testing.T) Snapshot {
 	t.Helper()
-	data, err := os.ReadFile("snapshot.json")
+	data, err := os.ReadFile("closed_gen.go")
 	if err != nil {
 		t.Fatal(err)
 	}
-	var snapshot Snapshot
-	if err := json.Unmarshal(data, &snapshot); err != nil {
+	snapshot, err := readSnapshot(data)
+	if err != nil {
 		t.Fatal(err)
 	}
 	return snapshot
@@ -136,48 +135,11 @@ func checkUnchanged(t *testing.T, err error) {
 	if err == nil {
 		t.Fatal("refresh unexpectedly succeeded")
 	}
-	got, err := os.ReadFile("snapshot.json")
+	got, err := os.ReadFile("closed_gen.go")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !bytes.Equal(got, []byte(previous)) {
 		t.Fatal("failed refresh replaced the previous snapshot")
-	}
-}
-
-func TestRun_UnwritableGoFile(t *testing.T) {
-	seed(t)
-	if err := os.Mkdir("closed_gen.go", 0o700); err != nil {
-		t.Fatal(err)
-	}
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/inventory" {
-			w.Write([]byte(`["new"]`))
-			return
-		}
-		w.Write([]byte(`{"new":{"slug":"new","error":"closed","closed":true}}`))
-	}))
-	defer srv.Close()
-	checkUnchanged(t, run(t.Context(), srv.Client(), srv.URL+"/inventory", srv.URL, false))
-}
-
-func checkOfflineGeneration(t *testing.T) {
-	t.Helper()
-	generated, err := os.ReadFile("closed_gen.go")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := os.Remove("closed_gen.go"); err != nil {
-		t.Fatal(err)
-	}
-	if err := run(t.Context(), nil, "", "", true); err != nil {
-		t.Fatal(err)
-	}
-	rebuilt, err := os.ReadFile("closed_gen.go")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(generated) == 0 || !bytes.Equal(generated, rebuilt) {
-		t.Fatal("offline generation did not reproduce the published Go file")
 	}
 }
