@@ -31,8 +31,8 @@ type repositoryManifest struct {
 
 // Keep the repository URL stable when enabling the list during an upgrade.
 func manifest(ts *testscript.TestScript, neg bool, args []string) {
-	if neg || len(args) > 1 || (len(args) == 1 && args[0] != "--enable-closures") {
-		ts.Fatalf("usage: manifest [--enable-closures]")
+	if neg || len(args) > 1 || (len(args) == 1 && args[0] != "--disable-closures") {
+		ts.Fatalf("usage: manifest [--disable-closures]")
 	}
 	base := strings.TrimRight(ts.Getenv("WPSECADV_SERVER_URL"), "/")
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
@@ -52,7 +52,7 @@ func manifest(ts *testscript.TestScript, neg bool, args []string) {
 		ts.Fatalf("expected wp-org-closed and a metadata path in packages.json")
 	}
 	if len(args) == 1 {
-		list.Enabled = new(true)
+		list.Enabled = new(false)
 	}
 	repo.MetadataURL = base + repo.MetadataURL
 	data, err := json.Marshal(repo)

@@ -1,5 +1,5 @@
 # A package exception can allow installation while retaining the audit finding.
-manifest --enable-closures
+exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
 exec composer update --no-install
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
@@ -9,7 +9,6 @@ exec composer install
 {
     "name": "test/scopes",
     "repositories": [
-        {"type":"composer","url":"."},
         {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],

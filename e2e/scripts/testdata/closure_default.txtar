@@ -1,5 +1,5 @@
 # A metadata-only repository leaves package resolution and audits unchanged.
-manifest --enable-closures
+exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
 exec composer update --no-install
 ! stderr wp-org-closed
 exec composer audit --locked --format=json
@@ -11,7 +11,6 @@ exec composer install
 {
     "name": "test/opt-in",
     "repositories": [
-        {"type":"composer","url":"."},
         {"type":"package","package":{"name":"wpackagist-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],

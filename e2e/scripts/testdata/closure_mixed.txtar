@@ -1,5 +1,5 @@
 # A package can have both an advisory and a closure finding.
-manifest --enable-closures
+exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
 exec composer update --no-install --no-blocking
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
@@ -9,7 +9,6 @@ stdout WPSECADV/WPORG/CLOSED/PLUGIN/display-widgets
 {
     "name": "test/mixed",
     "repositories": [
-        {"type":"composer","url":"."},
         {"type":"package","package":{"name":"wp-plugin/display-widgets","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],

@@ -1,11 +1,11 @@
 # Upgrading the repository preserves a locked project without opt-in.
-manifest
+manifest --disable-closures
 exec composer update --no-install
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 exec composer install
 
-manifest --enable-closures
+manifest
 exec composer audit --no-cache --locked --format=json
 ! stdout wp-org-closed
 rm vendor

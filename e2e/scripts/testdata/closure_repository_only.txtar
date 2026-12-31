@@ -1,5 +1,5 @@
 # A repository cannot opt the project in.
-manifest --enable-closures
+exec composer repo --quiet add wpsecadv '{"type":"composer","url":"'${WPSECADV_SERVER_URL}'","filter":{"wp-org-closed":true}}'
 exec composer update --no-install
 ! stderr wp-org-closed
 exec composer audit --locked --format=json
@@ -11,7 +11,6 @@ exec composer install
 {
     "name": "test/opt-in",
     "repositories": [
-        {"type":"composer","url":".","filter":{"wp-org-closed":true}},
         {"type":"package","package":{"name":"wpackagist-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],

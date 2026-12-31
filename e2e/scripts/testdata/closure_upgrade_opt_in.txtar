@@ -1,11 +1,11 @@
 # The same project policy starts reporting when the server enables the list.
-manifest
+manifest --disable-closures
 exec composer update --no-install
 
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
 
-manifest --enable-closures
+manifest
 exitcode 1 composer audit --no-cache --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 

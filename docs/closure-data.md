@@ -22,7 +22,7 @@ A failed request, malformed JSON, or a response with no valid slugs leaves the p
 
 The server reads `CLOSED_PLUGINS_FILE` once at startup. It defaults to `assets/closed-plugins.txt`. The Docker image includes the file at `/app/assets/closed-plugins.txt`. A missing file or invalid slug stops startup.
 
-For a standalone deployment, replace the asset and restart the server. You can reuse the binary. For Docker, rebuild and deploy the image. Updating the list leaves the [manifest setting](closed-plugins.md#enable-the-list-on-a-self-hosted-server) unchanged.
+For a standalone deployment, replace the asset and restart the server. You can reuse the binary. For Docker, rebuild and deploy the image. Projects [opt in to closure checks](closed-plugins.md) in their own `composer.json`.
 
 ## Freshness
 

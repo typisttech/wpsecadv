@@ -1,10 +1,6 @@
 # Check a lockfile for closed WordPress plugins
 
-WP Sec Adv ships with `wp-org-closed` disabled. Composer skips a disabled list even if a project explicitly requests it. These instructions require a repository that has enabled the list.
-
-## Enable the list on a self-hosted server
-
-Set `filter.lists.wp-org-closed.enabled` to `true` in [packages.json](../internal/server/static/packages.json), then rebuild and redeploy the server. Enabling the list makes it available to projects. Each project must still opt in.
+WP Sec Adv advertises the `wp-org-closed` list by default. Composer reports or blocks closed plugins only when your project opts in through `config.policy.wp-org-closed`. Adding the repository alone leaves your existing checks unchanged.
 
 ## Configure a project
 
