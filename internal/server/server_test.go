@@ -4,6 +4,7 @@ import (
 	"io/fs"
 	"net/http"
 	"os"
+	"path/filepath"
 	"testing"
 	"time"
 )
@@ -29,7 +30,11 @@ func newTestServer(t *testing.T, store AdvisoriesMarshaler) (http.Handler, time.
 	t.Helper()
 	modTime := time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
 
-	handler, err := New(store, modTime, os.DevNull)
+	closed := filepath.Join(t.TempDir(), "closed-plugins.txt")
+	if err := os.WriteFile(closed, nil, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	handler, err := New(store, modTime, closed)
 	if err != nil {
 		t.Fatal(err)
 	}
