@@ -4,7 +4,7 @@ exec wordfence -data data -tmp staging
 
 requests 1
 
-cmpfiles data/wordfence golden/wordfence
+cmpfilelist data/wordfence golden/wordfence
 
 cmp data/wordfence/core/example.json golden/wordfence/core/example.json.golden
 cmp data/wordfence/plugins/another/example.json golden/wordfence/plugins/another/example.json.golden

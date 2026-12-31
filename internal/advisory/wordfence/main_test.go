@@ -27,9 +27,9 @@ func TestScripts(t *testing.T) {
 		Dir:   "testdata",
 		Setup: setup,
 		Cmds: map[string]func(*testscript.TestScript, bool, []string){
-			"cmpfiles":   compareFiles,
-			"requests":   requests,
-			"remotefeed": remoteFeed,
+			"cmpfilelist": compareFileList,
+			"requests":    requests,
+			"remotefeed":  remoteFeed,
 		},
 		RequireExplicitExec: true,
 		Deadline:            time.Now().Add(10 * time.Second),
@@ -86,9 +86,9 @@ func requests(ts *testscript.TestScript, neg bool, args []string) {
 	}
 }
 
-func compareFiles(ts *testscript.TestScript, neg bool, args []string) {
+func compareFileList(ts *testscript.TestScript, neg bool, args []string) {
 	if neg || len(args) != 2 {
-		ts.Fatalf("usage: cmpfiles snapshot golden")
+		ts.Fatalf("usage: cmpfilelist snapshot golden")
 	}
 
 	got := snapshotFiles(ts, args[0], "")
