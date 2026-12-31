@@ -11,7 +11,6 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	"github.com/typisttech/wpsecadv/internal/advisory"
-	"github.com/typisttech/wpsecadv/internal/closure"
 	"github.com/typisttech/wpsecadv/internal/server"
 )
 
@@ -31,7 +30,14 @@ func TestPluginMetadata(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := server.New(repo, time.Now(), closure.Filter{"example": true, "affected": true, "broken": true})
+	closed := filepath.Join(dir, "plugins.txt")
+	if err := os.WriteFile(closed, []byte("example\naffected\nbroken\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	handler, err := server.New(repo, time.Now(), closed)
+	if err != nil {
+		t.Fatal(err)
+	}
 	const cacheable = "public, max-age=43200, stale-while-revalidate=3600"
 	const advisoryOnly = `{"packages":[],"security-advisories":` + advisoryJSON + `}`
 	for _, tc := range []struct {

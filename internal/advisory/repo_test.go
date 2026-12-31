@@ -179,7 +179,10 @@ func TestRepo_MarshalAdvisoriesFor_MissingSnapshot(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := server.New(repo, time.Now(), nil)
+	handler, err := server.New(repo, time.Now(), os.DevNull)
+	if err != nil {
+		t.Fatal(err)
+	}
 	assertStatus := func(want int) {
 		t.Helper()
 		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/wp-plugin/missing.json", http.NoBody)

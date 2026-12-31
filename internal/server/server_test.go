@@ -3,6 +3,8 @@ package server
 import (
 	"io/fs"
 	"net/http"
+	"os"
+	"testing"
 	"time"
 )
 
@@ -23,16 +25,13 @@ func (s *stubStore) MarshalAdvisoriesFor(vendor, slug string) ([]byte, error) {
 	return nil, fs.ErrNotExist
 }
 
-func newTestServer() (http.Handler, time.Time) {
-	return newTestServerWithData(nil)
-}
-
-func newTestServerWithData(data map[string][]byte) (http.Handler, time.Time) {
-	return newTestServerWithStore(&stubStore{data: data})
-}
-
-func newTestServerWithStore(store AdvisoriesMarshaler) (http.Handler, time.Time) {
+func newTestServer(t *testing.T, store AdvisoriesMarshaler) (http.Handler, time.Time) {
+	t.Helper()
 	modTime := time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
 
-	return New(store, modTime, nil), modTime
+	handler, err := New(store, modTime, os.DevNull)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return handler, modTime
 }

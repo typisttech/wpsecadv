@@ -1,28 +1,46 @@
 package closure
 
 import (
+	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
-// Filter maps closed plugin slugs to true.
-type Filter map[string]bool
-
-// ClosedPlugins returns the Roots list compiled into this build.
-func ClosedPlugins() Filter {
-	f := make(Filter)
-	for slug := range strings.FieldsSeq(closedSlugs) {
-		f[slug] = true
-	}
-	return f
+// Filter holds the closed plugin slugs loaded at startup.
+type Filter struct {
+	closed map[string]bool
 }
 
-func (f Filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
+// New loads one plugin slug per line from path.
+func New(path string) (*Filter, error) {
+	root, err := os.OpenRoot(filepath.Dir(path))
+	if err != nil {
+		return nil, fmt.Errorf("open directory: %w", err)
+	}
+	defer root.Close()
+	data, err := root.ReadFile(filepath.Base(path))
+	if err != nil {
+		return nil, fmt.Errorf("read list: %w", err)
+	}
+	closed := make(map[string]bool)
+	for line := range strings.Lines(string(data)) {
+		slug := strings.TrimSpace(line)
+		if !composer.ValidNameSegment(slug) {
+			return nil, fmt.Errorf("invalid plugin slug %q", slug)
+		}
+		closed[slug] = true
+	}
+	return &Filter{closed: closed}, nil
+}
+
+func (f *Filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
 	if vendor != "wp-plugin" && vendor != "wpackagist-plugin" {
 		return nil, false
 	}
-	if !f[slug] || !composer.ValidNameSegment(slug) {
+	if !f.closed[slug] {
 		// A later refresh can add this plugin to the list.
 		return nil, true
 	}

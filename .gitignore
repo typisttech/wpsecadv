@@ -31,4 +31,4 @@ _artifacts/
 /.tmp/
 /data/*.lock
 
-/internal/closure/closed_gen.go.*.tmp
+/data/roots/closed/plugins.txt.*.tmp

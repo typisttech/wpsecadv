@@ -6,14 +6,15 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"os/exec"
 	"strconv"
+	"strings"
 	"sync/atomic"
 	"time"
 
 	"github.com/rogpeppe/go-internal/testscript"
 	"github.com/typisttech/wpsecadv/internal/advisory"
-	"github.com/typisttech/wpsecadv/internal/closure"
 	"github.com/typisttech/wpsecadv/internal/server"
 )
 
@@ -30,11 +31,10 @@ func publish(ts *testscript.TestScript, neg bool, args []string) {
 		if neg || len(args) == 0 {
 			ts.Fatalf("usage: publish legacy|disabled|enabled [slug...]")
 		}
-		closed := make(closure.Filter)
-		for _, slug := range args[1:] {
-			closed[slug] = true
-		}
-		handler := server.New(repo, time.Now(), closed)
+		closed := ts.MkAbs("closed-plugins.txt")
+		ts.Check(os.WriteFile(closed, []byte(strings.Join(args[1:], "\n")), 0o600))
+		handler, err := server.New(repo, time.Now(), closed)
+		ts.Check(err)
 		switch args[0] {
 		case "disabled":
 			// Exercise the shipped manifest unchanged.

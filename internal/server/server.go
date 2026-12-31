@@ -1,18 +1,25 @@
 package server
 
 import (
+	"fmt"
 	"net/http"
 	"time"
+
+	"github.com/typisttech/wpsecadv/internal/closure"
 )
 
-// Filter supplies package metadata for a list advertised in packages.json.
-type Filter interface {
+type filterMarshaler interface {
 	// MarshalFilterFor returns the package filter object and whether clients
 	// must revalidate the response, including when the object is nil.
 	MarshalFilterFor(vendor, slug string) (metadata []byte, revalidate bool)
 }
 
-func New(store AdvisoriesMarshaler, modTime time.Time, filter Filter) http.Handler {
+func New(store AdvisoriesMarshaler, modTime time.Time, closedPluginsFile string) (http.Handler, error) {
+	filter, err := closure.New(closedPluginsFile)
+	if err != nil {
+		return nil, fmt.Errorf("load closed plugins from %s: %w", closedPluginsFile, err)
+	}
+
 	mux := http.NewServeMux()
 	addRoutes(mux, store, filter)
 	var handler http.Handler = mux
@@ -24,5 +31,5 @@ func New(store AdvisoriesMarshaler, modTime time.Time, filter Filter) http.Handl
 
 	final.HandleFunc("GET /up", withCacheControl("no-store", http.HandlerFunc(handleUp)))
 
-	return final
+	return final, nil
 }

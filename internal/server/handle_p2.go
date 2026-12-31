@@ -15,7 +15,7 @@ type AdvisoriesMarshaler interface {
 	MarshalAdvisoriesFor(vendor, slug string) ([]byte, error)
 }
 
-func handleP2(store AdvisoriesMarshaler, filter Filter) http.HandlerFunc {
+func handleP2(store AdvisoriesMarshaler, filter filterMarshaler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		rawVendor := r.PathValue("vendor")
 		vendor := strings.ToLower(rawVendor)
@@ -51,10 +51,7 @@ func handleP2(store AdvisoriesMarshaler, filter Filter) http.HandlerFunc {
 	}
 }
 
-func packageFilter(w http.ResponseWriter, filter Filter, vendor, slug string) []byte {
-	if filter == nil {
-		return nil
-	}
+func packageFilter(w http.ResponseWriter, filter filterMarshaler, vendor, slug string) []byte {
 	metadata, revalidate := filter.MarshalFilterFor(vendor, slug)
 	if revalidate {
 		w.Header().Set("Cache-Control", "no-cache")

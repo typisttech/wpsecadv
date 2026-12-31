@@ -1,22 +1,29 @@
 package closure_test
 
 import (
+	"os"
+	"strings"
 	"testing"
 
 	"github.com/typisttech/wpsecadv/internal/closure"
-	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
 func TestClosedPlugins(t *testing.T) {
 	t.Parallel()
-	plugins := closure.ClosedPlugins()
-	if len(plugins) == 0 {
+	const path = "../../data/roots/closed/plugins.txt"
+	plugins, err := closure.New(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	slugs := strings.Fields(string(data))
+	if len(slugs) == 0 {
 		t.Fatal("generated plugin list is empty")
 	}
-	for slug := range plugins {
-		if !composer.ValidNameSegment(slug) {
-			t.Fatalf("invalid plugin slug %q", slug)
-		}
+	for _, slug := range slugs {
 		for _, vendor := range []string{"wp-plugin", "wpackagist-plugin"} {
 			if data, _ := plugins.MarshalFilterFor(vendor, slug); len(data) == 0 {
 				t.Fatalf("missing closure for %s/%s", vendor, slug)

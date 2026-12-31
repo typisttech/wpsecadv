@@ -38,4 +38,4 @@ jobs:
           branch: "tastendruck/github_actions/closures/${{ github.ref_name }}"
           title: ":robot: Sync closed plugins from Roots WP Packages"
           labels: go-generate
-          add-paths: internal/closure/closed_gen.go
+          add-paths: data/roots/closed/plugins.txt

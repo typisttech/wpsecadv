@@ -2,10 +2,8 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"crypto/rand"
-	_ "embed"
 	"encoding/json/v2"
 	"errors"
 	"fmt"
@@ -13,21 +11,17 @@ import (
 	"net/http"
 	"os"
 	"slices"
-	"text/template"
+	"strings"
 	"time"
 
 	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
 const (
-	dst          = "closed_gen.go"
+	dir          = "../../data/roots/closed"
+	dst          = "plugins.txt"
 	inventoryURL = "https://wp-packages.org/api/packages/wp-plugin/closed"
 )
-
-//go:embed closed.tmpl
-var templateText string
-
-var tmpl = template.Must(template.New(dst).Parse(templateText)) //nolint:gochecknoglobals
 
 func main() {
 	if len(os.Args) != 1 {
@@ -70,18 +64,17 @@ func run(ctx context.Context) error {
 	slugs = slices.Compact(slugs)
 	log.Printf("Generating %s with %d closed plugins", dst, len(slugs))
 
-	var buf bytes.Buffer
-	if err := tmpl.Execute(&buf, slugs); err != nil {
-		return fmt.Errorf("generate %s: %w", dst, err)
+	if err := os.MkdirAll(dir, 0o750); err != nil {
+		return fmt.Errorf("create closure directory: %w", err)
 	}
-	root, err := os.OpenRoot(".")
+	root, err := os.OpenRoot(dir)
 	if err != nil {
 		return fmt.Errorf("open closure directory: %w", err)
 	}
 	defer root.Close()
 	stage := dst + "." + rand.Text() + ".tmp"
 	defer root.Remove(stage)
-	if err := root.WriteFile(stage, buf.Bytes(), 0o600); err != nil {
+	if err := root.WriteFile(stage, []byte(strings.Join(slugs, "\n")+"\n"), 0o600); err != nil {
 		return fmt.Errorf("stage %s: %w", dst, err)
 	}
 	if err := root.Rename(stage, dst); err != nil {

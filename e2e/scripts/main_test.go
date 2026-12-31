@@ -14,7 +14,6 @@ import (
 
 	"github.com/rogpeppe/go-internal/testscript"
 	"github.com/typisttech/wpsecadv/internal/advisory"
-	"github.com/typisttech/wpsecadv/internal/closure"
 	"github.com/typisttech/wpsecadv/internal/server"
 	"golang.org/x/mod/semver"
 )
@@ -96,18 +95,28 @@ func serverURL(t *testing.T) string {
 		return url
 	}
 
-	dir := os.Getenv("ADVISORIES_DIR")
-	if dir == "" {
-		dir = "assets/advisories"
-	}
-	if !filepath.IsAbs(dir) {
-		dir = filepath.Join("..", "..", dir)
-	}
+	dir := assetPath("ADVISORIES_DIR", "assets/advisories")
 	repo, err := advisory.NewRepo(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	srv := httptest.NewServer(server.New(repo, time.Now().UTC(), closure.ClosedPlugins()))
+	closed := assetPath("CLOSED_PLUGINS_FILE", "assets/closed-plugins.txt")
+	handler, err := server.New(repo, time.Now().UTC(), closed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(handler)
 	t.Cleanup(srv.Close)
 	return srv.URL
+}
+
+func assetPath(key, fallback string) string {
+	path := os.Getenv(key)
+	if path == "" {
+		path = fallback
+	}
+	if filepath.IsAbs(path) {
+		return path
+	}
+	return filepath.Join("..", "..", path)
 }

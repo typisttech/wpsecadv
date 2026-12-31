@@ -679,7 +679,7 @@ jobs:
 
 ## Self-host
 
-See [closure data and deployment](docs/closure-data.md) for the separate list of closed plugins.
+Run `mise run gen:assets` to build the advisory directory and [closed plugin list](docs/closure-data.md) from committed data. Ship both assets with the server. The Docker image includes both.
 
 ### Fly.io
 

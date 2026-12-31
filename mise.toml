@@ -175,7 +175,10 @@ run = 'go generate ./internal/packagist'
 run = 'go generate ./internal/closure'
 
 [tasks."gen:assets"]
-run = 'go generate ./internal/advisory'
+run = [
+  'go generate ./internal/advisory',
+  'cp data/roots/closed/plugins.txt assets/closed-plugins.txt',
+]
 
 [tasks.clean]
 depends = ["clean:*"]
