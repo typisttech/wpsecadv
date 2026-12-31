@@ -16,6 +16,12 @@ The short name that identifies a plugin or theme within its kind.
 **Advisory**:
 A notice describing which versions of one **component** are affected by a **vulnerability**. A vulnerability affecting two plugins gives rise to two advisories.
 
+**Advisory ID**:
+An identifier unique within a component's published advisory array (the combiner rejects duplicate IDs in that array), not necessarily across components.
+Wordfence advisory IDs include the source vulnerability ID and slug, but not the component kind.
+A plugin and theme with the same slug affected by the same Wordfence vulnerability can therefore share an advisory ID.
+Consumers comparing advisories across components must also retain component identity.
+
 **Source**:
 A provider of vulnerability reports, such as Wordfence. Different sources can report the same **vulnerability** under different identifiers.
 

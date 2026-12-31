@@ -2,7 +2,9 @@ package main
 
 import (
 	"context"
+	"errors"
 	"flag"
+	"io"
 	"log/slog"
 	"os"
 	"os/signal"
@@ -11,22 +13,31 @@ import (
 )
 
 func main() {
-	if err := run(); err != nil {
-		slog.Error("Combining advisories", "error", err)
-		os.Exit(1)
-	}
+	os.Exit(run(context.Background(), os.Args[1:], os.Stderr, slog.Default()))
 }
 
-func run() error {
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+func run(ctx context.Context, args []string, stderr io.Writer, logger *slog.Logger) int {
+	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
+
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
 
-	data := flag.String("data", "data", "Directory containing per-source advisories")
-	out := flag.String("out", "assets/advisories", "Directory for combined advisories")
-	tmp := flag.String("tmp", ".tmp", "Directory for staging snapshots on the destination filesystem")
-	flag.Parse()
+	flags := flag.NewFlagSet("gen", flag.ContinueOnError)
+	flags.SetOutput(stderr)
+	data := flags.String("data", "data", "Directory containing per-source advisories")
+	out := flags.String("out", "assets/advisories", "Directory for combined advisories")
+	tmp := flags.String("tmp", ".tmp", "Directory for staging snapshots on the destination filesystem")
+	if err := flags.Parse(args); err != nil {
+		if errors.Is(err, flag.ErrHelp) {
+			return 0
+		}
+		return 2
+	}
 
-	return combine(ctx, *data, *out, *tmp)
+	if err := combine(ctx, *data, *out, *tmp); err != nil {
+		logger.Error("Combining advisories", "error", err)
+		return 1
+	}
+	return 0
 }

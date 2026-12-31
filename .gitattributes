@@ -1,3 +1,2 @@
-*_gen.go        linguist-generated
-*_gen_test.go   linguist-generated
-/data           linguist-generated
+*_gen.go linguist-generated
+/data/** linguist-generated

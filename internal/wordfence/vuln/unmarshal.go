@@ -98,9 +98,8 @@ func (c *Copyrights) UnmarshalJSON(b []byte) error {
 	delete(raw, "message")
 
 	m := make(Copyrights, len(raw))
-	var cp Copyright
-
 	for k, v := range raw {
+		var cp Copyright
 		bs, err := json.Marshal(v)
 		if err != nil {
 			return err

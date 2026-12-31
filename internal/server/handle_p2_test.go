@@ -92,7 +92,7 @@ func TestP2(t *testing.T) {
 			}
 
 			if tt.wantCode == http.StatusInternalServerError {
-				assertCacheControl(t, rec, "public, max-age=3600")
+				assertCacheControl(t, rec, "no-store")
 			} else {
 				assertCacheControl(t, rec, defaultCacheControl)
 			}

@@ -488,9 +488,9 @@ Learn more at:
 > If you are hiring PHP / Ruby / Go developers,
 > contact me at https://typist.tech/contact/
 
-## Disable Policy Blocking
+## Disable Advisory Blocking
 
-Besides the one-off `--no-blocking` flag, you can persistently disable all policy blocking by:
+If you deliberately want to disable only security advisory blocking for a project, persistently configure:
 
 ```sh
 composer config policy.advisories.block false
@@ -510,11 +510,23 @@ Or, manually edit `composer.json`:
 }
 ```
 
+This setting leaves other policies, including cooldowns, active when configured.
+It does not disable advisory reporting.
+The broader one-off `--no-blocking` flag disables policy blocking for that command;
+use it only if you intend to bypass those other policies as well.
+
 ## Package Resolving
 
 Composer package names consist of `vendor` and `project`, e.g: `my-vendor/my-project` whereas WordPress themes and plugins are identified by `slug` only.
 
-WP Sec Adv matches Composer packages with WordPress themes & plugins by `project` and `slug`. For example:
+WP Sec Adv matches Composer packages with WordPress themes & plugins by `project` and `slug`.
+The `wp-plugin` and `wpackagist-plugin` vendors select plugins only;
+`wp-theme` and `wpackagist-theme` select themes only.
+The `wp-core` vendor and recognized WordPress core implementations select core advisories.
+For other vendors, WP Sec Adv first looks for theme advisories, then falls back to plugin advisories only if no theme advisory file exists.
+If a plugin and theme share a slug, this fallback can be ambiguous; use a canonical vendor when possible.
+
+For example:
 
 | Composer                            | WordPress          |
 | ----------------------------------- | ------------------ |

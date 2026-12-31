@@ -1,0 +1,110 @@
+env WORDFENCE_FEED_FILE=feed.json
+
+remotefeed 200 feed.json
+
+exec wordfence -data data -tmp staging
+
+requests 0
+
+cmpfilelist data/wordfence golden/wordfence
+
+cmp data/wordfence/core/example.json golden/wordfence/core/example.json.golden
+cmp data/wordfence/plugins/another/example.json golden/wordfence/plugins/another/example.json.golden
+cmp data/wordfence/plugins/shared/example.json golden/wordfence/plugins/shared/example.json.golden
+cmp data/wordfence/themes/shared/example.json golden/wordfence/themes/shared/example.json.golden
+
+-- data/wordfence/core/example.json --
+{"prior": true}
+-- data/wordfence/core/prior.json --
+{"prior": true}
+-- data/wordfence/plugins/another/example.json --
+{"prior": true}
+-- data/wordfence/plugins/another/prior.json --
+{"prior": true}
+-- data/wordfence/plugins/prior/prior.json --
+{"prior": true}
+-- data/wordfence/plugins/shared/example.json --
+{"prior": true}
+-- data/wordfence/plugins/shared/prior.json --
+{"prior": true}
+-- data/wordfence/themes/prior/prior.json --
+{"prior": true}
+-- data/wordfence/themes/shared/example.json --
+{"prior": true}
+-- data/wordfence/themes/shared/prior.json --
+{"prior": true}
+-- golden/wordfence/core/example.json.golden --
+{
+  "advisoryId": "WPSECADV/WF/example/wordpress",
+  "title": "Example",
+  "reportedAt": "2026-12-14 19:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "example"
+    }
+  ],
+  "affectedVersions": "*"
+}
+-- golden/wordfence/plugins/another/example.json.golden --
+{
+  "advisoryId": "WPSECADV/WF/example/another",
+  "title": "Example",
+  "reportedAt": "2026-12-14 19:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "example"
+    }
+  ],
+  "affectedVersions": "*"
+}
+-- golden/wordfence/plugins/shared/example.json.golden --
+{
+  "advisoryId": "WPSECADV/WF/example/shared",
+  "title": "Example",
+  "reportedAt": "2026-12-14 19:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "example"
+    }
+  ],
+  "affectedVersions": "<1.0|>2.0"
+}
+-- golden/wordfence/themes/shared/example.json.golden --
+{
+  "advisoryId": "WPSECADV/WF/example/shared",
+  "title": "Example",
+  "reportedAt": "2026-12-14 19:00:00",
+  "sources": [
+    {
+      "name": "Wordfence",
+      "remoteId": "example"
+    }
+  ],
+  "affectedVersions": "*"
+}
+-- feed.json --
+{
+  "example": {
+    "id":"example",
+    "title":"Example",
+    "published":"2026-12-14 19:00:00",
+    "software":[
+      {"type":"plugin","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"1.0"}}},
+      {"type":"plugin","slug":"Shared","affected_versions":{"b":{"from_version":"2.0","to_version":"*"}}},
+      {"type":"plugin","slug":"another","affected_versions":{"a":{"from_version":"*","to_version":"*"}}},
+      {"type":"theme","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"*"}}},
+      {"type":"core","slug":"wordpress","affected_versions":{"a":{"from_version":"*","to_version":"*"}}},
+      {"type":"core","slug":"wpmu","affected_versions":{"a":{"from_version":"*","to_version":"*"}}},
+      {"type":"other","slug":"unknown","affected_versions":{"a":{"from_version":"*","to_version":"*"}}}
+    ]
+  },
+  "incomplete": {
+    "id":"incomplete",
+    "software":[
+      {"type":"plugin","slug":"shared","affected_versions":{"a":{"from_version":"*","to_version":"*"}}}
+    ]
+  }
+}
