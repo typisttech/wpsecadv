@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http/httptest"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -20,6 +21,8 @@ import (
 )
 
 func TestScripts(t *testing.T) {
+	version := composerVersion(t)
+	t.Logf("Composer: %s", version)
 	srvURL := serverURL(t)
 	t.Logf("server URL: %q", srvURL)
 
@@ -64,23 +67,28 @@ func TestScripts(t *testing.T) {
 				return false, fmt.Errorf("unknown condition: %s", cond)
 			}
 
-			// This is set by the image.
-			cur := os.Getenv("COMPOSER_VERSION")
-			cur = "v" + cur
-			if cur == "" || !semver.IsValid(cur) {
-				// Assume latest composer version when running outside containers.
-				return true, nil
-			}
-
 			targ = "v" + targ + ".0"
 
 			if !semver.IsValid(targ) {
 				return false, fmt.Errorf("invalid composer version: %q", targ)
 			}
 
-			return semver.Compare(cur, targ) >= 0, nil
+			return semver.Compare(version, targ) >= 0, nil
 		},
 	})
+}
+
+func composerVersion(t *testing.T) string {
+	t.Helper()
+	out, err := exec.CommandContext(t.Context(), "composer", "--no-ansi", "--version").Output()
+	if err != nil {
+		t.Fatalf("composer --version: %v", err)
+	}
+	var version string
+	if _, err := fmt.Sscanf(string(out), "Composer version %s", &version); err != nil || !semver.IsValid("v"+version) {
+		t.Fatalf("unexpected composer --version output: %q", out)
+	}
+	return "v" + version
 }
 
 func serverURL(t *testing.T) string {
