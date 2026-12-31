@@ -29,6 +29,10 @@ func TestScripts(t *testing.T) {
 		us = true
 	}
 
+	fixtures, err := filepath.Abs("testdata/closure")
+	if err != nil {
+		t.Fatal(err)
+	}
 	testscript.Run(t, testscript.Params{
 		Dir: "testdata",
 		Cmds: map[string]func(*testscript.TestScript, bool, []string){
@@ -43,6 +47,7 @@ func TestScripts(t *testing.T) {
 				"COMPOSER_NO_BLOCKING=true",
 				"COMPOSER_ROOT_VERSION=0.0.1",
 				"WPSECADV_SERVER_URL="+srvURL,
+				"FIXTURES="+fixtures,
 			)
 
 			dir := os.Getenv("TESTSCRIPT_COMPOSER_CACHE_DIR")
@@ -102,8 +107,7 @@ func serverURL(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	closed := closure.ClosedPlugins()
-	srv := httptest.NewServer(server.New(repo, time.Now().UTC(), closed))
+	srv := httptest.NewServer(server.New(repo, time.Now().UTC(), closure.ClosedPlugins()))
 	t.Cleanup(srv.Close)
 	return srv.URL
 }

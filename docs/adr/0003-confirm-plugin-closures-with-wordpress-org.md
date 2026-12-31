@@ -1,25 +1,23 @@
 # Confirm plugin closures with WordPress.org
 
-Roots includes inactive plugins that WordPress.org cannot find. We use Roots for discovery and require a matching WordPress.org closure response before listing a plugin. Only a matching open response retires the entry, even if Roots drops the slug.
+Roots lists inactive plugins that WordPress.org sometimes cannot find. Blocking every slug from Roots would therefore block packages whose status we cannot confirm.
 
-The project maintainer approved use of the public Roots and WordPress.org APIs for [issue #770](https://github.com/typisttech/wpsecadv/issues/770). We publish the confirmed facts and credit both sources. We do not redistribute the raw inventory or claim a separate license grant from either provider.
+## Which plugins to list
 
-## Generation and testing
+We use the public [Roots and WordPress.org APIs](../closure-data.md#sources-and-coverage) with the maintainer’s approval for [issue #770](https://github.com/typisttech/wpsecadv/issues/770). Roots supplies candidates. Only a matching WordPress.org response can add or remove a plugin.
 
-We follow the `internal/packagist` layout. The `internal/closure` package owns its generator under `gen`. The [generated Go file](../../internal/closure/closed_gen.go) contains only a package constant with the sorted slugs. A multiline string keeps the compiler and linters from processing tens of thousands of individual literals. The handwritten filter builds its lookup from that constant and supplies Composer JSON.
+We recheck listed plugins even if Roots drops them. Inconclusive replies leave the list unchanged. This can prolong a block after a plugin reopens, but a temporary outage cannot lift a block.
 
-We keep only the slug list. Each refresh uses the previous list to recheck confirmed plugins, including those missing from Roots. The generator replaces the file in one rename. Tests check the generated slugs and the Composer finding for each supported vendor. They do not simulate the refresh process.
+The generator follows the `internal/packagist` layout. It publishes only [the sorted slugs](../../internal/closure/closed_gen.go) in one rename. We chose a single Go constant to keep the lookup and the input to the next refresh together. We omit per-plugin history, closure reasons, and the raw upstream responses. Operators must check WordPress.org for a plugin’s current status.
 
-Each Composer policy case has its own file in `e2e/scripts/testdata/*.txtar` and runs in the existing end-to-end job. The scripts check what Composer reports, installs, and blocks, including the effect on an existing lockfile. Each script controls which plugins the local repository lists as closed. A real plugin can then reopen without blocking deployment of the corrected snapshot.
+## What Composer sees
 
-## Serving Composer filters
+Closure is a separate, opt-in Composer filter. The HTTP server asks the filter for repository metadata, package findings, and whether a response needs revalidation. A cached miss for a supported vendor needs revalidation because a later refresh can list that plugin.
 
-The HTTP server accepts a Composer filter. The filter supplies the repository JSON. Each package lookup returns the filter JSON and a revalidation decision together. This keeps the list name, vendor mappings, and finding format in `internal/closure`. The server revalidates even a cached miss because a later snapshot can add a package to the list. Without a filter, the repository serves advisory metadata alone.
+Only `wp-plugin` and `wpackagist-plugin` have verified slug mappings. The advisory fallback for custom vendors could block unrelated packages if used for closures. Both supported vendors share the ID `WPSECADV/WPORG/CLOSED/PLUGIN/<slug>` across versions and closure periods.
 
-## Consequences
+## What we test
 
-A temporary outage can prolong a block after a plugin reopens. The list has no per-plugin verification dates or closure reasons. Check WordPress.org for the current status before acting on a finding. Expiring entries on a timer would also lift blocks on plugins that remain closed.
+Go tests check the compiled list and the metadata consumers receive. Each Composer scenario runs in its own `e2e/scripts/testdata/closure_*.txtar` file in the existing end-to-end job. The scripts share local package fixtures and control which plugins are listed. No test depends on a particular real plugin staying closed.
 
-Each finding has a stable ID, `WPSECADV/WPORG/CLOSED/PLUGIN/<slug>`. The ID identifies the plugin across versions and closure periods. An exception also applies if the plugin reopens and closes again.
-
-We limit matches to the two plugin vendors with known slug mappings. Applying the advisory fallback to a custom vendor could block an unrelated package with the same name.
+Upgrade cases start the server without a filter, then enable it at the same URL. This lets Composer use its existing lockfile. We check audit results, exit codes, installation, dependency resolution, and whether the lockfile changed.

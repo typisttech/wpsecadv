@@ -46,7 +46,13 @@ For Composer 2.11.4, use this configuration to fail audits and block both update
 }
 ```
 
-Omit `block-scope` to block updates, including dependency resolution during `require` and `remove`. Set it to `"install"` for installs alone. **Composer 2.10.3 ignores custom block scopes.** Both values block updates and allow locked installs in that version.
+Choose when to block a plugin with `block-scope`. Updates include dependency resolution during `require` and `remove`.
+
+| `block-scope` | Composer 2.10.3 blocks | Composer 2.11.4 blocks |
+| --- | --- | --- |
+| Omitted | Updates | Updates |
+| `"install"` | Updates | Locked installs |
+| `"all"` | Updates | Updates and locked installs |
 
 To allow one plugin while keeping audit reports, add an exception inside `wp-org-closed`. Replace the sample slug and record why you accept the exception.
 

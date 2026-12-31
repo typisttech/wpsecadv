@@ -1,6 +1,4 @@
 # Composer 2.10 treats every custom blocking scope as update-only.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-mkdir advisories
 publish example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit

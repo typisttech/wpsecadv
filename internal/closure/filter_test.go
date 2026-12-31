@@ -1,75 +1,97 @@
 package closure_test
 
 import (
-	"io/fs"
+	"encoding/json/v2"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
+	"github.com/google/go-cmp/cmp"
+	"github.com/typisttech/wpsecadv/internal/advisory"
 	"github.com/typisttech/wpsecadv/internal/closure"
 	"github.com/typisttech/wpsecadv/internal/server"
 )
 
-type stubStore struct {
-	data map[string][]byte
-	err  error
-}
-
-func (s *stubStore) MarshalAdvisoriesFor(vendor, slug string) ([]byte, error) {
-	if s.err != nil {
-		return nil, s.err
-	}
-	key := vendor + "/" + slug
-	if b, ok := s.data[key]; ok {
-		return b, nil
-	}
-
-	return nil, fs.ErrNotExist
-}
-
-func TestP2_ClosedPlugins(t *testing.T) {
+func TestPluginMetadata(t *testing.T) {
 	t.Parallel()
-	const defaultCache = "public, max-age=43200, stale-while-revalidate=3600"
-	const advisory = `[{"advisoryId":"WPSECADV/1","affectedVersions":"*"}]`
-	const filter = `,"filter":{"wp-org-closed":[{"constraint":"*","url":"https://wordpress.org/plugins/example/","reason":"WordPress.org reports this plugin closed","id":"WPSECADV/WPORG/CLOSED/PLUGIN/example"}]}`
-	const prefix = `{"packages":[],"security-advisories":`
+	dir := t.TempDir()
+	// A directory in place of advisory data must surface a read error.
+	if err := os.MkdirAll(filepath.Join(dir, "plugins", "broken.json"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	const advisoryJSON = `[{"advisoryId":"existing"}]`
+	path := filepath.Join(dir, "plugins", "affected.json")
+	if err := os.WriteFile(path, []byte(advisoryJSON), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	repo, err := advisory.NewRepo(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	handler := server.New(repo, time.Now(), closure.NewFilter([]string{"example", "affected", "broken"}))
+	const cacheable = "public, max-age=43200, stale-while-revalidate=3600"
+	const advisoryOnly = `{"packages":[],"security-advisories":` + advisoryJSON + `}`
 	for _, tc := range []struct {
-		path        string
-		code        int
-		body, cache string
-		err         error
+		pkg    string
+		status int
+		want   string
+		cache  string
 	}{
-		{"wp-plugin/example", 200, prefix + advisory + filter + "}", "no-cache", nil},
-		{"wpackagist-plugin/example", 200, prefix + "[]" + filter + "}", "no-cache", nil},
-		{"mirror/example", 200, prefix + advisory + "}", defaultCache, nil},
-		{"wp-theme/example", 404, "", defaultCache, nil},
-		{"wp-core/example", 404, "", defaultCache, nil},
-		{"wp-plugin-other/example", 404, "", defaultCache, nil},
-		{"wpac%E2%84%AAagist-plugin/example", 404, "", "no-cache", nil},
-		{"WP-PLUGIN/example", 200, prefix + advisory + "}", "no-cache", nil},
-		{"wp-plugin/EXAMPLE", 200, prefix + advisory + "}", "no-cache", nil},
-		{"wp-plugin/absent", 404, "", "no-cache", nil},
-		{"wp-plugin/example~dev", 404, "", "no-cache", nil},
-		{"wp-plugin/a%2Fb", 404, "", "no-cache", nil},
-		{"wp-plugin/example", 500, "", "no-store", fs.ErrPermission},
+		{"wp-plugin/example", 200, withClosure("example", "[]"), "no-cache"},
+		{"wpackagist-plugin/affected", 200, withClosure("affected", advisoryJSON), "no-cache"},
+		{"mirror/affected", 200, advisoryOnly, cacheable},
+		{"WP-PLUGIN/affected", 200, advisoryOnly, "no-cache"},
+		{"wp-plugin/AFFECTED", 200, advisoryOnly, "no-cache"},
+		{"wp-theme/example", 404, "", cacheable},
+		{"wp-core/example", 404, "", cacheable},
+		{"wp-plugin/broken", 500, "", "no-store"},
+		{"wp-plugin/absent", 404, "", "no-cache"},
+		{"wp-plugin/example~dev", 404, "", "no-cache"},
+		{"wpac%E2%84%AAagist-plugin/example", 404, "", "no-cache"},
 	} {
-		t.Run(tc.path, func(t *testing.T) {
-			t.Parallel()
-			store := &stubStore{
-				data: map[string][]byte{"wp-plugin/example": []byte(advisory), "mirror/example": []byte(advisory)},
-				err:  tc.err,
-			}
-			srv := server.New(store, time.Now(), closure.Filter{"example": true, "a/b": true})
+		t.Run(tc.pkg, func(t *testing.T) {
 			rec := httptest.NewRecorder()
-			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/"+tc.path+".json", http.NoBody)
-			srv.ServeHTTP(rec, req)
-			if rec.Code != tc.code || (tc.body != "" && rec.Body.String() != tc.body) {
-				t.Fatalf("got %d %s, want %d %s", rec.Code, rec.Body.String(), tc.code, tc.body)
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/"+tc.pkg+".json", http.NoBody)
+			handler.ServeHTTP(rec, req)
+			if rec.Code != tc.status {
+				t.Fatalf("got %d %s, want %d", rec.Code, rec.Body.String(), tc.status)
 			}
 			if got := rec.Header().Get("Cache-Control"); got != tc.cache {
 				t.Errorf("Cache-Control = %q, want %q", got, tc.cache)
 			}
+			if tc.want != "" {
+				assertMetadata(t, tc.want, rec.Body.Bytes())
+			}
 		})
 	}
+}
+
+func assertMetadata(t *testing.T, expected string, body []byte) {
+	t.Helper()
+	var want, got any
+	if err := json.Unmarshal([]byte(expected), &want); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(body, &got); err != nil {
+		t.Fatal(err)
+	}
+	if diff := cmp.Diff(want, got); diff != "" {
+		t.Errorf("package metadata (-want +got):\n%s", diff)
+	}
+}
+
+func withClosure(slug, advisories string) string {
+	return `{
+		"packages": [],
+		"security-advisories": ` + advisories + `,
+		"filter": {"wp-org-closed": [{
+			"id": "WPSECADV/WPORG/CLOSED/PLUGIN/` + slug + `",
+			"constraint": "*",
+			"url": "https://wordpress.org/plugins/` + slug + `/",
+			"reason": "WordPress.org reports this plugin closed"
+		}]}
+	}`
 }

@@ -1,6 +1,5 @@
 # A failing audit alone must still allow install and update.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-mkdir advisories
+cp $FIXTURES/wpackagist.json composer.json
 publish example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
@@ -14,14 +13,3 @@ exec composer install
 cmp composer.lock original.lock
 rm composer.lock vendor
 exec composer update --no-audit
-
--- composer.json --
-{
-    "name": "test/opt-in",
-    "repositories": [
-        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
-        {"packagist.org":false}
-    ],
-    "config": {"secure-http":false},
-    "require": {"wpackagist-plugin/example":"1.0.0"}
-}

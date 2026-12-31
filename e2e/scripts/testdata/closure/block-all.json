@@ -1,0 +1,12 @@
+{
+    "name": "test/scopes",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
+    },
+    "require": {"wp-plugin/example":"1.0.0"}
+}

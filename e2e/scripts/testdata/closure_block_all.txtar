@@ -1,6 +1,5 @@
 # Block both install and update on Composer 2.11 and later.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-mkdir advisories
+cp $FIXTURES/block-all.json composer.json
 publish example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
@@ -15,17 +14,3 @@ cmp composer.lock original.lock
 rm composer.lock vendor
 exitcode 2 composer update --no-audit
 stderr wp-org-closed
-
--- composer.json --
-{
-    "name": "test/scopes",
-    "repositories": [
-        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
-        {"packagist.org":false}
-    ],
-    "config": {
-        "secure-http":false,
-        "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
-    },
-    "require": {"wp-plugin/example":"1.0.0"}
-}

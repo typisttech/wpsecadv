@@ -1,6 +1,5 @@
 # Report without failing the audit or blocking resolution.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-mkdir advisories
+cp $FIXTURES/wpackagist.json composer.json
 publish example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
@@ -8,23 +7,12 @@ cp composer.lock original.lock
 exec composer config policy.wp-org-closed.block false
 exec composer config policy.wp-org-closed.audit report
 exec composer audit --locked --format=json
-stdout '"listName": "wp-org-closed"'
-stdout '"packageName": "wpackagist-plugin/example"'
-stdout '"id": "WPSECADV/WPORG/CLOSED/PLUGIN/example"'
-stdout '"advisories": \[\]'
+stdout '"listName":\s*"wp-org-closed"'
+stdout '"packageName":\s*"wpackagist-plugin/example"'
+stdout '"id":\s*"WPSECADV/WPORG/CLOSED/PLUGIN/example"'
+stdout '"advisories":\s*\[\]'
 rm vendor
 exec composer install
 cmp composer.lock original.lock
 rm composer.lock vendor
 exec composer update --no-audit
-
--- composer.json --
-{
-    "name": "test/opt-in",
-    "repositories": [
-        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
-        {"packagist.org":false}
-    ],
-    "config": {"secure-http":false},
-    "require": {"wpackagist-plugin/example":"1.0.0"}
-}

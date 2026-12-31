@@ -33,6 +33,3 @@ A plugin that WordPress.org reports as closed, including a disabled plugin. Clos
 
 **Closure candidate**:
 A plugin **slug** to check with WordPress.org. A candidate can be open, closed, or have an unknown status.
-
-**Closure observation**:
-A confirmation from WordPress.org that a plugin is closed. An inconclusive check leaves the last observation in effect until WordPress.org confirms that the plugin has reopened.

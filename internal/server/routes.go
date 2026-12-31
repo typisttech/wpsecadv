@@ -1,17 +1,17 @@
 package server
 
 import (
-	"bytes"
 	_ "embed"
 	"net/http"
+	"strings"
 	"time"
 )
 
 //go:embed static/packages.json
-var baseManifest []byte
+var baseManifest string
 
 //go:embed static/robots.txt
-var robots []byte
+var robots string
 
 func addRoutes(mux *http.ServeMux, store AdvisoriesMarshaler, filter Filter) {
 	mux.HandleFunc("GET /p2/{vendor}/{file}", handleP2(store, filter))
@@ -19,29 +19,23 @@ func addRoutes(mux *http.ServeMux, store AdvisoriesMarshaler, filter Filter) {
 	mux.HandleFunc("GET /packages.json", serveFile("packages.json", manifest(filter)))
 	mux.HandleFunc("GET /robots.txt", serveFile("robots.txt", robots))
 
-	// In case someone clicks form composer.json, redirect them to the GitHub repo.
 	mux.Handle("GET /{$}", http.RedirectHandler("https://github.com/typisttech/wpsecadv", http.StatusFound))
 }
 
-func serveFile(name string, data []byte) http.HandlerFunc {
+func serveFile(name, data string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(data))
+		http.ServeContent(w, r, name, time.Time{}, strings.NewReader(data))
 	}
 }
 
-func manifest(filter Filter) []byte {
+func manifest(filter Filter) string {
 	if filter == nil {
 		return baseManifest
 	}
 	// Extend the embedded object once at startup.
-	prefix, ok := bytes.CutSuffix(bytes.TrimSpace(baseManifest), []byte("}"))
+	prefix, ok := strings.CutSuffix(strings.TrimSpace(baseManifest), "}")
 	if !ok {
 		panic("invalid embedded packages.json")
 	}
-	var data bytes.Buffer
-	data.Write(bytes.TrimSpace(prefix))
-	data.WriteString(",\n  \"filter\": ")
-	data.Write(filter.MarshalFilter())
-	data.WriteString("\n}\n")
-	return data.Bytes()
+	return strings.TrimSpace(prefix) + `,"filter":` + string(filter.MarshalFilter()) + "}\n"
 }

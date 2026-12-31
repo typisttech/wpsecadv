@@ -23,15 +23,8 @@ func handleP2(store AdvisoriesMarshaler, filter Filter) http.HandlerFunc {
 		rawFile := r.PathValue("file")
 		file := strings.ToLower(rawFile)
 		slug, ok := strings.CutSuffix(file, ".json")
-		var metadata []byte
-		if filter != nil {
-			var revalidate bool
-			metadata, revalidate = filter.MarshalFilterFor(vendor, slug)
-			if revalidate {
-				w.Header().Set("Cache-Control", "no-cache")
-			}
-		}
-		if !ok || !validPackage(vendor, slug) {
+		metadata := packageFilter(w, filter, vendor, slug)
+		if !ok || !composer.ValidNameSegment(vendor) || !composer.ValidNameSegment(slug) {
 			http.NotFound(w, r)
 			return
 		}
@@ -40,31 +33,36 @@ func handleP2(store AdvisoriesMarshaler, filter Filter) http.HandlerFunc {
 		if rawVendor != vendor || rawFile != file {
 			metadata = nil
 		}
-		servePackage(w, r, store, vendor, slug, metadata)
+		advisories, err := store.MarshalAdvisoriesFor(vendor, slug)
+		if errors.Is(err, fs.ErrNotExist) {
+			if len(metadata) == 0 {
+				http.NotFound(w, r)
+				return
+			}
+			advisories = []byte("[]")
+		} else if err != nil {
+			slog.ErrorContext(r.Context(), "Reading advisories", "vendor", vendor, "slug", slug, "error", err)
+			w.Header().Set("Cache-Control", "no-store")
+			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
+			return
+		}
+
+		writePackage(w, advisories, metadata)
 	}
 }
 
-func servePackage(
-	w http.ResponseWriter,
-	r *http.Request,
-	store AdvisoriesMarshaler,
-	vendor, slug string,
-	metadata []byte,
-) {
-	advisories, err := store.MarshalAdvisoriesFor(vendor, slug)
-	if errors.Is(err, fs.ErrNotExist) {
-		if len(metadata) == 0 {
-			http.NotFound(w, r)
-			return
-		}
-		advisories = []byte("[]")
-	} else if err != nil {
-		slog.ErrorContext(r.Context(), "Reading advisories", "vendor", vendor, "slug", slug, "error", err)
-		w.Header().Set("Cache-Control", "no-store")
-		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
-		return
+func packageFilter(w http.ResponseWriter, filter Filter, vendor, slug string) []byte {
+	if filter == nil {
+		return nil
 	}
+	metadata, revalidate := filter.MarshalFilterFor(vendor, slug)
+	if revalidate {
+		w.Header().Set("Cache-Control", "no-cache")
+	}
+	return metadata
+}
 
+func writePackage(w http.ResponseWriter, advisories, metadata []byte) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
 
@@ -77,8 +75,4 @@ func servePackage(
 		w.Write(metadata)
 	}
 	w.Write([]byte(`}`))
-}
-
-func validPackage(vendor, slug string) bool {
-	return composer.ValidNameSegment(slug) && composer.ValidNameSegment(vendor)
 }

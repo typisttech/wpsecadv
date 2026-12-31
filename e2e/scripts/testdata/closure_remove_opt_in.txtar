@@ -1,6 +1,5 @@
 # Remove opt-in without recreating the lock.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-mkdir advisories
+cp $FIXTURES/wpackagist.json composer.json
 publish example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
@@ -21,17 +20,5 @@ exec composer require wp-plugin/control:1.0.0
 ! stderr wp-org-closed
 exec composer remove wp-plugin/control
 ! stderr wp-org-closed
-grep '"name": "wpackagist-plugin/example"' composer.lock
-! grep '"name": "wp-plugin/control"' composer.lock
-
--- composer.json --
-{
-    "name": "test/opt-in",
-    "repositories": [
-        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
-        {"type":"package","package":{"name":"wp-plugin/control","type":"metapackage","version":"1.0.0"}},
-        {"packagist.org":false}
-    ],
-    "config": {"secure-http":false},
-    "require": {"wpackagist-plugin/example":"1.0.0"}
-}
+grep '"name":\s*"wpackagist-plugin/example"' composer.lock
+! grep '"name":\s*"wp-plugin/control"' composer.lock

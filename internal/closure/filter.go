@@ -33,7 +33,7 @@ func (f Filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
 		return nil, false
 	}
 	if !f[slug] || !composer.ValidNameSegment(slug) {
-		// A later snapshot can list a previously absent plugin.
+		// A later refresh can add this plugin to the list.
 		return nil, true
 	}
 	// ValidNameSegment restricts slugs to JSON and URL safe ASCII.

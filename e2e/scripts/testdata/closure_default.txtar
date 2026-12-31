@@ -1,12 +1,11 @@
 # A metadata-only repository leaves package resolution and audits unchanged.
-env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-mkdir advisories
+cp $FIXTURES/wpackagist.json composer.json
 publish example
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
 ! stderr wp-org-closed
-grep '"name": "wpackagist-plugin/example"' composer.lock
-grep '"version": "1.0.0"' composer.lock
+grep '"name":\s*"wpackagist-plugin/example"' composer.lock
+grep '"version":\s*"1.0.0"' composer.lock
 cp composer.lock original.lock
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
@@ -14,14 +13,3 @@ rm vendor
 exec composer install
 ! stderr wp-org-closed
 cmp composer.lock original.lock
-
--- composer.json --
-{
-    "name": "test/opt-in",
-    "repositories": [
-        {"type":"package","package":{"name":"wpackagist-plugin/example","type":"metapackage","version":"1.0.0"}},
-        {"packagist.org":false}
-    ],
-    "config": {"secure-http":false},
-    "require": {"wpackagist-plugin/example":"1.0.0"}
-}

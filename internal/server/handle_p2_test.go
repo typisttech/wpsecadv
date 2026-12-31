@@ -5,7 +5,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
-	"time"
 )
 
 func TestP2(t *testing.T) {
@@ -100,19 +99,4 @@ func TestP2(t *testing.T) {
 			assertLastModified(t, rec, modTime)
 		})
 	}
-}
-
-func TestP2_Filter(t *testing.T) {
-	t.Parallel()
-	srv := New(&stubStore{}, time.Time{}, testFilter{})
-	rec := httptest.NewRecorder()
-	srv.ServeHTTP(
-		rec,
-		httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/example/listed.json", http.NoBody),
-	)
-	const want = `{"packages":[],"security-advisories":[],"filter":{"example-list":[{"constraint":"*","id":"example/1"}]}}`
-	if rec.Code != http.StatusOK || rec.Body.String() != want {
-		t.Fatalf("got %d %s, want 200 %s", rec.Code, rec.Body.String(), want)
-	}
-	assertCacheControl(t, rec, "no-cache")
 }

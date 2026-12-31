@@ -1,0 +1,9 @@
+{
+    "name": "test/mixed",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/affected","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {"secure-http":false},
+    "require": {"wp-plugin/affected":"1.0.0"}
+}

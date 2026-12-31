@@ -25,6 +25,7 @@ import (
 
 const (
 	dst          = "closed_gen.go"
+	batchSize    = 100
 	inventoryURL = "https://wp-packages.org/api/packages/wp-plugin/closed"
 	pluginsURL   = "https://api.wordpress.org/plugins/info/1.2/"
 )
@@ -66,7 +67,7 @@ func run(ctx context.Context, client *http.Client) error {
 		return err
 	}
 	unknown := 0
-	for batch := range slices.Chunk(slugs, 100) {
+	for batch := range slices.Chunk(slugs, batchSize) {
 		if batch[0] != slugs[0] {
 			if err := wait(ctx, time.Second); err != nil {
 				return err
@@ -136,9 +137,7 @@ func candidates(ctx context.Context, client *http.Client, closed map[string]bool
 	if len(unique) == 0 {
 		return nil, errors.New("empty or invalid inventory")
 	}
-	for slug := range closed {
-		unique[slug] = true
-	}
+	maps.Copy(unique, closed)
 	return slices.Sorted(maps.Keys(unique)), nil
 }
 
