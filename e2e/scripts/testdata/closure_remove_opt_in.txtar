@@ -1,5 +1,4 @@
 # Removing opt-in stops closure reports and blocking.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exec composer update --no-install --no-blocking
 exitcode 1 composer audit --locked --format=json
@@ -8,11 +7,11 @@ stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 exec composer config --unset policy.wp-org-closed
 exec composer audit --locked --format=json
 ! stdout wp-org-closed
+exec composer require --no-install wp-plugin/scroll-watcher:1.0.0
+! stderr wp-org-closed
+exec composer remove --no-install wp-plugin/scroll-watcher
+! stderr wp-org-closed
 exec composer install
-exec composer require wp-plugin/scroll-watcher:1.0.0
-! stderr wp-org-closed
-exec composer remove wp-plugin/scroll-watcher
-! stderr wp-org-closed
 
 -- composer.json --
 {

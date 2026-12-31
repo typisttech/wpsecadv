@@ -1,5 +1,4 @@
 # Upgrading the repository preserves a locked project without opt-in.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest
 exec composer update --no-install
 exec composer audit --locked --format=json
@@ -7,12 +6,12 @@ exec composer audit --locked --format=json
 exec composer install
 
 manifest --enable-closures
-exec composer audit --locked --format=json
+exec composer audit --no-cache --locked --format=json
 ! stdout wp-org-closed
 rm vendor
-exec composer install
+exec composer install --no-cache
 ! stderr 'lock file is not up to date'
-exec composer update --no-install
+exec composer update --no-cache --no-install
 ! stderr wp-org-closed
 
 -- composer.json --

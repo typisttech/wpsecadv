@@ -1,5 +1,4 @@
 # A package can have both an advisory and a closure finding.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exec composer update --no-install --no-blocking
 exitcode 1 composer audit --locked --format=json

@@ -1,5 +1,4 @@
 # An unrelated custom policy leaves closures alone.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exec composer update --no-install
 ! stderr wp-org-closed

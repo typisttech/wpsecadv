@@ -1,5 +1,4 @@
 # Report without failing the audit or blocking resolution.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exec composer update --no-install
 exec composer audit --locked --format=json

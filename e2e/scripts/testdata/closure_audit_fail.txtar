@@ -1,5 +1,4 @@
 # A failing audit alone must still allow install and update.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exec composer update --no-install
 exitcode 1 composer audit --locked --format=json

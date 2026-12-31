@@ -1,5 +1,4 @@
 # A repository cannot opt the project in.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exec composer update --no-install
 ! stderr wp-org-closed

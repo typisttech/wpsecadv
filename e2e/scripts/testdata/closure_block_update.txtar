@@ -1,5 +1,4 @@
 # Default strict scope blocks only resolution.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exitcode 2 composer update
 stderr wp-org-closed

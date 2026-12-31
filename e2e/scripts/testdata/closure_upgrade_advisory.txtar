@@ -1,5 +1,4 @@
 # Upgrading the repository preserves advisory findings and blocking.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest
 exec composer update --no-install --no-blocking
 exitcode 1 composer audit --locked --format=json
@@ -10,14 +9,14 @@ stderr 'security advisories'
 exec composer install
 
 manifest --enable-closures
-exitcode 1 composer audit --locked --format=json
+exitcode 1 composer audit --no-cache --locked --format=json
 stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
 ! stdout wp-org-closed
-exitcode 2 composer update
+exitcode 2 composer update --no-cache
 stderr 'security advisories'
 ! stderr wp-org-closed
 rm vendor
-exec composer install
+exec composer install --no-cache
 ! stderr 'lock file is not up to date'
 
 -- composer.json --

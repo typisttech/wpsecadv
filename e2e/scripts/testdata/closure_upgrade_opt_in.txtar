@@ -1,5 +1,4 @@
 # The same project policy starts reporting when the server enables the list.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest
 exec composer update --no-install
 
@@ -7,7 +6,7 @@ exec composer audit --locked --format=json
 ! stdout wp-org-closed
 
 manifest --enable-closures
-exitcode 1 composer audit --locked --format=json
+exitcode 1 composer audit --no-cache --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 
 -- composer.json --

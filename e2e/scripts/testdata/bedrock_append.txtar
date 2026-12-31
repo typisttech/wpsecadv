@@ -4,7 +4,7 @@ cd bedrock
 exec composer config --quiet secure-http false
 exec composer repo --quiet --append add wpsecadv composer ${WPSECADV_SERVER_URL}
 
-exec composer require --quiet --no-install wp-plugin/woocommerce:10.0.0
+exec composer require --quiet --no-install --no-blocking wp-plugin/woocommerce:10.0.0
 
 ! exec composer audit --locked --format=json
 

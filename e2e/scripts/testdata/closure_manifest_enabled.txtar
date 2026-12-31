@@ -1,5 +1,4 @@
 # An enabled list and strict project policy block updates and, on Composer 2.11+, installs.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exitcode 2 composer update
 stderr wp-org-closed

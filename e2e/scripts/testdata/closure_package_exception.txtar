@@ -1,5 +1,4 @@
 # A package exception can allow installation while retaining the audit finding.
-env COMPOSER_NO_BLOCKING=0 COMPOSER_CACHE_DIR=$devnull
 manifest --enable-closures
 exec composer update --no-install
 exitcode 1 composer audit --locked --format=json
