@@ -1,6 +1,7 @@
 package closure
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -23,6 +24,9 @@ func New(path string) (*filter, error) { //nolint:revive // Callers only need Ma
 	data, err := root.ReadFile(filepath.Base(path))
 	if err != nil {
 		return nil, fmt.Errorf("read list: %w", err)
+	}
+	if len(data) == 0 {
+		return nil, errors.New("closed plugin list is empty")
 	}
 	closed := make(map[string]bool)
 	for line := range strings.Lines(string(data)) {

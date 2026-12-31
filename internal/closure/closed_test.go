@@ -3,6 +3,7 @@ package closure_test
 import (
 	"bytes"
 	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/typisttech/wpsecadv/internal/closure"
@@ -35,13 +36,13 @@ func TestClosedPlugins(t *testing.T) {
 	}
 }
 
-func TestClosedPluginsNotEmpty(t *testing.T) {
+func TestNewRejectsEmptyList(t *testing.T) {
 	t.Parallel()
-	data, err := os.ReadFile(closedPluginsPath)
-	if err != nil {
+	path := filepath.Join(t.TempDir(), "plugins.txt")
+	if err := os.WriteFile(path, nil, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if len(bytes.TrimSpace(data)) == 0 {
-		t.Fatal("generated plugin list is empty")
+	if _, err := closure.New(path); err == nil {
+		t.Fatal("expected an error for an empty plugin list")
 	}
 }
