@@ -32,4 +32,4 @@ _artifacts/
 /data/*.lock
 
 /internal/closure.lock
-/internal/closure/.refresh-*/
+/internal/closure/closed_gen.go.*.tmp

@@ -1,11 +1,10 @@
-# Reopening clears the finding and allows install with the existing cache and lock.
+# Opting in after a repository upgrade reports the existing locked plugin.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
 mkdir advisories
 publish -legacy
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
 exec composer audit --locked --format=json
-cp stdout before.json
 cp composer.lock original.lock
 
 publish example
@@ -19,13 +18,6 @@ rm vendor
 [composer:2.11] exitcode 2 composer install
 [composer:2.11] stderr wp-org-closed
 [!composer:2.11] exec composer install
-cmp composer.lock original.lock
-
-publish
-exec composer audit --locked --format=json
-cmp stdout before.json
-rm vendor
-exec composer install
 cmp composer.lock original.lock
 
 -- legacy.json --

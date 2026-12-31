@@ -679,7 +679,7 @@ jobs:
 
 ## Self-host
 
-See [closure data and deployment](docs/closure-data.md) for the separate plugin closure snapshot.
+See [closure data and deployment](docs/closure-data.md) for the separate list of closed plugins.
 
 ### Fly.io
 

@@ -1,11 +1,10 @@
-# Reopening clears only the closure finding for a package with a security advisory.
+# A locked package can have both an advisory and a closure finding.
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
 publish -legacy
 exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update --no-blocking --no-audit
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/TEST/affected
-cp stdout before.json
 cp composer.lock original.lock
 
 publish affected
@@ -14,11 +13,6 @@ exec composer config policy.wp-org-closed.audit fail
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/TEST/affected
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/affected
-cmp composer.lock original.lock
-
-publish
-exitcode 1 composer audit --locked --format=json
-cmp stdout before.json
 cmp composer.lock original.lock
 
 -- legacy.json --

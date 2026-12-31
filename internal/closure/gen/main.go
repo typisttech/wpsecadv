@@ -1,13 +1,13 @@
-// Command gen refreshes the closure snapshot for the next build.
+// Command gen refreshes the closed plugin list for the next build.
 package main
 
 import (
 	"bytes"
 	"context"
+	"crypto/rand"
 	_ "embed"
 	"encoding/json/v2"
 	"errors"
-	"flag"
 	"fmt"
 	"log"
 	"maps"
@@ -24,8 +24,9 @@ import (
 )
 
 const (
-	dst     = "closed_gen.go"
-	history = "snapshot.json"
+	dst          = "closed_gen.go"
+	inventoryURL = "https://wp-packages.org/api/packages/wp-plugin/closed"
+	pluginsURL   = "https://api.wordpress.org/plugins/info/1.2/"
 )
 
 //go:embed closed.tmpl
@@ -34,18 +35,13 @@ var templateText string
 var tmpl = template.Must(template.New(dst).Parse(templateText)) //nolint:gochecknoglobals
 
 func main() {
-	offline := flag.Bool("offline", false, "rebuild the slug list from snapshot.json without fetching data")
-	flag.Parse()
 	client := &http.Client{Timeout: 30 * time.Second}
-	if *offline {
-		client = nil
-	}
-	if err := run(context.Background(), client, Inventory, Source); err != nil {
+	if err := run(context.Background(), client); err != nil {
 		log.Fatalf("refresh closures: %q", err)
 	}
 }
 
-func run(ctx context.Context, client *http.Client, inventory, source string) error {
+func run(ctx context.Context, client *http.Client) error {
 	unlock, err := lockedfile.MutexAt("../closure.lock").Lock()
 	if err != nil {
 		return fmt.Errorf("lock closures: %w", err)
@@ -58,25 +54,15 @@ func run(ctx context.Context, client *http.Client, inventory, source string) err
 	defer root.Close()
 	ctx, cancel := context.WithTimeout(ctx, time.Hour)
 	defer cancel()
-	now := time.Now().UTC().Truncate(time.Second)
-	data, err := root.ReadFile(history)
-	if err != nil {
-		return fmt.Errorf("read previous snapshot: %w", err)
-	}
-	s, err := Parse(data)
-	if err != nil {
-		return fmt.Errorf("previous snapshot: %w", err)
-	}
-	if client == nil {
-		return publish(root, s, nil)
-	}
-	slugs, err := candidates(ctx, client, inventory, &s)
+	closed, err := previousList(root)
 	if err != nil {
 		return err
 	}
-	s.Checked = now
-	s.Candidates = len(slugs)
-	s.Unknown = 0
+	slugs, err := candidates(ctx, client, closed)
+	if err != nil {
+		return err
+	}
+	unknown := 0
 	for batch := range slices.Chunk(slugs, 100) {
 		if batch[0] != slugs[0] {
 			if err := wait(ctx, time.Second); err != nil {
@@ -88,29 +74,48 @@ func run(ctx context.Context, client *http.Client, inventory, source string) err
 			"request[slugs]":            {strings.Join(batch, ",")},
 			"request[fields][sections]": {"0"},
 		}
-		body, status, err := fetch(ctx, client, source+"?"+query.Encode(), true)
+		body, status, err := fetch(ctx, client, pluginsURL+"?"+query.Encode(), true)
 		if err != nil {
 			return err
 		}
-		if err := observe(&s, batch, body, status); err != nil {
+		n, err := observe(closed, batch, body, status)
+		if err != nil {
 			return err
 		}
+		unknown += n
 	}
-	if s.Unknown == s.Candidates {
+	if unknown == len(slugs) {
 		return errors.New("no conclusive WordPress.org responses")
 	}
 	if err := ctx.Err(); err != nil {
 		return fmt.Errorf("before publication: %w", err)
 	}
-	data, err = s.marshal()
-	if err != nil {
-		return err
-	}
-	return publish(root, s, data)
+	log.Printf("%d candidates, %d closed, %d unknown", len(slugs), len(closed), unknown)
+	return publish(root, closed)
 }
 
-func candidates(ctx context.Context, client *http.Client, inventory string, s *Snapshot) ([]string, error) {
-	data, _, err := fetch(ctx, client, inventory, false)
+// Read the latest list after acquiring the refresh lock.
+func previousList(root *os.Root) (map[string]bool, error) {
+	data, err := root.ReadFile(dst)
+	if err != nil {
+		return nil, fmt.Errorf("read %s: %w", dst, err)
+	}
+	parts := strings.Split(string(data), "`")
+	if len(parts) != 3 {
+		return nil, fmt.Errorf("invalid slug list in %s", dst)
+	}
+	closed := make(map[string]bool)
+	for slug := range strings.FieldsSeq(parts[1]) {
+		if !composer.ValidNameSegment(slug) {
+			return nil, fmt.Errorf("invalid slug %q in %s", slug, dst)
+		}
+		closed[slug] = true
+	}
+	return closed, nil
+}
+
+func candidates(ctx context.Context, client *http.Client, closed map[string]bool) ([]string, error) {
+	data, _, err := fetch(ctx, client, inventoryURL, false)
 	if err != nil {
 		return nil, err
 	}
@@ -119,10 +124,8 @@ func candidates(ctx context.Context, client *http.Client, inventory string, s *S
 		return nil, fmt.Errorf("decode inventory: %w", err)
 	}
 	unique := make(map[string]bool, len(slugs))
-	s.Excluded = 0
 	for _, slug := range slugs {
 		if !composer.ValidNameSegment(slug) {
-			s.Excluded++
 			continue
 		}
 		unique[slug] = true
@@ -130,20 +133,24 @@ func candidates(ctx context.Context, client *http.Client, inventory string, s *S
 	if len(unique) == 0 {
 		return nil, errors.New("empty or invalid inventory")
 	}
-	for slug := range s.Closed {
+	for slug := range closed {
 		unique[slug] = true
 	}
 	return slices.Sorted(maps.Keys(unique)), nil
 }
 
-func publish(root *os.Root, s Snapshot, data []byte) error {
+func publish(root *os.Root, closed map[string]bool) error {
 	var buf bytes.Buffer
-	if err := tmpl.Execute(&buf, slices.Sorted(maps.Keys(s.Closed))); err != nil {
+	if err := tmpl.Execute(&buf, slices.Sorted(maps.Keys(closed))); err != nil {
 		return fmt.Errorf("generate %s: %w", dst, err)
 	}
-	if err := replace(root, data, buf.Bytes()); err != nil {
-		return fmt.Errorf("publish closures: %w", err)
+	stage := dst + "." + rand.Text() + ".tmp"
+	defer root.Remove(stage)
+	if err := root.WriteFile(stage, buf.Bytes(), 0o600); err != nil {
+		return fmt.Errorf("stage %s: %w", dst, err)
 	}
-	log.Printf("%d candidates, %d closed, %d unknown, %d excluded", s.Candidates, len(s.Closed), s.Unknown, s.Excluded)
+	if err := root.Rename(stage, dst); err != nil {
+		return fmt.Errorf("publish %s: %w", dst, err)
+	}
 	return nil
 }
