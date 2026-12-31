@@ -8,7 +8,7 @@ The project maintainer approved use of the public Roots and WordPress.org APIs f
 
 We follow the `internal/packagist` layout. The `internal/closure` package owns its generator under `gen`. A single JSON snapshot keeps the observations and coverage counts together during publication.
 
-Composer policy cases belong in `e2e/scripts/testdata/*.txtar` and run in the existing end-to-end job. They check what Composer reports, installs, and blocks, including the effect on an existing lockfile.
+Composer policy cases belong in `e2e/scripts/testdata/*.txtar` and run in the existing end-to-end job. They check what Composer reports, installs, and blocks, including the effect on an existing lockfile. Each script controls which plugins the local repository lists as closed. A real plugin can then reopen without blocking deployment of the corrected snapshot.
 
 ## Consequences
 

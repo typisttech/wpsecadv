@@ -1,15 +1,17 @@
 [!composer:2.10] skip 'Custom policies require Composer 2.10'
 env COMPOSER_NO_BLOCKING= COMPOSER_NO_AUDIT= COMPOSER_CACHE_DIR=$WORK/cache
-exec composer repo --quiet add wpsecadv composer $WPSECADV_SERVER_URL
+mkdir advisories
+publish example
+exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exec composer update
 cp composer.lock original.lock
 rm vendor
 
 # Composer 2.10 treats every custom blocking scope as update-only.
 cp install.json composer.json
-exec composer repo --quiet add wpsecadv composer $WPSECADV_SERVER_URL
+exec composer repo --quiet add wpsecadv composer $POLICY_URL
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/CLOSED/acepress-blocks
+stdout WPSECADV/CLOSED/example
 [composer:2.11] exitcode 2 composer install
 [composer:2.11] stderr wp-org-closed
 [!composer:2.11] exec composer install
@@ -21,11 +23,11 @@ rm composer.lock vendor
 
 # All scopes.
 cp all.json composer.json
-exec composer repo --quiet add wpsecadv composer $WPSECADV_SERVER_URL
+exec composer repo --quiet add wpsecadv composer $POLICY_URL
 cp original.lock composer.lock
 rm vendor
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/CLOSED/acepress-blocks
+stdout WPSECADV/CLOSED/example
 [composer:2.11] exitcode 2 composer install
 [composer:2.11] stderr wp-org-closed
 [!composer:2.11] exec composer install
@@ -36,9 +38,9 @@ stderr wp-org-closed
 
 # A package exception can allow installation while retaining the audit finding.
 cp original.lock composer.lock
-exec composer config --json policy.wp-org-closed.ignore '{"wp-plugin/acepress-blocks":{"on-audit":false,"reason":"Reviewed"}}'
+exec composer config --json policy.wp-org-closed.ignore '{"wp-plugin/example":{"on-audit":false,"reason":"Reviewed"}}'
 exitcode 1 composer audit --locked --format=json
-stdout WPSECADV/CLOSED/acepress-blocks
+stdout WPSECADV/CLOSED/example
 exec composer install
 cmp composer.lock original.lock
 rm composer.lock vendor
@@ -46,7 +48,7 @@ exec composer update --no-audit
 
 # A repository can opt out of a globally enabled policy.
 cp all.json composer.json
-exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'$WPSECADV_SERVER_URL'","filter":{"wp-org-closed":false}}'
+exec composer config --json repositories.wpsecadv '{"type":"composer","url":"'$POLICY_URL'","filter":{"wp-org-closed":false}}'
 cp original.lock composer.lock
 rm vendor
 exec composer audit --locked --format=json
@@ -62,35 +64,35 @@ exec composer update
 {
     "name": "test/scopes",
     "repositories": [
-        {"type":"package","package":{"name":"wp-plugin/acepress-blocks","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
     "config": {"secure-http":false},
-    "require": {"wp-plugin/acepress-blocks":"1.0.0"}
+    "require": {"wp-plugin/example":"1.0.0"}
 }
 -- install.json --
 {
     "name": "test/scopes",
     "repositories": [
-        {"type":"package","package":{"name":"wp-plugin/acepress-blocks","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
     "config": {
         "secure-http":false,
         "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"install"}}
     },
-    "require": {"wp-plugin/acepress-blocks":"1.0.0"}
+    "require": {"wp-plugin/example":"1.0.0"}
 }
 -- all.json --
 {
     "name": "test/scopes",
     "repositories": [
-        {"type":"package","package":{"name":"wp-plugin/acepress-blocks","type":"metapackage","version":"1.0.0"}},
+        {"type":"package","package":{"name":"wp-plugin/example","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
     "config": {
         "secure-http":false,
         "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
     },
-    "require": {"wp-plugin/acepress-blocks":"1.0.0"}
+    "require": {"wp-plugin/example":"1.0.0"}
 }
