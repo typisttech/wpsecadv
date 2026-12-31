@@ -16,7 +16,7 @@ func TestUpRoute(t *testing.T) {
 		dst := time.Date(2029, 12, 13, 14, 15, 16, 17, time.UTC)
 		time.Sleep(time.Until(dst))
 
-		srv, _ := newTestServer(t, &stubStore{})
+		srv, _ := newTestServer(&stubStore{})
 		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/up", http.NoBody)
 		rec := httptest.NewRecorder()
 

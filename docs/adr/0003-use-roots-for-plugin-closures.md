@@ -6,7 +6,7 @@ We accept that Roots can list a plugin that WordPress.org still serves or cannot
 
 We commit one sorted slug per line in `data/roots/closed/plugins.txt`. Plain text keeps changes easy to compare and needs no Go template. The offline asset build copies the file to `assets/closed-plugins.txt`. We keep no per-plugin history or raw responses.
 
-The server constructs the closure filter from the asset path at startup. Loading the file once keeps disk reads out of package requests. Deployments can replace the file and restart the same binary. The package handler still uses a generic filter interface.
+At startup, `cmd/serve` loads the closure filter alongside the advisory repository and passes both to the HTTP server. Loading the file once keeps disk reads out of package requests. Deployments can replace the file and restart the same binary. The server accepts a generic filter interface, so it needs no knowledge of the closure file or its format.
 
 ## What Composer sees
 
@@ -20,6 +20,6 @@ Only `wp-plugin` and `wpackagist-plugin` have verified slug mappings. The adviso
 
 Each Composer scenario runs in its own `e2e/scripts/testdata/closure_*.txtar` file. The scripts define the consumer’s Composer project. All package metadata comes from `WPSECADV_SERVER_URL`. Local runs use the assets built from committed data.
 
-The disabled case uses the server manifest directly. For enabled cases, `manifest --enable-closures` reads that manifest, enables the list in the script’s working directory and points `metadata-url` back to the same server. Upgrade cases use the same local repository URL throughout and enable the list after resolving dependencies. After the switch, `--no-cache` makes Composer fetch the updated manifest. Only setup commands that must resolve blocked packages use `--no-blocking`. The scripts check Composer’s exit codes, standard output and standard error.
+The disabled case uses the server manifest directly. For enabled cases, `manifest --enable-closures` reads that manifest, enables the list in the script’s working directory and points `metadata-url` back to the same server. Upgrade cases use the same local repository URL throughout and enable the list after resolving dependencies. After the switch, `--no-cache` makes Composer fetch the updated manifest. Only setup commands that must resolve blocked packages use `--no-blocking`. The opt-in script locks a dependency once and audits it before, during and after opt-in. The scripts check Composer’s exit codes, standard output and standard error.
 
 The closure cases use `scroll-watcher`. The mixed cases use `display-widgets` and its advisory for CVE-2015-9438. If the underlying data changes, check the server response and update the affected cases.

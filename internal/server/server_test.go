@@ -3,9 +3,6 @@ package server
 import (
 	"io/fs"
 	"net/http"
-	"os"
-	"path/filepath"
-	"testing"
 	"time"
 )
 
@@ -26,17 +23,7 @@ func (s *stubStore) MarshalAdvisoriesFor(vendor, slug string) ([]byte, error) {
 	return nil, fs.ErrNotExist
 }
 
-func newTestServer(t *testing.T, store AdvisoriesMarshaler) (http.Handler, time.Time) {
-	t.Helper()
+func newTestServer(store AdvisoriesMarshaler) (http.Handler, time.Time) {
 	modTime := time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)
-
-	closed := filepath.Join(t.TempDir(), "closed-plugins.txt")
-	if err := os.WriteFile(closed, nil, 0o600); err != nil {
-		t.Fatal(err)
-	}
-	handler, err := New(store, modTime, closed)
-	if err != nil {
-		t.Fatal(err)
-	}
-	return handler, modTime
+	return New(store, nil, modTime), modTime
 }

@@ -14,6 +14,7 @@ import (
 
 	"github.com/rogpeppe/go-internal/testscript"
 	"github.com/typisttech/wpsecadv/internal/advisory"
+	"github.com/typisttech/wpsecadv/internal/closure"
 	"github.com/typisttech/wpsecadv/internal/server"
 	"golang.org/x/mod/semver"
 )
@@ -95,11 +96,11 @@ func serverURL(t *testing.T) string {
 		t.Fatal(err)
 	}
 	closed := assetPath("CLOSED_PLUGINS_FILE", "assets/closed-plugins.txt")
-	handler, err := server.New(repo, time.Now().UTC(), closed)
+	filter, err := closure.New(closed)
 	if err != nil {
 		t.Fatal(err)
 	}
-	srv := httptest.NewServer(handler)
+	srv := httptest.NewServer(server.New(repo, filter, time.Now().UTC()))
 	t.Cleanup(srv.Close)
 	return srv.URL
 }

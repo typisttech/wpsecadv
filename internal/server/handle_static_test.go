@@ -32,7 +32,7 @@ func TestStatic(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			srv, modTime := newTestServer(t, &stubStore{})
+			srv, modTime := newTestServer(&stubStore{})
 			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, tt.path, http.NoBody)
 			rec := httptest.NewRecorder()
 

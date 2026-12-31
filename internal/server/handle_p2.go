@@ -52,6 +52,9 @@ func handleP2(store AdvisoriesMarshaler, filter filterMarshaler) http.HandlerFun
 }
 
 func packageFilter(w http.ResponseWriter, filter filterMarshaler, vendor, slug string) []byte {
+	if filter == nil {
+		return nil
+	}
 	metadata, revalidate := filter.MarshalFilterFor(vendor, slug)
 	if revalidate {
 		w.Header().Set("Cache-Control", "no-cache")

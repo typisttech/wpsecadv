@@ -1,6 +1,10 @@
-# Removing opt-in stops closure reports and blocking.
+# Opt in and back out on an already locked package.
 manifest --enable-closures
-exec composer update --no-install --no-blocking
+exec composer update --no-install
+exec composer audit --locked --format=json
+! stdout wp-org-closed
+
+exec composer config policy.wp-org-closed true
 exitcode 1 composer audit --locked --format=json
 stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
 
@@ -22,9 +26,6 @@ exec composer install
         {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
         {"packagist.org":false}
     ],
-    "config": {
-        "secure-http":false,
-        "policy":{"wp-org-closed":{"block":true,"audit":"fail"}}
-    },
+    "config": {"secure-http":false},
     "require": {"wpackagist-plugin/scroll-watcher":"1.0.0"}
 }

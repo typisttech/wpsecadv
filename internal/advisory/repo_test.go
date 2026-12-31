@@ -173,18 +173,13 @@ func TestRepo_MarshalAdvisoriesFor_AfterPublication(t *testing.T) {
 func TestRepo_MarshalAdvisoriesFor_MissingSnapshot(t *testing.T) {
 	t.Parallel()
 
-	assets := t.TempDir()
-	writeRepoFiles(t, assets, map[string]string{"closed-plugins.txt": ""})
-	dir := filepath.Join(assets, "advisories")
+	dir := filepath.Join(t.TempDir(), "advisories")
 	writeRepoFiles(t, dir, map[string]string{"core.json": `[]`})
 	repo, err := advisory.NewRepo(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler, err := server.New(repo, time.Now(), filepath.Join(assets, "closed-plugins.txt"))
-	if err != nil {
-		t.Fatal(err)
-	}
+	handler := server.New(repo, nil, time.Now())
 	assertStatus := func(want int) {
 		t.Helper()
 		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/wp-plugin/missing.json", http.NoBody)

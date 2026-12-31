@@ -1,11 +1,8 @@
 package server
 
 import (
-	"fmt"
 	"net/http"
 	"time"
-
-	"github.com/typisttech/wpsecadv/internal/closure"
 )
 
 type filterMarshaler interface {
@@ -14,12 +11,7 @@ type filterMarshaler interface {
 	MarshalFilterFor(vendor, slug string) (metadata []byte, revalidate bool)
 }
 
-func New(store AdvisoriesMarshaler, modTime time.Time, closedPluginsFile string) (http.Handler, error) {
-	filter, err := closure.New(closedPluginsFile)
-	if err != nil {
-		return nil, fmt.Errorf("load closed plugins from %s: %w", closedPluginsFile, err)
-	}
-
+func New(store AdvisoriesMarshaler, filter filterMarshaler, modTime time.Time) http.Handler {
 	mux := http.NewServeMux()
 	addRoutes(mux, store, filter)
 	var handler http.Handler = mux
@@ -31,5 +23,5 @@ func New(store AdvisoriesMarshaler, modTime time.Time, closedPluginsFile string)
 
 	final.HandleFunc("GET /up", withCacheControl("no-store", http.HandlerFunc(handleUp)))
 
-	return final, nil
+	return final
 }
