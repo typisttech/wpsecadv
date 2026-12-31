@@ -30,15 +30,22 @@ func publish(ts *testscript.TestScript, neg bool, args []string) {
 		if neg {
 			ts.Fatalf("usage: publish [slug...]")
 		}
-		var filter server.Filter
-		if len(slugs) > 0 {
+		var handler http.Handler
+		if len(slugs) == 0 {
+			// Serve the pre-upgrade manifest until the script publishes closures.
+			mux := http.NewServeMux()
+			mux.HandleFunc("GET /packages.json", func(w http.ResponseWriter, r *http.Request) {
+				http.ServeFile(w, r, "testdata/closure/packages.json")
+			})
+			mux.Handle("/", server.New(repo, time.Now(), nil))
+			handler = mux
+		} else {
 			closed := make(closure.Filter, len(slugs))
 			for _, slug := range slugs {
 				closed[slug] = true
 			}
-			filter = closed
+			handler = server.New(repo, time.Now(), closed)
 		}
-		handler := server.New(repo, time.Now(), filter)
 		active.Store(&handler)
 	}
 	set(ts, neg, args)

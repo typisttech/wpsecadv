@@ -18,12 +18,6 @@ func ClosedPlugins() Filter {
 	return f
 }
 
-const listName = "wp-org-closed"
-
-func (Filter) MarshalFilter() []byte {
-	return []byte(`{"metadata":true,"lists":{"` + listName + `":{"enabled":true}}}`)
-}
-
 func (f Filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
 	if vendor != "wp-plugin" && vendor != "wpackagist-plugin" {
 		return nil, false
@@ -33,6 +27,6 @@ func (f Filter) MarshalFilterFor(vendor, slug string) ([]byte, bool) {
 		return nil, true
 	}
 	// ValidNameSegment restricts slugs to JSON and URL safe ASCII.
-	return []byte(`{"` + listName + `":[{"constraint":"*","url":"https://wordpress.org/plugins/` + slug +
+	return []byte(`{"wp-org-closed":[{"constraint":"*","url":"https://wordpress.org/plugins/` + slug +
 		`/","reason":"Roots WP Packages lists this plugin as closed","id":"WPSECADV/WPORG/CLOSED/PLUGIN/` + slug + `"}]}`), true
 }

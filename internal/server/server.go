@@ -5,10 +5,8 @@ import (
 	"time"
 )
 
-// Filter supplies a Composer list advertised by this repository.
+// Filter supplies package metadata for a list advertised in packages.json.
 type Filter interface {
-	// MarshalFilter returns the filter object for packages.json.
-	MarshalFilter() []byte
 	// MarshalFilterFor returns the package filter object and whether clients
 	// must revalidate the response, including when the object is nil.
 	MarshalFilterFor(vendor, slug string) (metadata []byte, revalidate bool)
