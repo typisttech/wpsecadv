@@ -1,6 +1,6 @@
 {
   "advisoryId": "WPSECADV/WF/72f4776f-5450-4022-92dd-47ddaa91a5cd/jetpack",
-  "title": "Jetpack 12.0 - 16.1.2 - Authenticated (Administrator+) PHP Object Injection\n### Copyright 2012-2026 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
+  "title": "Jetpack 12.0 - 16.1.2 - Authenticated (Administrator+) PHP Object Injection\n### Copyright 2012-2027 Defiant Inc.\nDefiant hereby grants you a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute this software vulnerability information. Any copy of the software vulnerability information you make for such purposes is authorized provided that you include a hyperlink to this vulnerability record and reproduce Defiant's copyright designation and this license in any such copy.\nhttps://www.wordfence.com/wordfence-intelligence-terms-and-conditions/",
   "reportedAt": "2026-09-03 00:00:00",
   "sources": [
     {
