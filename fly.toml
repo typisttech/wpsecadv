@@ -5,6 +5,9 @@ kill_timeout = "60s"
 [build]
   image = "ghcr.io/typisttech/wpsecadv:latest"
 
+[env]
+  WP_SEC_ADV_STATIC_ADVISORIES = "1"
+
 [http_service]
   internal_port = 8080
   force_https = true

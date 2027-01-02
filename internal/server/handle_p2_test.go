@@ -100,3 +100,51 @@ func TestP2(t *testing.T) {
 		})
 	}
 }
+
+func TestNew_P2Routing(t *testing.T) {
+	t.Parallel()
+
+	srv, modTime := newTestServerWithData(map[string][]byte{"foo/bar": []byte("[]")})
+	for _, tt := range []struct {
+		method, path  string
+		status        int
+		header, value string
+	}{
+		{http.MethodHead, "/p2/foo/bar.json", http.StatusOK, "Content-Type", "application/json"},
+		{http.MethodPost, "/p2/foo/bar.json", http.StatusMethodNotAllowed, "Allow", "GET, HEAD"},
+		{http.MethodGet, "/p2/foo/bar~dev.json", http.StatusNotFound, "X-Content-Type-Options", "nosniff"},
+		{http.MethodGet, "/p2/foo/missing.json", http.StatusNotFound, "Content-Type", "text/plain; charset=utf-8"},
+	} {
+		t.Run(tt.method+tt.path, func(t *testing.T) {
+			t.Parallel()
+			rec := httptest.NewRecorder()
+			req := httptest.NewRequestWithContext(t.Context(), tt.method, tt.path, http.NoBody)
+			srv.ServeHTTP(rec, req)
+			if rec.Code != tt.status {
+				t.Errorf("status = %d, want %d", rec.Code, tt.status)
+			}
+			if got := rec.Header().Get(tt.header); got != tt.value {
+				t.Errorf("%s = %q, want %q", tt.header, got, tt.value)
+			}
+			assertCacheControl(t, rec, defaultCacheControl)
+			assertLastModified(t, rec, modTime)
+		})
+	}
+}
+
+func TestNew_FollowsAdvisoryChanges(t *testing.T) {
+	t.Parallel()
+
+	data := make(map[string][]byte)
+	srv, _ := newTestServerWithData(data)
+	for _, array := range []string{"[1]", "[2]"} {
+		data["foo/bar"] = []byte(array)
+		rec := httptest.NewRecorder()
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/p2/foo/bar.json", http.NoBody)
+		srv.ServeHTTP(rec, req)
+		want := `{"packages":[],"security-advisories":` + array + "}"
+		if rec.Code != http.StatusOK || rec.Body.String() != want {
+			t.Errorf("got %d %q, want 200 %q", rec.Code, rec.Body, want)
+		}
+	}
+}

@@ -14,21 +14,31 @@ type AdvisoriesMarshaler interface {
 }
 
 func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		vendor := r.PathValue("vendor")
-		vendor = strings.ToLower(vendor)
+	prefix := []byte(`{"packages":[],"security-advisories":`)
+	suffix := []byte("}")
+	// Match http.NotFound without formatting the same body on every miss.
+	missing := []byte("404 page not found\n")
+	notFound := func(w http.ResponseWriter) {
+		h := w.Header()
+		delete(h, "Content-Length")
+		h["Content-Type"] = []string{"text/plain; charset=utf-8"}
+		h["X-Content-Type-Options"] = []string{"nosniff"}
+		w.WriteHeader(http.StatusNotFound)
+		w.Write(missing)
+	}
 
-		file := r.PathValue("file")
-		file = strings.ToLower(file)
+	return func(w http.ResponseWriter, r *http.Request) {
+		file := strings.ToLower(r.PathValue("file"))
 		slug, ok := strings.CutSuffix(file, ".json")
 		if !ok || strings.HasSuffix(slug, "~dev") {
-			http.NotFound(w, r)
+			notFound(w)
 			return
 		}
 
+		vendor := strings.ToLower(r.PathValue("vendor"))
 		advisories, err := store.MarshalAdvisoriesFor(vendor, slug)
 		if errors.Is(err, fs.ErrNotExist) {
-			http.NotFound(w, r)
+			notFound(w)
 			return
 		}
 		if err != nil {
@@ -38,12 +48,12 @@ func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
 			return
 		}
 
-		w.Header().Set("Content-Type", "application/json")
+		w.Header()["Content-Type"] = []string{"application/json"}
 		w.WriteHeader(http.StatusOK)
 
-		w.Write([]byte(`{"packages":[],"security-advisories":`))
+		w.Write(prefix)
 		//gosec:disable G705 -- Advisory bytes come from files validated by the combiner
 		w.Write(advisories)
-		w.Write([]byte(`}`))
+		w.Write(suffix)
 	}
 }
