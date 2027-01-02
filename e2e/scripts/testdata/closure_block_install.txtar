@@ -1,0 +1,25 @@
+# Composer 2.10 treats every custom blocking scope as update-only.
+exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
+[composer:2.11] exec composer update --no-install
+[!composer:2.11] exitcode 2 composer update
+[!composer:2.11] stderr wp-org-closed
+[!composer:2.11] exec composer update --no-install --no-blocking
+exitcode 1 composer audit --locked --format=json
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
+[composer:2.11] exitcode 2 composer install
+[composer:2.11] stderr wp-org-closed
+[!composer:2.11] exec composer install
+
+-- composer.json --
+{
+    "name": "test/scopes",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"install"}}
+    },
+    "require": {"wp-plugin/scroll-watcher":"1.0.0"}
+}

@@ -1,0 +1,25 @@
+# The same project policy starts reporting when the server enables the list.
+manifest --disable-closures
+exec composer update --no-install
+
+exec composer audit --locked --format=json
+! stdout wp-org-closed
+
+manifest
+exitcode 1 composer audit --no-cache --locked --format=json
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/scroll-watcher
+
+-- composer.json --
+{
+    "name": "test/upgrade",
+    "repositories": [
+        {"type":"composer","url":"."},
+        {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"audit":"fail"}}
+    },
+    "require": {"wp-plugin/scroll-watcher":"1.0.0"}
+}

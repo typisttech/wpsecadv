@@ -515,6 +515,11 @@ It does not disable advisory reporting.
 The broader one-off `--no-blocking` flag disables policy blocking for that command;
 use it only if you intend to bypass those other policies as well.
 
+## Closed plugins
+
+Composer 2.10 and later can [report or block closed plugins](docs/closed-plugins.md). Projects must opt in to `wp-org-closed` in their own `composer.json`.
+The [daily refresh](docs/closure-data.md) uses the closed plugin list from Roots WP Packages.
+
 ## Package Resolving
 
 Composer package names consist of `vendor` and `project`, e.g: `my-vendor/my-project` whereas WordPress themes and plugins are identified by `slug` only.
@@ -673,6 +678,8 @@ jobs:
 - Check the vulnerability advisory details. Even though it gets patched, the damage might already be done
 
 ## Self-host
+
+Run `mise run gen:assets` to build the advisory directory and [closed plugin list](docs/closure-data.md) from committed data. Ship both assets with the server. The Docker image includes both.
 
 ### Fly.io
 

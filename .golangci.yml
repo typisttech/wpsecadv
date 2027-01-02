@@ -137,6 +137,7 @@ linters:
             - "github.com/typisttech/wpsecadv/internal/advisory$"
             - "github.com/typisttech/wpsecadv/internal/advisory/internal/snapshot$"
             - "github.com/typisttech/wpsecadv/internal/composer$"
+            - "github.com/typisttech/wpsecadv/internal/closure$"
             - "github.com/typisttech/wpsecadv/internal/server$"
             - "github.com/typisttech/wpsecadv/internal/packagist$"
           deny:

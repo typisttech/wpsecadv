@@ -1,0 +1,23 @@
+# A strict project policy cannot enable a list disabled in packages.json.
+manifest --disable-closures
+exec composer update --no-install
+! stderr wp-org-closed
+exec composer audit --locked --format=json
+! stdout wp-org-closed
+exec composer install
+! stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/scopes",
+    "repositories": [
+        {"type":"composer","url":".","filter":{"wp-org-closed":true}},
+        {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
+    },
+    "require": {"wp-plugin/scroll-watcher":"1.0.0"}
+}

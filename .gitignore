@@ -30,3 +30,5 @@ _artifacts/
 # Advisory generation workspaces and locks
 /.tmp/
 /data/*.lock
+
+/data/roots/closed/plugins.txt.*.tmp

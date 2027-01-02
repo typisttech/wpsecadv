@@ -71,7 +71,7 @@ func TestP2(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 
-			srv, modTime := newTestServerWithStore(&stubStore{data: tt.data, err: tt.storeErr})
+			srv, modTime := newTestServer(&stubStore{data: tt.data, err: tt.storeErr})
 			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, tt.path, http.NoBody)
 			rec := httptest.NewRecorder()
 

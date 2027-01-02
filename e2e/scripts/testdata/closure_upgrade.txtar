@@ -1,0 +1,27 @@
+# Upgrading the repository preserves a locked project without opt-in.
+manifest --disable-closures
+exec composer update --no-install
+exec composer audit --locked --format=json
+! stdout wp-org-closed
+exec composer install
+
+manifest
+exec composer audit --no-cache --locked --format=json
+! stdout wp-org-closed
+rm vendor
+exec composer install --no-cache
+! stderr 'lock file is not up to date'
+exec composer update --no-cache --no-install
+! stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/upgrade",
+    "repositories": [
+        {"type":"composer","url":"."},
+        {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {"secure-http":false},
+    "require": {"wp-plugin/scroll-watcher":"1.0.0"}
+}

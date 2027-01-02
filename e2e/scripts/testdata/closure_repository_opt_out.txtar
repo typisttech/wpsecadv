@@ -1,0 +1,22 @@
+# A repository can opt out of a globally enabled policy.
+exec composer repo --quiet add wpsecadv '{"type":"composer","url":"'${WPSECADV_SERVER_URL}'","filter":{"wp-org-closed":false}}'
+exec composer update --no-install
+! stderr wp-org-closed
+exec composer audit --locked --format=json
+! stdout wp-org-closed
+exec composer install
+! stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/scopes",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"block":true,"audit":"fail","block-scope":"all"}}
+    },
+    "require": {"wp-plugin/scroll-watcher":"1.0.0"}
+}

@@ -1,0 +1,20 @@
+# A package can have both an advisory and a closure finding.
+exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
+exec composer update --no-install --no-blocking
+exitcode 1 composer audit --locked --format=json
+stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
+stdout WPSECADV/WPORG/CLOSED/PLUGIN/display-widgets
+
+-- composer.json --
+{
+    "name": "test/mixed",
+    "repositories": [
+        {"type":"package","package":{"name":"wp-plugin/display-widgets","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":{"audit":"fail"}}
+    },
+    "require": {"wp-plugin/display-widgets":"1.0.0"}
+}

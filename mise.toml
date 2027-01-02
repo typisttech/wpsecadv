@@ -155,6 +155,7 @@ run = ['mise fmt']
 run = [
   { task = "gen:wordfence" },
   { task = "gen:packagist" },
+  { task = "gen:closures" },
   { task = "gen:assets" },
 ]
 
@@ -170,8 +171,14 @@ run = 'go run ./internal/advisory/wordfence'
 [tasks."gen:packagist"]
 run = 'go generate ./internal/packagist'
 
+[tasks."gen:closures"]
+run = 'go generate ./internal/closure'
+
 [tasks."gen:assets"]
-run = 'go generate ./internal/advisory'
+run = [
+  'go generate ./internal/advisory',
+  'install -m 0644 data/roots/closed/plugins.txt assets/closed-plugins.txt',
+]
 
 [tasks.clean]
 depends = ["clean:*"]

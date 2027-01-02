@@ -6,6 +6,8 @@ import (
 	"log/slog"
 	"net/http"
 	"strings"
+
+	"github.com/typisttech/wpsecadv/internal/composer"
 )
 
 type AdvisoriesMarshaler interface {
@@ -13,37 +15,60 @@ type AdvisoriesMarshaler interface {
 	MarshalAdvisoriesFor(vendor, slug string) ([]byte, error)
 }
 
-func handleP2(store AdvisoriesMarshaler) http.HandlerFunc {
+func handleP2(store AdvisoriesMarshaler, filter filterMarshaler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		vendor := r.PathValue("vendor")
-		vendor = strings.ToLower(vendor)
-
-		file := r.PathValue("file")
-		file = strings.ToLower(file)
-		slug, ok := strings.CutSuffix(file, ".json")
-		if !ok || strings.HasSuffix(slug, "~dev") {
+		vendor := strings.ToLower(r.PathValue("vendor"))
+		slug, ok := strings.CutSuffix(strings.ToLower(r.PathValue("file")), ".json")
+		metadata := packageFilter(w, r, filter, vendor, slug)
+		if !ok || !composer.ValidNameSegment(vendor) || !composer.ValidNameSegment(slug) {
 			http.NotFound(w, r)
 			return
 		}
 
 		advisories, err := store.MarshalAdvisoriesFor(vendor, slug)
 		if errors.Is(err, fs.ErrNotExist) {
-			http.NotFound(w, r)
-			return
-		}
-		if err != nil {
+			if len(metadata) == 0 {
+				http.NotFound(w, r)
+				return
+			}
+			advisories = []byte("[]")
+		} else if err != nil {
 			slog.ErrorContext(r.Context(), "Reading advisories", "vendor", vendor, "slug", slug, "error", err)
 			w.Header().Set("Cache-Control", "no-store")
 			http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 			return
 		}
 
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(http.StatusOK)
-
-		w.Write([]byte(`{"packages":[],"security-advisories":`))
-		//gosec:disable G705 -- Advisory bytes come from files validated by the combiner
-		w.Write(advisories)
-		w.Write([]byte(`}`))
+		writePackage(w, advisories, metadata)
 	}
+}
+
+func packageFilter(w http.ResponseWriter, r *http.Request, filter filterMarshaler, vendor, slug string) []byte {
+	if filter == nil {
+		return nil
+	}
+	metadata, revalidate := filter.MarshalFilterFor(vendor, slug)
+	if revalidate {
+		w.Header().Set("Cache-Control", "no-cache")
+	}
+	// Advisories accept mixed case. Filters match exact Composer names.
+	if r.PathValue("vendor") != vendor || r.PathValue("file") != slug+".json" {
+		return nil
+	}
+	return metadata
+}
+
+func writePackage(w http.ResponseWriter, advisories, metadata []byte) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+
+	w.Write([]byte(`{"packages":[],"security-advisories":`))
+	//gosec:disable G705 -- Advisory bytes come from files validated by the combiner
+	w.Write(advisories)
+	if len(metadata) > 0 {
+		w.Write([]byte(`,"filter":`))
+		//gosec:disable G705 -- The filter supplies validated JSON.
+		w.Write(metadata)
+	}
+	w.Write([]byte(`}`))
 }

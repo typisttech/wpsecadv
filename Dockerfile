@@ -16,9 +16,11 @@ RUN CGO_ENABLED=0 go build \
 FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
 
 ENV ADVISORIES_DIR=/app/assets/advisories
+ENV CLOSED_PLUGINS_FILE=/app/assets/closed-plugins.txt
 
 COPY --from=build /app/bin/serve /app/bin/serve
 COPY --from=build /app/assets/advisories /app/assets/advisories
+COPY --chown=nonroot:nonroot data/roots/closed/plugins.txt /app/assets/closed-plugins.txt
 
 EXPOSE 8080
 ENTRYPOINT ["/app/bin/serve"]

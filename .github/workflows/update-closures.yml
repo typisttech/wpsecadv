@@ -1,0 +1,41 @@
+name: Update closed plugins
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 4 * * *'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions: {}
+
+cache-mode: none
+
+jobs:
+  update-closures:
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    cache-mode: none
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: 'go.mod'
+          cache: false
+
+      - run: go generate ./internal/closure
+
+      - uses: typisttech/.github/.github/actions/create-auto-merged-pull-request@24065089caa8cf72fa1713bb9fea93c16d138e0b # v10.3.0
+        with:
+          client-id: ${{ vars.TASTENDRUCK_CLIENT_ID }}
+          private-key: ${{ secrets.TASTENDRUCK_PRIVATE_KEY }}
+          branch: "tastendruck/github_actions/closures/${{ github.ref_name }}"
+          title: ":robot: Sync closed plugins from Roots WP Packages"
+          labels: go-generate
+          add-paths: data/roots/closed/plugins.txt

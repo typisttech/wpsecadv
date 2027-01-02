@@ -5,9 +5,15 @@ import (
 	"time"
 )
 
-func New(store AdvisoriesMarshaler, modTime time.Time) http.Handler {
+type filterMarshaler interface {
+	// MarshalFilterFor returns the package filter object and whether clients
+	// must revalidate the response, including when the object is nil.
+	MarshalFilterFor(vendor, slug string) (metadata []byte, revalidate bool)
+}
+
+func New(store AdvisoriesMarshaler, filter filterMarshaler, modTime time.Time) http.Handler {
 	mux := http.NewServeMux()
-	addRoutes(mux, store)
+	addRoutes(mux, store, filter)
 	var handler http.Handler = mux
 	handler = withLastModified(modTime, handler)
 	handler = withCacheControl(defaultCacheControl, handler)

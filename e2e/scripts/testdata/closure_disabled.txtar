@@ -1,0 +1,22 @@
+# Explicitly disabling the policy leaves the plugin installable.
+exec composer repo --quiet add wpsecadv composer ${WPSECADV_SERVER_URL}
+exec composer update --no-install
+! stderr wp-org-closed
+exec composer audit --locked --format=json
+! stdout wp-org-closed
+exec composer install
+! stderr wp-org-closed
+
+-- composer.json --
+{
+    "name": "test/opt-in",
+    "repositories": [
+        {"type":"package","package":{"name":"wpackagist-plugin/scroll-watcher","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {
+        "secure-http":false,
+        "policy":{"wp-org-closed":false}
+    },
+    "require": {"wpackagist-plugin/scroll-watcher":"1.0.0"}
+}

@@ -27,3 +27,6 @@ A provider of vulnerability reports, such as Wordfence. Different sources can re
 
 **Vulnerability feed**:
 A collection of **vulnerability** reports published by a **source**. A single report can give rise to an **advisory** for each affected **component**.
+
+**Closed plugin**:
+A plugin whose **slug** appears on the [Roots WP Packages closed list](https://wp-packages.org/api/packages/wp-plugin/closed). Closure alone establishes neither a **vulnerability** nor the presence of malware.

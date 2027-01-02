@@ -1,0 +1,32 @@
+# Upgrading the repository preserves advisory findings and blocking.
+manifest --disable-closures
+exec composer update --no-install --no-blocking
+exitcode 1 composer audit --locked --format=json
+stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
+! stdout wp-org-closed
+exitcode 2 composer update
+stderr 'security advisories'
+exec composer install
+
+manifest
+exitcode 1 composer audit --no-cache --locked --format=json
+stdout WPSECADV/WF/179c4920-5a03-4cf4-9e77-a814c3004769/display-widgets
+! stdout wp-org-closed
+exitcode 2 composer update --no-cache
+stderr 'security advisories'
+! stderr wp-org-closed
+rm vendor
+exec composer install --no-cache
+! stderr 'lock file is not up to date'
+
+-- composer.json --
+{
+    "name": "test/mixed",
+    "repositories": [
+        {"type":"composer","url":"."},
+        {"type":"package","package":{"name":"wp-plugin/display-widgets","type":"metapackage","version":"1.0.0"}},
+        {"packagist.org":false}
+    ],
+    "config": {"secure-http":false},
+    "require": {"wp-plugin/display-widgets":"1.0.0"}
+}

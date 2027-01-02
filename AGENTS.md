@@ -1,13 +1,24 @@
 ## Searching the repository
 
 Only read or list `data/` and `assets/` when the task requires generated
-advisories. From the repository root, exclude both directories by default.
+advisories or closure data. From the repository root, exclude both directories by default.
 
 ```sh
 git status --short -- . ':!data' ':!assets'
 git diff --stat -- . ':!data' ':!assets'
 rg -g '!/data/**' -g '!/assets/**' 'pattern'
 ```
+
+## Closed plugin list
+
+Keep the large slug list out of agent context. Do not open, print, or manually
+edit `data/roots/closed/plugins.txt` or `assets/closed-plugins.txt`. Exclude them
+from searches and patch output. Use counts, checksums, and tests for review.
+
+Run `mise run gen:closures` to refresh the committed list from Roots WP Packages.
+Do not query WordPress.org. Run `mise run gen:assets` to copy the list into
+`assets/` offline and `go test ./internal/closure` to verify the generated data.
+See [closure data](docs/closure-data.md).
 
 ## Advisory generation
 
