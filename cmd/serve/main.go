@@ -89,9 +89,15 @@ func run(ctx context.Context, w io.Writer) error {
 	}
 	logger.Printf(" * %-15s%s", "Advisories:", dir)
 
+	newHandler := server.New
+	if os.Getenv("WP_SEC_ADV_STATIC_ADVISORIES") == "1" {
+		newHandler = server.NewStatic
+		logger.Println(" * Caching immutable advisory snapshot")
+	}
+
 	srv := &http.Server{
 		Addr:        ":" + port,
-		Handler:     server.New(repo, modTime),
+		Handler:     newHandler(repo, modTime),
 		ReadTimeout: 5 * time.Second, // TODO: Allow customization.
 	}
 

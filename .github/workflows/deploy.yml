@@ -45,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
       - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # 1.6
-      - run: flyctl deploy --image "${IMAGE}"
+      - run: flyctl deploy --image "${IMAGE}" --env WP_SEC_ADV_STATIC_ADVISORIES=1
         env:
           IMAGE: ghcr.io/${{ github.repository }}@sha256:${{ steps.verify.outputs.digest }}
           FLY_APP: ${{ vars.FLY_APP }}
